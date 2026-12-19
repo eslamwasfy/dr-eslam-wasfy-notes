@@ -149,7 +149,11 @@ th{background:var(--soft);font-weight:700}
 .en{unicode-bidi:isolate}.nw{white-space:nowrap}.tw .nw{white-space:normal}
 ul.pts{margin:8px 0;padding-inline-start:20px}ul.pts li{margin:7px 0;line-height:1.9}ul.pts li::marker{color:var(--br)}
 .note ul.pts{margin:4px 0 2px}.idea ul.pts{margin:4px 0}
-.acctl{display:flex;gap:8px;margin:12px 0 8px}.btn.sm{padding:8px 14px;font-size:.85em;min-height:0;flex:1}
+.acctl{display:flex;gap:10px;margin:14px -6px 10px;padding:8px 6px;position:sticky;top:var(--toph,56px);z-index:4;background:var(--bg);box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+.btn.accb{background:var(--br);color:var(--brink);border:2px solid var(--br);box-shadow:0 2px 8px rgba(0,0,0,.18);font-weight:800}
+.btn.accb.out{background:var(--card);color:var(--br)}
+.btn.accb span{font-size:1.1em;line-height:1}
+.btn.accb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.btn.sm{padding:8px 14px;font-size:.85em;min-height:0;flex:1}
 details.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
 details.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
 details.acc>summary::-webkit-details-marker{display:none}
@@ -406,12 +410,13 @@ function topicView(c,tpid,tab){
       for(const b of rest){const k=b.t==='traps'?'traps':(b.t==='h'?(cur=b.cat||'spec'):(cur||'phys'));(secs[k]=secs[k]||{h:[],b:[]});if(b.t==='h')secs[k].h.push(L(b,'x'));secs[k].b.push(b)}
       const OK='mrcp-open-'+c+'/'+tpid;let op=null;try{op=JSON.parse(localStorage.getItem(OK)||'null')}catch(e){}
       const list=CATS.filter(x=>secs[x[0]]);
-      body=`<div class="acctl"><button class="btn alt sm" id="oa">${LANG==='en'?'Open all':'افتح الكل'}</button><button class="btn alt sm" id="ca">${LANG==='en'?'Close all':'اقفل الكل'}</button></div>`+
+      body=`<div class="acctl"><button class="btn sm accb" id="oa"><span aria-hidden="true">▾</span>${LANG==='en'?'Open all':'افتح الكل'}</button><button class="btn sm accb out" id="ca"><span aria-hidden="true">▴</span>${LANG==='en'?'Close all':'اقفل الكل'}</button></div>`+
       list.map((x,i)=>{const sc=secs[x[0]];return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${sc.h.length?`<small>${sc.h.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.map(block).join('')}</div></details>`}).join('');
     }else body=`<article class="card">${rest.map(block).join('')}</article>`;
     V.innerHTML=head+tcont+tabs+idea.map(block).join('')+body+`
     <div class="gap"><button class="btn" id="go">${t('goQ')}</button></div>`;
     if(tab==='card'){
+      try{document.documentElement.style.setProperty('--toph',($('.top')?$('.top').offsetHeight:56)+'px')}catch(e){}
       const OK='mrcp-open-'+c+'/'+tpid, ds=[...V.querySelectorAll('details.acc')];
       const sv=()=>{try{localStorage.setItem(OK,JSON.stringify(ds.filter(d=>d.open).map(d=>d.dataset.k)))}catch(e){}};
       ds.forEach(d=>d.addEventListener('toggle',sv));
