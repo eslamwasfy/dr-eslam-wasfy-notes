@@ -235,9 +235,12 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 <script>
 {
 const $=s=>document.querySelector(s), V=$('#view'), R=document.documentElement;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEC=s=>String(s??'').replace(/&(?:#(\d+)|#x([0-9a-f]+)|(amp|lt|gt|quot|apos|nbsp));/gi,(m,d,x,n)=>d?String.fromCodePoint(+d):x?String.fromCodePoint(parseInt(x,16)):({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0'})[n.toLowerCase()]);
+const esc0=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>esc0(DEC(s));
 const LAT=/[A-Za-z0-9(][A-Za-z0-9'’\-\/\.\+%²³⁺⁻αβγμµ×^=&#;:,() ]*[A-Za-z0-9)%²³⁺⁻;’]|[A-Za-z]/g;
-const iso=h=>LANG==='en'?h:h.split(/(<[^>]+>)/).map(g=>g[0]==='<'?g:g.replace(LAT,m=>(m.split('(').length!==m.split(')').length)?m:`<span class="en${m.length<=26?' nw':''}" dir="ltr">${m}</span>`)).join('');
+const isoT=g=>{const r=DEC(g);let o='',k=0;r.replace(LAT,(m,at)=>{o+=esc0(r.slice(k,at))+((m.split('(').length!==m.split(')').length)?esc0(m):`<span class="en${m.length<=26?' nw':''}" dir="ltr">${esc0(m)}</span>`);k=at+m.length;return m});return o+esc0(r.slice(k))};
+const iso=h=>LANG==='en'?h:h.split(/(<[^>]+>)/).map(g=>g[0]==='<'?g:isoT(g)).join('');
 const md=s=>iso(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>'));
 const SPL=x=>LANG==='en'?[x]:String(x).split(/(?<=[.؟!])\s+(?=[\u0600-\u06FF])/).filter(Boolean);
 const pts=x=>{const a=SPL(x);return a.length<2?`<p>${md(x)}</p>`:`<ul class="pts">${a.map(y=>`<li>${md(y)}</li>`).join('')}</ul>`};
@@ -466,7 +469,7 @@ function qRender(){
   if(QZ.done){summary();return}
   const {ids,meta,i}=QZ, id=ids[i], q=Q[id], p=pickOf(id);
   const stem=esc(q.stem).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>');
-  const base=meta.base||0, prevw=x=>esc(Q[x].stem.replace(/\[\[|\]\]/g,'')).slice(0,90)+'…';
+  const base=meta.base||0, prevw=x=>esc0(DEC(Q[x].stem.replace(/\[\[|\]\]/g,'')).slice(0,90))+'…';
   const dots=ids.map((x,j)=>{const pk=pickOf(x),r=pk==null?undefined:pk===Q[x].a;return`<button class="qc ${r===true?'ok':r===false?'bad':''} ${j===i?'cur':''}" data-i="${j}">${NUM(base+j+1)}</button>`}).join('');
   const qlist=`<details class="qlist"><summary>${LANG==='en'?'All questions in this set':'كل أسئلة المجموعة'}</summary>${ids.map((x,j)=>{const pk=pickOf(x),r=pk==null?'':pk===Q[x].a?'✓':'✗';return`<button class="qli ${j===i?'cur':''}" data-i="${j}"><b>${NUM(base+j+1)}</b><span lang="en" dir="ltr">${prevw(x)}</span><i>${r}</i></button>`}).join('')}</details>`;
   V.innerHTML=`<div class="crumb">${meta.crumb()}</div>
