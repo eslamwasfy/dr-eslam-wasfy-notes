@@ -1,0 +1,2187 @@
+{
+ "id": "cardio",
+ "en": "Cardiology guidelines",
+ "ar": "جايدلاين القلب",
+ "groups": [
+  {
+   "id": "arrhythmia",
+   "ar": "اضطرابات النظم",
+   "en": "Arrhythmias"
+  }
+ ],
+ "topics": [
+  {
+   "id": "af",
+   "grp": "arrhythmia",
+   "en": "Atrial fibrillation (ESC 2024)",
+   "ar": "الرجفان الأذيني (Atrial fibrillation)",
+   "stars": 3,
+   "quick": [
+    {
+     "t": "idea",
+     "x": "الـ AF (atrial fibrillation) هو إن الأذين بيترعش بدل ما ينقبض، فالدم بيركد في الـ left atrial appendage ويعمل جلطة، والبطين بيمشي بسرعة ومن غير نظام. عشان كده جايدلاين ESC 2024 لخّص العلاج كله في كلمة **AF-CARE**: **C** عالج الأمراض المصاحبة، و**A** امنع الجلطة، و**R** ظبّط السرعة والنظم، و**E** راجع المريض كل شوية. والجلطة بتتقرر بالـ **CHA₂DS₂-VA** مش بنوع الـ AF ولا بالنظم.",
+     "x_en": "AF is uncoordinated atrial activation with loss of effective atrial contraction: blood stagnates in the left atrial appendage (thromboembolism) and the ventricular response is fast and irregular. The 2024 ESC guideline structures management as **AF-CARE**: **C**omorbidity and risk factor management, **A**void stroke and thromboembolism, **R**educe symptoms by rate and rhythm control, **E**valuation and dynamic reassessment. Anticoagulation is decided by **CHA₂DS₂-VA**, not by AF type or rhythm outcome."
+    },
+    {
+     "t": "table",
+     "head": [
+      "النقطة",
+      "اللي لازم تفتكره"
+     ],
+     "rows": [
+      [
+       "التشخيص",
+       "RR مش منتظم ومفيش P، في 12-lead أو ٣٠ ثانية، ودكتور يراجع"
+      ],
+      [
+       "الأنواع",
+       "أسبوع (paroxysmal)، سنة (long-standing)، قرار (permanent)"
+      ],
+      [
+       "الـ CHA₂DS₂-VA",
+       "٢ أو أكتر: OAC (I)؛ ١: يتفكر فيه (IIa)؛ والنوع اتشال"
+      ],
+      [
+       "اختيار الـ OAC",
+       "DOAC، إلا صمام ميكانيكي أو mitral stenosis متوسطة أو شديدة"
+      ],
+      [
+       "الـ Rate control",
+       "هدف أقل من ١١٠؛ والـ CCB ممنوع لو EF ٤٠٪ أو أقل"
+      ],
+      [
+       "الـ Cardioversion",
+       "مش مستقر: فورًا؛ أكتر من ٢٤ ساعة: ٣ أسابيع OAC أو TOE؛ وبعدها ٤ أسابيع OAC"
+      ],
+      [
+       "الـ Ablation",
+       "First-line في الـ paroxysmal؛ و Class I في الـ tachycardia-induced cardiomyopathy"
+      ],
+      [
+       "الـ C",
+       "ضغط، و SGLT2i مع HF، ووزن ١٠٪، وكحول ٣ أو أقل في الأسبوع، ورياضة"
+      ],
+      [
+       "مع ACS و PCI",
+       "Aspirin أسبوع أو أقل، و OAC مع clopidogrel لحد ١٢ شهر"
+      ],
+      [
+       "الـ Device-detected AF",
+       "DOAC ممكن (IIb) لو خطر جلطة عالي ونزيف قليل"
+      ]
+     ],
+     "head_en": [
+      "Point",
+      "Key fact"
+     ],
+     "rows_en": [
+      [
+       "Diagnosis",
+       "Irregular RR, no P waves, on 12-lead or ≥30 s, physician-reviewed"
+      ],
+      [
+       "Types",
+       "7 days (paroxysmal), 12 months (long-standing persistent), decision (permanent)"
+      ],
+      [
+       "CHA₂DS₂-VA",
+       "≥2 OAC (I); 1 consider (IIa); sex removed"
+      ],
+      [
+       "Anticoagulant",
+       "DOAC except mechanical valve or moderate–severe mitral stenosis"
+      ],
+      [
+       "Rate control",
+       "Target <110 bpm; no CCB if LVEF ≤40%"
+      ],
+      [
+       "Cardioversion",
+       "Unstable: immediate; >24 h: 3 weeks OAC or TOE; then ≥4 weeks OAC"
+      ],
+      [
+       "Ablation",
+       "First-line in paroxysmal AF; Class I in tachycardia-induced cardiomyopathy"
+      ],
+      [
+       "Comorbidities",
+       "BP, SGLT2i in HF, ≥10% weight loss, alcohol ≤3/week, exercise"
+      ],
+      [
+       "ACS + PCI",
+       "Aspirin ≤1 week, OAC + clopidogrel up to 12 months"
+      ],
+      [
+       "Device-detected AF",
+       "DOAC may be considered (IIb) if high stroke and low bleeding risk"
+      ]
+     ]
+    },
+    {
+     "t": "traps",
+     "items": [
+      "الـ CHA₂DS₂-VA اتشال منه النوع: نفس الحدود للست والراجل (٢ أو أكتر I، و١ IIa).",
+      "نوع الـ AF ونجاح الـ rhythm control ملهمش دعوة بقرار الـ anticoagulation.",
+      "الـ DOAC مفضّل إلا مع صمام ميكانيكي أو mitral stenosis متوسطة أو شديدة: warfarin.",
+      "متقللش جرعة الـ DOAC إلا لو الشروط متحققة.",
+      "الـ HAS-BLED مش سبب لمنع الـ OAC: صلّح عوامل النزيف.",
+      "الـ aspirin مش بديل للـ OAC.",
+      "الـ cardioversion من غير OAC أو TOE بقى خلال ٢٤ ساعة بس مش ٤٨.",
+      "الـ diltiazem والـ verapamil ممنوعين لو الـ LVEF ٤٠٪ أو أقل.",
+      "الـ dronedarone ممنوع في الـ permanent AF.",
+      "الـ SGLT2 inhibitor لأي AF مع HF أيًا كان الـ EF.",
+      "AF عريض ومتغير الشكل في شاب: WPW، ممنوع أدوية الـ AV node.",
+      "الـ HCM والـ amyloidosis: OAC مهما كان السكور."
+     ],
+     "items_en": [
+      "CHA₂DS₂-VA has no sex criterion: same thresholds for all (≥2 Class I, 1 Class IIa).",
+      "AF pattern and rhythm-control success do not change the anticoagulation decision.",
+      "DOAC preferred except mechanical valves or moderate–severe mitral stenosis (warfarin).",
+      "Do not reduce DOAC dose unless criteria are met.",
+      "HAS-BLED is not a reason to withhold OAC: correct modifiable bleeding risks.",
+      "Aspirin is not an alternative to OAC.",
+      "Cardioversion without OAC or TOE only if AF <24 h (not 48 h).",
+      "Avoid diltiazem/verapamil if LVEF ≤40%.",
+      "Dronedarone is contraindicated in permanent AF.",
+      "SGLT2 inhibitor for all AF with HF regardless of LVEF.",
+      "Broad, irregular, changing QRS in a young patient: pre-excited AF — no AV-nodal blockers.",
+      "HCM and amyloidosis: OAC regardless of score."
+     ]
+    }
+   ],
+   "card": [
+    {
+     "t": "idea",
+     "x": "الـ AF (atrial fibrillation) هو إن الأذين بيترعش بدل ما ينقبض، فالدم بيركد في الـ left atrial appendage ويعمل جلطة، والبطين بيمشي بسرعة ومن غير نظام. عشان كده جايدلاين ESC 2024 لخّص العلاج كله في كلمة **AF-CARE**: **C** عالج الأمراض المصاحبة، و**A** امنع الجلطة، و**R** ظبّط السرعة والنظم، و**E** راجع المريض كل شوية. والجلطة بتتقرر بالـ **CHA₂DS₂-VA** مش بنوع الـ AF ولا بالنظم.",
+     "x_en": "AF is uncoordinated atrial activation with loss of effective atrial contraction: blood stagnates in the left atrial appendage (thromboembolism) and the ventricular response is fast and irregular. The 2024 ESC guideline structures management as **AF-CARE**: **C**omorbidity and risk factor management, **A**void stroke and thromboembolism, **R**educe symptoms by rate and rhythm control, **E**valuation and dynamic reassessment. Anticoagulation is decided by **CHA₂DS₂-VA**, not by AF type or rhythm outcome."
+    },
+    {
+     "t": "h",
+     "x": "الأول: يعني إيه AF، وإزاي بنشخّصه",
+     "x_en": "Definition and diagnostic criteria",
+     "cat": "phys"
+    },
+    {
+     "t": "p",
+     "x": "الـ AF هو **supraventricular tachyarrhythmia**. الأذين بيتنشّط من غير تنسيق (uncoordinated atrial activation). فالأذين مبيعملش انقباض فعّال (ineffective atrial contraction). والنتيجة إن الإشارات بتوصل الـ AV node بشكل عشوائي، فالبطين بيدق بشكل **irregularly irregular**.",
+     "x_en": "AF is a supraventricular tachyarrhythmia with uncoordinated atrial electrical activation and consequently ineffective atrial contraction. Chaotic impulses bombard the AV node, giving an **irregularly irregular** ventricular response."
+    },
+    {
+     "t": "table",
+     "head": [
+      "المعيار",
+      "اللي لازم تفتكره"
+     ],
+     "rows": [
+      [
+       "شكل الـ ECG",
+       "الـ RR مش منتظم خالص، ومفيش P waves واضحة بتتكرر"
+      ],
+      [
+       "الدليل المطلوب",
+       "رسم ECG كامل ١٢ lead، أو single-lead أو multiple-lead لمدة ٣٠ ثانية على الأقل متواصلة"
+      ],
+      [
+       "مين يقرا",
+       "لازم دكتور يراجع الرسم بنفسه، مش الساعة أو الجهاز لوحده"
+      ],
+      [
+       "المحفوظة",
+       "شكلين وساعة: شكل الـ RR وشكل الـ P، و٣٠ ثانية"
+      ]
+     ],
+     "head_en": [
+      "Criterion",
+      "Key fact"
+     ],
+     "rows_en": [
+      [
+       "ECG features",
+       "Irregularly irregular RR intervals with no distinct repeating P waves"
+      ],
+      [
+       "Required evidence",
+       "A standard 12-lead ECG, or ≥30 s of a single- or multiple-lead ECG"
+      ],
+      [
+       "Interpretation",
+       "Must be reviewed by a physician (device or watch alone is not enough)"
+      ],
+      [
+       "Mnemonic (Arabic)",
+       "\"Two shapes and a clock\": RR pattern, P waves, 30 seconds"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الجايدلاين بيقول إن التشخيص لازم يتأكد بـ ECG، مش بساعة ذكية ولا بجس النبض بس. والساعة أو الـ patch بتنبّهك، لكن الرسم والدكتور هما اللي بيشخّصوا.",
+     "x_en": "Diagnosis requires ECG documentation reviewed by a physician (Class I). Pulse palpation, smartwatches and patches are screening tools only."
+    },
+    {
+     "t": "h",
+     "x": "الـ AF بيحصل إزاي؟ (trigger و substrate)",
+     "x_en": "Mechanism: triggers and substrate",
+     "cat": "phys"
+    },
+    {
+     "t": "p",
+     "x": "في العادي، الـ sinus node بيطلّع إشارة واحدة منتظمة تمشي على الأذينين بالترتيب. في الـ AF، فيه بؤر كهربا بتضرب بسرعة جدًا، وأشهر مكان ليها هو **عضلة الـ pulmonary veins** اللي داخلة في الـ left atrium. ودي اسمها الـ **trigger**.",
+     "x_en": "Normally the sinus node generates a single orderly wavefront. In AF, rapidly firing foci act as **triggers**, most commonly in myocardial sleeves of the **pulmonary veins** entering the left atrium."
+    },
+    {
+     "t": "p",
+     "x": "الـ trigger لوحده مش كفاية. لازم الأذين نفسه يكون 'أرض خصبة'، يعني متمطّط ومتليّف من الضغط العالي أو ضعف القلب أو السمنة أو السن. والتليّف ده بيقطّع الإشارة لموجات صغيرة كتير بتلف في دواير (re-entry). ودي اسمها الـ **substrate**.",
+     "x_en": "Triggers need a **substrate**: an atrium stretched and fibrosed by hypertension, heart failure, obesity or age, in which the wavefront breaks into multiple re-entrant wavelets."
+    },
+    {
+     "t": "note",
+     "k": "add",
+     "x": "تشبيه: الأذين العادي زي أوركسترا ليها مايسترو واحد (الـ sinus node). في الـ AF، كل عازف بيعزف لوحده في نفس الوقت، فالصوت دوشة، ومفيش انقباض واحد منظم.",
+     "x_en": "Analogy: normal atrial activation is an orchestra following one conductor; in AF every player plays independently — noise without coordinated contraction."
+    },
+    {
+     "t": "p",
+     "x": "وده بيشرح العلاج كله. الـ catheter ablation بيعزل الـ pulmonary veins كهربيًا (PVI: pulmonary vein isolation)، يعني بيشيل الـ trigger. وعلاج الضغط والوزن والكحول بيصلّح الـ substrate. عشان كده الـ ablation بينجح أكتر في الـ paroxysmal (المشكلة لسه trigger)، وأقل في الـ persistent (الـ substrate اتليّف).",
+     "x_en": "This explains management: pulmonary vein isolation removes triggers; risk factor control improves the substrate. Ablation therefore works best in paroxysmal AF (trigger-driven) and less well in persistent AF (substrate-driven)."
+    },
+    {
+     "t": "p",
+     "x": "وفيه قاعدة اسمها **AF begets AF**. كل ما الـ AF يستمر، خلايا الأذين بتقصّر فترة الراحة بتاعتها (electrical remodelling) وبتتليّف أكتر (structural remodelling). فالـ AF بيسهّل على نفسه إنه يفضل. وده سبب إن الـ rhythm control البدري أنجح.",
+     "x_en": "**AF begets AF**: sustained AF shortens atrial refractoriness (electrical remodelling) and promotes fibrosis (structural remodelling), favouring persistence — one rationale for early rhythm control."
+    },
+    {
+     "t": "p",
+     "x": "وليه البطين بيدق irregular؟ لأن مئات الإشارات بتوصل الـ AV node في الدقيقة، والـ AV node بيعدّي جزء منها بس بشكل عشوائي، والباقي بيقف جوه الـ node وبيأثر على اللي بعده (concealed conduction). فالمسافات بين الـ QRS بتبقى كلها مختلفة.",
+     "x_en": "The ventricular response is irregular because the AV node receives hundreds of impulses per minute and conducts them randomly; blocked impulses alter the node's refractoriness for the next (concealed conduction)."
+    },
+    {
+     "t": "p",
+     "x": "وليه بتتعمل جلطة؟ الـ Virchow triad بالظبط: ركود الدم (stasis) في الـ left atrial appendage لأنه مبقاش بينقبض، وتلف في بطانة الأذين (endothelial dysfunction)، وزيادة قابلية الدم للتجلط (hypercoagulability). وأكتر من ٩٠٪ من جلطات الـ AF غير الصمامي بتتكوّن في الـ appendage.",
+     "x_en": "Thrombus forms by Virchow's triad: stasis in the non-contracting left atrial appendage, endothelial dysfunction and hypercoagulability. Over 90% of thrombi in non-valvular AF arise in the appendage."
+    },
+    {
+     "t": "p",
+     "x": "وليه الـ AF السريع ممكن يضعّف العضلة؟ السرعة العالية لفترة طويلة بتستهلك طاقة العضلة وبتقلل وقت الامتلاء، فالـ EF بيقع (tachycardia-induced cardiomyopathy). والحلو إن العضلة بترجع لما السرعة أو النظم يتظبط، وده سبب إن الـ ablation فيها Class I.",
+     "x_en": "Sustained rapid rates deplete myocardial energy and shorten filling, causing **tachycardia-induced cardiomyopathy**; function recovers with rate or rhythm control, which is why ablation is Class I in this setting."
+    },
+    {
+     "t": "h",
+     "x": "حسابات ورقة الـ ECG وسرعة الـ AF",
+     "x_en": "ECG paper and calculating the ventricular rate in AF",
+     "cat": "phys"
+    },
+    {
+     "t": "p",
+     "x": "الورقة بتجري بسرعة ٢٥ مم في الثانية. فالمربع الصغير (١ مم) بياخد ٠٫٠٤ ثانية. والمربع الكبير (٥ مربعات صغيرة) بياخد ٠٫٢ ثانية. يعني ٥ مربعات كبيرة بالظبط ثانية واحدة. والـ rhythm strip العادي في الـ 12-lead طوله ١٠ ثواني، يعني ٥٠ مربع كبير.",
+     "x_en": "Standard paper speed is 25 mm/s: one small square (1 mm) = 0.04 s, one large square = 0.2 s, five large squares = 1 s. The rhythm strip of a 12-lead ECG lasts 10 s (50 large squares)."
+    },
+    {
+     "t": "p",
+     "x": "في الـ AF مينفعش تستخدم قاعدة ٣٠٠ على عدد المربعات، لأن المسافة بين كل QRS والتاني بتتغير. الحل إنك تعد الـ QRS في مدة معروفة وتضرب. والقانون: السرعة تساوي عدد الـ QRS مضروب في ٦٠ مقسوم على عدد الثواني اللي عدّيت فيها.",
+     "x_en": "The 300 rule fails in AF because RR intervals vary. Count QRS complexes over a known duration instead: rate = number of QRS complexes × 60 ÷ seconds counted."
+    },
+    {
+     "t": "table",
+     "head": [
+      "المثال",
+      "الحساب",
+      "الناتج"
+     ],
+     "rows": [
+      [
+       "عدّيت ٢٢ QRS في الـ strip كله (١٠ ثواني)",
+       "٢٢ في ٦",
+       "١٣٢ نبضة في الدقيقة"
+      ],
+      [
+       "عدّيت ١٥ QRS في ٦ ثواني (٣٠ مربع كبير)",
+       "١٥ في ١٠",
+       "١٥٠ نبضة في الدقيقة"
+      ],
+      [
+       "عدّيت ٩ QRS في ٣ ثواني (١٥ مربع كبير)",
+       "٩ في ٢٠",
+       "١٨٠ نبضة في الدقيقة"
+      ],
+      [
+       "عدّيت ١٨ QRS في الـ ١٠ ثواني",
+       "١٨ في ٦",
+       "١٠٨، يعني تحت ١١٠: هدف الـ lenient rate control اتحقق"
+      ]
+     ],
+     "head_en": [
+      "Example",
+      "Calculation",
+      "Result"
+     ],
+     "rows_en": [
+      [
+       "22 QRS in the full 10-s strip",
+       "22 × 6",
+       "132 bpm"
+      ],
+      [
+       "15 QRS in 6 s (30 large squares)",
+       "15 × 10",
+       "150 bpm"
+      ],
+      [
+       "9 QRS in 3 s (15 large squares)",
+       "9 × 20",
+       "180 bpm"
+      ],
+      [
+       "18 QRS in 10 s",
+       "18 × 6",
+       "108 bpm — below the lenient target of 110"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "add",
+     "x": "عشان تتأكد إن المدة صح، عد المربعات الكبيرة: كل ٥ مربعات كبيرة ثانية. ولو الجهاز شغال بسرعة ٥٠ مم في الثانية، كل الأرقام دي بتتقسم على ٢.",
+     "x_en": "Always confirm the duration by counting large squares (five per second). At 50 mm/s paper speed every time value halves."
+    },
+    {
+     "t": "h",
+     "x": "أنواع الـ AF",
+     "x_en": "Classification by temporal pattern",
+     "cat": "cause"
+    },
+    {
+     "t": "table",
+     "head": [
+      "النوع",
+      "التعريف"
+     ],
+     "rows": [
+      [
+       "First diagnosed",
+       "أول مرة يتشخّص، أيًا كانت مدته أو أعراضه"
+      ],
+      [
+       "Paroxysmal",
+       "بيقف لوحده أو بتدخّل خلال ٧ أيام"
+      ],
+      [
+       "Persistent",
+       "مستمر أكتر من ٧ أيام، ومش بيقف لوحده"
+      ],
+      [
+       "Long-standing persistent",
+       "مستمر ١٢ شهر أو أكتر، والخطة لسه rhythm control"
+      ],
+      [
+       "Permanent",
+       "قرار مشترك بين الدكتور والمريض إننا مش هنحاول نرجّع النظم تاني"
+      ]
+     ],
+     "head_en": [
+      "Type",
+      "Definition"
+     ],
+     "rows_en": [
+      [
+       "First diagnosed",
+       "Not diagnosed before, irrespective of duration or symptoms"
+      ],
+      [
+       "Paroxysmal",
+       "Terminates spontaneously or with intervention within 7 days"
+      ],
+      [
+       "Persistent",
+       "Continuous for >7 days, not self-terminating"
+      ],
+      [
+       "Long-standing persistent",
+       "Continuous for ≥12 months when rhythm control is still intended"
+      ],
+      [
+       "Permanent",
+       "A shared decision that no further attempts to restore sinus rhythm will be made"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "المحفوظة: **أسبوع، سنة، قرار**. الأسبوع بيفصل الـ paroxysmal عن الـ persistent. والسنة بتفصل الـ persistent عن الـ long-standing. والقرار هو اللي بيعمل الـ permanent، مش المدة.",
+     "x_en": "Mnemonic: one week (paroxysmal vs persistent), one year (long-standing persistent), one decision (permanent is defined by the decision, not by duration)."
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "الـ permanent AF مش معناه إن الـ AF بقاله سنين. ده قرار. ولو رجعت قررت تعمل rhythm control، اسمه بيرجع long-standing persistent.",
+     "x_en": "Permanent AF is an attitude, not a duration; if rhythm control is reconsidered, it is reclassified as long-standing persistent."
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "نوع الـ AF ملوش دعوة بقرار الـ anticoagulation. الـ paroxysmal بيعمل جلطة زي الـ permanent، والقرار بالـ CHA₂DS₂-VA بس.",
+     "x_en": "AF pattern does not determine anticoagulation; paroxysmal AF carries thromboembolic risk and the decision rests on CHA₂DS₂-VA."
+    },
+    {
+     "t": "h",
+     "x": "الـ AF اللي الجهاز بيلقطه (device-detected subclinical AF)",
+     "x_en": "Device-detected subclinical AF",
+     "cat": "cause"
+    },
+    {
+     "t": "p",
+     "x": "ده AF من غير أعراض، الجهاز المزروع هو اللي لقطه، زي الـ pacemaker أو الـ ICD (implantable cardioverter-defibrillator) أو الـ loop recorder. ومتأكدناش منه بـ ECG عادي. ونوبات قصيرة غالبًا، فخطر الجلطة فيه أقل من الـ AF الإكلينيكي.",
+     "x_en": "Asymptomatic AF detected by implanted devices (pacemaker, ICD, implantable loop recorder) without confirmation on a surface ECG. Episodes are usually short and the thromboembolic risk is lower than in clinical AF."
+    },
+    {
+     "t": "note",
+     "k": "new",
+     "x": "جايدلاين ٢٠٢٤ (بعد تجربتي NOAH-AFNET 6 و ARTESiA): ممكن نفكر في DOAC (direct oral anticoagulant) لمجموعات مختارة عندها خطر جلطة عالي ومفيش عندها عوامل نزيف كبيرة، والتوصية Class IIb. والسبب إن الـ DOAC قلّل الجلطة بس زوّد النزيف، والمكسب صغير.",
+     "x_en": "ESC 2024 (after NOAH-AFNET 6 and ARTESiA): DOAC therapy may be considered in selected patients with asymptomatic device-detected subclinical AF who have high estimated stroke risk and no major bleeding risk factors (Class IIb). The absolute benefit is small because DOACs reduced stroke but increased bleeding."
+    },
+    {
+     "t": "note",
+     "k": "add",
+     "x": "حوالي ٦ إلى ٩٪ في السنة من الـ subclinical AF بيتحول لـ AF إكلينيكي، فلازم متابعة وإعادة تقييم حتى لو قررنا منديش anticoagulation.",
+     "x_en": "Progression to clinical AF occurs in about 6–9% per year, so follow-up and reassessment are needed whatever the initial anticoagulation decision."
+    },
+    {
+     "t": "h",
+     "x": "الأعراض وإزاي نمسك الرسم",
+     "x_en": "Presentation and capturing the rhythm",
+     "cat": "clin"
+    },
+    {
+     "t": "p",
+     "x": "المريض ممكن يجي بخفقان أو نهجان أو تعب أو دوخة. وكتير ملوش أعراض خالص، ويتكشف صدفة أو بعد جلطة في المخ. والأعراض مش بتمشي مع النظم بشكل دقيق، فمينفعش تعتمد عليها لوحدها.",
+     "x_en": "Presentation ranges from palpitations, dyspnoea, fatigue and dizziness to no symptoms, with AF discovered incidentally or after a stroke. Symptoms correlate poorly with rhythm."
+    },
+    {
+     "t": "p",
+     "x": "عشان تجيب الـ ٣٠ ثانية المطلوبة عمليًا: دوس زرار **rhythm** في جهاز الـ ECG فيطلع strip طويل. أو اطبع من الـ monitor في الطوارئ أو العناية. ولو النوبات متقطعة، اعمل **Holter** لمدة ٢٤ إلى ٤٨ ساعة أو أكتر.",
+     "x_en": "In practice a ≥30-s recording is obtained with the rhythm-strip function of the ECG machine, a printout from the bedside monitor, or ambulatory (Holter) monitoring for intermittent episodes."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الجهاز",
+      "بيعمل إيه",
+      "امتى"
+     ],
+     "rows": [
+      [
+       "Implantable loop recorder",
+       "بيسجّل بس، مبيعالجش. بيتزرع تحت الجلد ويفضل لحد ٣ سنين",
+       "نوبات نادرة، أو بعد cryptogenic stroke"
+      ],
+      [
+       "Wearable cardioverter-defibrillator (LifeVest)",
+       "صديري بيلقط الـ VT والـ VF ويدّي shock",
+       "حماية مؤقتة من الموت المفاجئ لحد ما نقرر ICD"
+      ],
+      [
+       "Holter",
+       "تسجيل خارجي ٢٤ ساعة إلى أسبوعين",
+       "أعراض كل يوم أو كل كام يوم"
+      ]
+     ],
+     "head_en": [
+      "Device",
+      "What it does",
+      "When"
+     ],
+     "rows_en": [
+      [
+       "Implantable loop recorder",
+       "Records only, no therapy; subcutaneous, up to ~3 years",
+       "Infrequent episodes, cryptogenic stroke"
+      ],
+      [
+       "Wearable cardioverter-defibrillator",
+       "Vest that detects VT/VF and delivers a shock",
+       "Temporary protection from sudden death while ICD decision is pending"
+      ],
+      [
+       "Holter monitor",
+       "External recording, 24 h to 2 weeks",
+       "Frequent (daily or near-daily) symptoms"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "الـ loop recorder بيشخّص بس، والـ wearable defibrillator بيعالج الـ VF. متلخبطش بينهم في السؤال.",
+     "x_en": "A loop recorder diagnoses; a wearable defibrillator treats ventricular arrhythmias."
+    },
+    {
+     "t": "h",
+     "x": "التقييم الأولي وإعادة التقييم (E في الـ AF-CARE)",
+     "x_en": "Initial evaluation and dynamic reassessment (E)",
+     "cat": "dx"
+    },
+    {
+     "t": "p",
+     "x": "كل مريض AF جديد محتاج تقييم يكشف السبب والعوامل اللي بتزوده. وده بيشمل تاريخ مرضي وفحص، وتحاليل فيها وظائف كلى وكبد وصورة دم والـ TSH والسكر التراكمي. وبيشمل **echocardiography** (TTE: transthoracic echocardiogram) لما تفرق في العلاج، زي إنها تكشف ضعف عضلة أو صمام.",
+     "x_en": "Every patient with newly diagnosed AF needs history, examination, blood tests (renal and liver function, full blood count, thyroid function, HbA1c) and transthoracic echocardiography where it will guide treatment."
+    },
+    {
+     "t": "p",
+     "x": "الـ E معناها كمان إن الخطة بتتراجع كل ٦ إلى ١٢ شهر، أو أسرع لو حاجة اتغيرت. لأن الـ CHA₂DS₂-VA بيزيد مع السن، ووظائف الكلى بتتغير جرعة الـ DOAC معاها، وعوامل الخطر ممكن تظهر جديدة.",
+     "x_en": "Evaluation is dynamic: reassess at 6–12 months or after any change, because CHA₂DS₂-VA rises with age, renal function alters DOAC dosing, and new risk factors emerge."
+    },
+    {
+     "t": "note",
+     "k": "add",
+     "x": "الـ TSH لازم يتعمل في كل AF جديد، لأن الـ thyrotoxicosis سبب ممكن يتعالج ويوقف الـ AF.",
+     "x_en": "Check thyroid function in all new AF: thyrotoxicosis is a reversible cause."
+    },
+    {
+     "t": "note",
+     "k": "link",
+     "x": "الـ AF مع زيادة نشاط الدرقية: الـ beta-blocker هو العلاج الأول للسرعة لحد ما الغدة تتظبط. والتفاصيل في شابتر الـ Endocrine، موضوع الـ hyperthyroidism.",
+     "x_en": "AF in thyrotoxicosis: beta-blocker for rate control until euthyroid — see Endocrine, hyperthyroidism."
+    },
+    {
+     "t": "h",
+     "x": "الـ C: الأمراض المصاحبة وعوامل الخطر",
+     "x_en": "C — Comorbidity and risk factor management",
+     "cat": "tx"
+    },
+    {
+     "t": "p",
+     "x": "الفكرة إن الأذين بيتمط ويتليّف من الضغط العالي وضعف القلب والسمنة والسكر والكحول وانقطاع النفس في النوم. والتليّف ده هو الأرض اللي الـ AF بيعيش عليها. فلو قللت العوامل دي، الـ AF بيقل ويتأخر تطوره، وأي علاج تاني بينجح أكتر.",
+     "x_en": "Hypertension, heart failure, obesity, diabetes, alcohol and sleep apnoea all cause atrial stretch and fibrosis, the substrate that sustains AF. Treating them reduces AF burden, slows progression and improves the success of rhythm control."
+    },
+    {
+     "t": "table",
+     "head": [
+      "العامل",
+      "توصية ESC 2024",
+      "الدرجة"
+     ],
+     "rows": [
+      [
+       "الضغط العالي",
+       "علاجه لتقليل التكرار والتطور والجلطة",
+       "I"
+      ],
+      [
+       "Heart failure",
+       "علاج HF مناسب، و SGLT2 inhibitors لأي AF مع HF أيًا كان الـ EF (ejection fraction)",
+       "I"
+      ],
+      [
+       "السمنة",
+       "نزول الوزن ١٠٪ أو أكتر لو BMI فوق ٢٥",
+       "I"
+      ],
+      [
+       "الكحول",
+       "تقليله لـ ٣ مشروبات أو أقل في الأسبوع (٣٠ جرام أو أقل)",
+       "I"
+      ],
+      [
+       "الرياضة",
+       "برنامج رياضة مناسب في الـ paroxysmal والـ persistent",
+       "I"
+      ],
+      [
+       "السكر",
+       "تظبيط السكر كويس، و metformin أو SGLT2 inhibitor لمنع الـ AF",
+       "I و IIa"
+      ],
+      [
+       "انقطاع النفس في النوم (OSA)",
+       "علاجه ممكن يتفكر فيه، والـ screening بالأسئلة لوحدها ممنوع",
+       "IIb و III"
+      ],
+      [
+       "Bariatric surgery",
+       "ممكن مع الـ rhythm control في السمنة المفرطة",
+       "IIb"
+      ]
+     ],
+     "head_en": [
+      "Risk factor",
+      "ESC 2024 recommendation",
+      "Class"
+     ],
+     "rows_en": [
+      [
+       "Hypertension",
+       "Treat to reduce recurrence, progression and stroke",
+       "I"
+      ],
+      [
+       "Heart failure",
+       "Guideline-directed HF therapy; SGLT2 inhibitors in AF with HF regardless of LVEF",
+       "I"
+      ],
+      [
+       "Obesity",
+       "Weight loss target ≥10% if BMI >25 kg/m²",
+       "I"
+      ],
+      [
+       "Alcohol",
+       "Reduce to ≤3 standard drinks (≤30 g) per week",
+       "I"
+      ],
+      [
+       "Exercise",
+       "Tailored exercise programme in paroxysmal/persistent AF",
+       "I"
+      ],
+      [
+       "Diabetes",
+       "Effective glycaemic control; metformin or SGLT2 inhibitor to prevent AF",
+       "I / IIa"
+      ],
+      [
+       "Obstructive sleep apnoea",
+       "Management may be considered; symptom questionnaires alone not recommended for screening",
+       "IIb / III"
+      ],
+      [
+       "Bariatric surgery",
+       "May be considered with rhythm control in obesity",
+       "IIb"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الـ SGLT2 inhibitor في أي مريض AF عنده heart failure، سواء الـ EF واطي أو محفوظ، لأنه بيقلل دخول المستشفى والوفاة القلبية. ده Class I.",
+     "x_en": "SGLT2 inhibitors are recommended in all patients with AF and HF regardless of LVEF to reduce HF hospitalisation and cardiovascular death (Class I)."
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "الـ OSA: الجايدلاين رافض الـ screening بالأسئلة لوحدها زي STOP-BANG، لأن مرضى الـ AF غالبًا مبيشتكوش من نوم النهار. فالأسئلة بتفوّت كتير.",
+     "x_en": "Symptom-based questionnaires alone are not recommended to screen for OSA in AF, as daytime sleepiness is often absent."
+    },
+    {
+     "t": "h",
+     "x": "الـ A: منع الجلطة",
+     "x_en": "A — Avoid stroke and thromboembolism",
+     "cat": "tx"
+    },
+    {
+     "t": "p",
+     "x": "الجلطة بتتعمل في الـ left atrial appendage، لأنه جيب أعمى والدم بيركد فيه لما الأذين يبطّل ينقبض. والجلطة بتطلع تروح للمخ في الغالب. عشان كده الـ anticoagulation هو أهم علاج بيطوّل العمر في الـ AF.",
+     "x_en": "Thrombus forms in the left atrial appendage, a blind pouch where blood stagnates once atrial contraction is lost; embolism to the brain is the main consequence. Anticoagulation is therefore the key prognostic therapy in AF."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الحرف",
+      "المعنى",
+      "النقط"
+     ],
+     "rows": [
+      [
+       "C",
+       "Congestive heart failure",
+       "١"
+      ],
+      [
+       "H",
+       "Hypertension",
+       "١"
+      ],
+      [
+       "A₂",
+       "Age من ٧٥ وفوق",
+       "٢"
+      ],
+      [
+       "D",
+       "Diabetes",
+       "١"
+      ],
+      [
+       "S₂",
+       "Stroke أو TIA أو جلطة شريانية قبل كده",
+       "٢"
+      ],
+      [
+       "V",
+       "Vascular disease: جلطة قلب قديمة أو شرايين طرفية أو plaque في الأورطى",
+       "١"
+      ],
+      [
+       "A",
+       "Age من ٦٥ لـ ٧٤",
+       "١"
+      ]
+     ],
+     "head_en": [
+      "Letter",
+      "Meaning",
+      "Points"
+     ],
+     "rows_en": [
+      [
+       "C",
+       "Congestive heart failure",
+       "1"
+      ],
+      [
+       "H",
+       "Hypertension",
+       "1"
+      ],
+      [
+       "A₂",
+       "Age ≥75 years",
+       "2"
+      ],
+      [
+       "D",
+       "Diabetes mellitus",
+       "1"
+      ],
+      [
+       "S₂",
+       "Prior stroke, TIA or arterial thromboembolism",
+       "2"
+      ],
+      [
+       "V",
+       "Vascular disease (prior MI, PAD, aortic plaque)",
+       "1"
+      ],
+      [
+       "A",
+       "Age 65–74 years",
+       "1"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "new",
+     "x": "جايدلاين ٢٠٢٤ شال الـ Sc (النوع: أنثى) وبقى اسمه **CHA₂DS₂-VA**. والسبب إن كون المريضة ست كان بيزوّد الخطر بس لما يكون فيه عوامل تانية، فشيله خلّى الحدود واحدة للرجالة والستات.",
+     "x_en": "ESC 2024 removed female sex: the score is now **CHA₂DS₂-VA**, with identical thresholds for men and women, because female sex was a risk modifier rather than an independent risk factor."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الـ CHA₂DS₂-VA",
+      "القرار",
+      "الدرجة"
+     ],
+     "rows": [
+      [
+       "٢ أو أكتر",
+       "Anticoagulation موصى بيه",
+       "I"
+      ],
+      [
+       "١",
+       "Anticoagulation يتفكر فيه",
+       "IIa"
+      ],
+      [
+       "صفر",
+       "مفيش anticoagulation",
+       "—"
+      ],
+      [
+       "HCM (hypertrophic cardiomyopathy) أو cardiac amyloidosis",
+       "Anticoagulation مهما كان السكور",
+       "I"
+      ]
+     ],
+     "head_en": [
+      "CHA₂DS₂-VA",
+      "Decision",
+      "Class"
+     ],
+     "rows_en": [
+      [
+       "≥2",
+       "Oral anticoagulation recommended",
+       "I"
+      ],
+      [
+       "1",
+       "Oral anticoagulation should be considered",
+       "IIa"
+      ],
+      [
+       "0",
+       "No anticoagulation",
+       "—"
+      ],
+      [
+       "HCM or cardiac amyloidosis",
+       "Oral anticoagulation regardless of score",
+       "I"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "الـ DOACs (apixaban و rivaroxaban و edoxaban و dabigatran) مفضلة على الـ warfarin، لأنها بتقلل النزيف في المخ وملهاش متابعة INR. والاستثناء اللي لازم تحفظه: **صمام ميكانيكي** أو **mitral stenosis متوسطة أو شديدة**، وهنا الـ warfarin بس.",
+     "x_en": "DOACs (apixaban, rivaroxaban, edoxaban, dabigatran) are preferred over VKAs because of less intracranial haemorrhage and no INR monitoring. Exceptions: mechanical heart valves and moderate-to-severe mitral stenosis, where a VKA (warfarin) is required."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الدوا",
+      "الجرعة العادية",
+      "تقليل الجرعة امتى"
+     ],
+     "rows": [
+      [
+       "Apixaban",
+       "٥ مجم مرتين",
+       "٢٫٥ مجم مرتين لو فيه ٢ من ٣: سن ٨٠ أو أكتر، وزن ٦٠ كجم أو أقل، كرياتينين ١٣٣ ميكرومول أو أكتر"
+      ],
+      [
+       "Rivaroxaban",
+       "٢٠ مجم مرة مع الأكل",
+       "١٥ مجم لو الـ CrCl من ١٥ لـ ٤٩"
+      ],
+      [
+       "Edoxaban",
+       "٦٠ مجم مرة",
+       "٣٠ مجم لو CrCl من ١٥ لـ ٥٠، أو وزن ٦٠ أو أقل، أو أدوية P-gp inhibitors معينة"
+      ],
+      [
+       "Dabigatran",
+       "١٥٠ مجم مرتين",
+       "١١٠ مجم مرتين لو سن ٨٠ أو أكتر أو مع verapamil؛ وممنوع لو CrCl تحت ٣٠"
+      ],
+      [
+       "Warfarin",
+       "INR من ٢ لـ ٣",
+       "الـ TTR (time in therapeutic range) لازم أكتر من ٧٠٪، وإلا حوّل لـ DOAC"
+      ]
+     ],
+     "head_en": [
+      "Drug",
+      "Standard dose",
+      "Dose reduction"
+     ],
+     "rows_en": [
+      [
+       "Apixaban",
+       "5 mg twice daily",
+       "2.5 mg twice daily if ≥2 of: age ≥80 y, weight ≤60 kg, creatinine ≥133 µmol/L"
+      ],
+      [
+       "Rivaroxaban",
+       "20 mg once daily with food",
+       "15 mg if CrCl 15–49 mL/min"
+      ],
+      [
+       "Edoxaban",
+       "60 mg once daily",
+       "30 mg if CrCl 15–50 mL/min, weight ≤60 kg, or certain P-gp inhibitors"
+      ],
+      [
+       "Dabigatran",
+       "150 mg twice daily",
+       "110 mg twice daily if age ≥80 y or on verapamil; avoid if CrCl <30 mL/min"
+      ],
+      [
+       "Warfarin",
+       "Target INR 2.0–3.0",
+       "Time in therapeutic range should exceed 70%; otherwise switch to a DOAC"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الجرعة الكاملة هي القاعدة. تقليل جرعة الـ DOAC من غير ما المريض يحقق شروط التقليل ممنوع (Class III)، لأنه بيزوّد الجلطة من غير ما يقلل النزيف فعلًا.",
+     "x_en": "Use full standard DOAC doses unless dose-reduction criteria are met; inappropriate under-dosing increases thromboembolism without reducing bleeding (Class III)."
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "سكور النزيف زي HAS-BLED مش بيستخدم عشان تقرر تدي أو تمنع الـ anticoagulation (Class III). استخدمه عشان تلاقي العوامل اللي تتصلّح: ضغط عالي، أدوية زي NSAIDs والـ aspirin، كحول، INR مش ثابت.",
+     "x_en": "Bleeding risk scores must not be used to decide on starting or withdrawing anticoagulation (Class III); instead, identify and correct modifiable bleeding risk factors."
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "الـ aspirin أو الـ clopidogrel مش بديل للـ anticoagulation في منع الجلطة (Class III). ودمجهم مع الـ OAC (oral anticoagulant) ممنوع إلا لو فيه حدث وعائي حاد زي ACS (acute coronary syndrome).",
+     "x_en": "Antiplatelet drugs are not an alternative to anticoagulation (Class III), and should not be added to OAC except for acute vascular events such as ACS."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الموقف",
+      "اللي بنعمله"
+     ],
+     "rows": [
+      [
+       "AF مع ACS واتعمله PCI من غير مضاعفات",
+       "وقف الـ aspirin بدري (أسبوع أو أقل)، وكمّل OAC مع clopidogrel لحد ١٢ شهر، وبعدها OAC لوحده"
+      ],
+      [
+       "AF مع chronic coronary syndrome واتعمله PCI",
+       "OAC مع clopidogrel لحد ٦ شهور، وبعدها OAC لوحده"
+      ],
+      [
+       "مريض عنده موانع دائمة للـ OAC",
+       "Percutaneous LAAO (left atrial appendage occlusion) ممكن يتفكر فيه (IIb)"
+      ],
+      [
+       "مريض AF داخل جراحة قلب",
+       "Surgical LAA exclusion إضافة للـ OAC، مش بدل منه (I)"
+      ],
+      [
+       "جلطة مخ رغم الـ OAC",
+       "متضيفش antiplatelet، ومتغيرش الـ DOAC من غير سبب؛ دوّر على السبب والالتزام والجرعة"
+      ]
+     ],
+     "head_en": [
+      "Situation",
+      "Management"
+     ],
+     "rows_en": [
+      [
+       "AF with ACS and uncomplicated PCI",
+       "Stop aspirin early (≤1 week); continue OAC + clopidogrel up to 12 months, then OAC alone"
+      ],
+      [
+       "AF with chronic coronary syndrome and PCI",
+       "OAC + clopidogrel up to 6 months, then OAC alone"
+      ],
+      [
+       "Absolute contraindication to long-term OAC",
+       "Percutaneous LAA occlusion may be considered (IIb)"
+      ],
+      [
+       "AF patient undergoing cardiac surgery",
+       "Surgical LAA exclusion as an adjunct to OAC (I)"
+      ],
+      [
+       "Ischaemic stroke despite OAC",
+       "Do not add antiplatelet or switch DOAC empirically; look for cause, adherence and dosing"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "الـ R: ظبط السرعة (rate control)",
+     "x_en": "R — Rate control",
+     "cat": "tx"
+    },
+    {
+     "t": "p",
+     "x": "الـ rate control بيستخدم في الحالات الحادة، ومع الـ rhythm control، أو لوحده كاستراتيجية. والهدف المبدئي **أقل من ١١٠ في الراحة** (lenient)، بناءً على تجربة RACE II اللي لقت إن الهدف السهل ده مش أوحش من الهدف الصارم تحت ٨٠. ولو الأعراض مستمرة، بنضيّق الهدف.",
+     "x_en": "Rate control is used acutely, alongside rhythm control, or as the sole strategy. The initial target is a resting heart rate <110 bpm (lenient), based on RACE II (non-inferior to strict <80 bpm); a stricter target is used if symptoms persist."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الـ LVEF",
+      "الأدوية",
+      "ليه"
+     ],
+     "rows": [
+      [
+       "أكتر من ٤٠٪",
+       "Beta-blocker أو diltiazem أو verapamil أو digoxin",
+       "الـ calcium channel blockers بتبطّأ الـ AV node، والعضلة قوية تستحمل تقليل الانقباض"
+      ],
+      [
+       "٤٠٪ أو أقل",
+       "Beta-blocker و/أو digoxin",
+       "الـ diltiazem والـ verapamil بيضعفوا الانقباض فيوقّعوا القلب الضعيف"
+      ],
+      [
+       "فشل كل التركيبات",
+       "Amiodarone كآخر حل، أو AV node ablation مع pacing",
+       "الـ amiodarone سمّيته عالية على المدى الطويل"
+      ]
+     ],
+     "head_en": [
+      "LVEF",
+      "Drugs",
+      "Rationale"
+     ],
+     "rows_en": [
+      [
+       ">40%",
+       "Beta-blocker, diltiazem, verapamil or digoxin",
+       "Non-dihydropyridine CCBs slow AV conduction; preserved function tolerates negative inotropy"
+      ],
+      [
+       "≤40%",
+       "Beta-blocker and/or digoxin",
+       "Diltiazem/verapamil are negatively inotropic and worsen HFrEF"
+      ],
+      [
+       "Refractory",
+       "Amiodarone as last resort, or AV node ablation with pacing",
+       "Long-term amiodarone toxicity"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "الـ dronedarone ممنوع للـ rate control في الـ permanent AF (Class III)، لأن تجربة PALLAS لقته بيزوّد الـ heart failure والجلطة والوفاة القلبية.",
+     "x_en": "Dronedarone must not be used for rate control in permanent AF (Class III): PALLAS showed more heart failure, stroke and cardiovascular death."
+    },
+    {
+     "t": "note",
+     "k": "add",
+     "x": "الـ digoxin بيبطّأ السرعة في الراحة بس، لأنه شغال عن طريق الـ vagus، والـ vagal tone بيقل مع المجهود. فمش كويس لوحده للمريض النشيط.",
+     "x_en": "Digoxin acts via vagal tone, so it controls resting but not exercise heart rate; it is a poor sole agent in active patients."
+    },
+    {
+     "t": "h",
+     "x": "الـ R: رجوع النظم (rhythm control)",
+     "x_en": "R — Rhythm control",
+     "cat": "tx"
+    },
+    {
+     "t": "p",
+     "x": "الـ rhythm control بيتفكر فيه لكل مريض مناسب، والهدف الأساسي منه هو تقليل الأعراض وتحسين جودة الحياة. وفي مجموعات مختارة بيحسّن العمر كمان: الـ AF الجديد خلال ١٢ شهر من التشخيص مع خطر جلطة (تجربة EAST-AFNET 4)، والـ HFrEF اللي الـ AF هو سببه.",
+     "x_en": "Rhythm control should be considered in all suitable patients, primarily to reduce symptoms and improve quality of life; in selected groups it improves outcomes — early rhythm control within 12 months of diagnosis in patients at thromboembolic risk (EAST-AFNET 4) and HFrEF due to or worsened by AF."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الموقف",
+      "اللي بنعمله",
+      "الدرجة"
+     ],
+     "rows": [
+      [
+       "Haemodynamic instability",
+       "Electrical cardioversion فورًا",
+       "I"
+      ],
+      [
+       "مستقر وجديد",
+       "ممكن نستنى يرجع لوحده (wait-and-see) بدل الـ cardioversion الفوري، زي تجربة RACE 7",
+       "IIa"
+      ],
+      [
+       "قبل cardioversion مخطط",
+       "OAC ٣ أسابيع على الأقل، أو TOE (transoesophageal echocardiography) ينفي الجلطة",
+       "I"
+      ],
+      [
+       "مدة الـ AF أكتر من ٢٤ ساعة",
+       "ممنوع cardioversion بدري من غير ٣ أسابيع OAC أو TOE",
+       "III"
+      ],
+      [
+       "بعد الـ cardioversion",
+       "OAC ٤ أسابيع على الأقل، وبعدها حسب الـ CHA₂DS₂-VA",
+       "I"
+      ]
+     ],
+     "head_en": [
+      "Situation",
+      "Management",
+      "Class"
+     ],
+     "rows_en": [
+      [
+       "Haemodynamic instability",
+       "Immediate electrical cardioversion",
+       "I"
+      ],
+      [
+       "Stable, recent onset",
+       "Wait-and-see for spontaneous conversion as an alternative to immediate cardioversion (RACE 7)",
+       "IIa"
+      ],
+      [
+       "Before planned cardioversion",
+       "≥3 weeks therapeutic OAC or TOE to exclude thrombus",
+       "I"
+      ],
+      [
+       "AF duration >24 h",
+       "No early cardioversion without 3 weeks OAC or TOE",
+       "III"
+      ],
+      [
+       "After cardioversion",
+       "OAC for ≥4 weeks, then according to CHA₂DS₂-VA",
+       "I"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "ليه ٣ أسابيع قبل الـ cardioversion؟ لأن أي جلطة صغيرة موجودة بتحتاج حوالي أسبوعين لتلاتة عشان تلزق في الجدار وتتنظّم (organise)، فمتطلعش لما الأذين يرجع ينقبض. والـ OAC بيمنع تكوين جلطة جديدة في الفترة دي.",
+     "x_en": "Three weeks of anticoagulation before cardioversion allows any existing thrombus to organise and adhere, while preventing new thrombus formation."
+    },
+    {
+     "t": "p",
+     "x": "وليه ٤ أسابيع بعدها حتى لو المريض CHA₂DS₂-VA صفر؟ لأن الأذين بعد الـ cardioversion بيفضل 'مخدّر' كام أسبوع (atrial stunning): الكهربا رجعت بس الانقباض الميكانيكي لسه ضعيف، فالدم لسه بيركد. والاستثناء الوحيد: AF أقل من ٢٤ ساعة ومفيش أي عامل خطر، هنا الـ OAC بعد كده اختياري.",
+     "x_en": "Four weeks after cardioversion because of **atrial stunning**: electrical recovery precedes mechanical recovery, so stasis persists. Only when AF lasted <24 h and there are no thromboembolic risk factors is post-cardioversion OAC optional."
+    },
+    {
+     "t": "note",
+     "k": "add",
+     "x": "تشبيه: الأذين بعد الـ cardioversion زي رجل كانت في الجبس. الجبس اتشال (الكهربا رجعت)، بس العضلة لسه ضعيفة ومحتاجة وقت قبل ما تمشي كويس.",
+     "x_en": "Analogy: after cardioversion the atrium is like a leg just out of plaster — the cast is off (electrical rhythm restored) but the muscle needs weeks to regain strength."
+    },
+    {
+     "t": "note",
+     "k": "new",
+     "x": "الحد اتغير من ٤٨ ساعة لـ **٢٤ ساعة** في جايدلاين ٢٠٢٤، لأن البيانات بتقول إن خطر الجلطة بيبدأ بدري عن ٤٨ ساعة، ووقت بداية الـ AF غالبًا مش معروف بالظبط. وبنوك الأسئلة القديمة لسه ممكن تكتب ٤٨ ساعة: في الامتحان، اختار ٤٨ لو السؤال واضح إنه على جايدلاين NICE القديم، وإلا خليك على ٢٤.",
+     "x_en": "ESC 2024 lowered the threshold for early cardioversion without prior anticoagulation or TOE from 48 h to **24 h**, because thromboembolic risk rises earlier and onset is often uncertain. Older banks (and NICE) may still use 48 h."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الحالة",
+      "الـ pharmacological cardioversion"
+     ],
+     "rows": [
+      [
+       "قلب سليم، مفيش LVH شديد ولا HFrEF ولا CAD",
+       "Flecainide أو propafenone (و pill-in-the-pocket للنوبات القليلة)"
+      ],
+      [
+       "مفيش ACS حديثة ولا HFrEF ولا aortic stenosis شديد",
+       "Vernakalant"
+      ],
+      [
+       "LVH شديد أو HFrEF أو CAD",
+       "Amiodarone"
+      ]
+     ],
+     "head_en": [
+      "Patient",
+      "Pharmacological cardioversion"
+     ],
+     "rows_en": [
+      [
+       "No severe LVH, HFrEF or coronary disease",
+       "Flecainide or propafenone (also as pill-in-the-pocket)"
+      ],
+      [
+       "No recent ACS, HFrEF or severe aortic stenosis",
+       "Vernakalant"
+      ],
+      [
+       "Severe LVH, HFrEF or coronary disease",
+       "Amiodarone"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "الـ flecainide ممنوع في الـ structural heart disease، لأن تجربة CAST لقت إن الـ class IC بيزوّد الوفاة بعد جلطة القلب. ودايمًا يتدي معاه دوا بيبطّأ الـ AV node، عشان ممكن يحوّل الـ AF لـ flutter بسرعة ١:١.",
+     "x_en": "Flecainide is contraindicated in structural heart disease (CAST); co-prescribe an AV-nodal blocker because it may organise AF into flutter with 1:1 conduction."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الحالة",
+      "الـ antiarrhythmic للحفاظ على النظم"
+     ],
+     "rows": [
+      [
+       "قلب سليم",
+       "Flecainide أو propafenone"
+      ],
+      [
+       "HFmrEF أو HFpEF أو ischaemic heart disease أو مرض صمامي",
+       "Dronedarone"
+      ],
+      [
+       "أي مريض بما فيهم الـ HFrEF",
+       "Amiodarone (أكتر واحد فعّال، وأكتر واحد سمّي)"
+      ],
+      [
+       "Sotalol",
+       "ممكن (IIb)، مع متابعة الـ QT والكلى والبوتاسيوم"
+      ]
+     ],
+     "head_en": [
+      "Patient",
+      "Long-term antiarrhythmic"
+     ],
+     "rows_en": [
+      [
+       "Structurally normal heart",
+       "Flecainide or propafenone"
+      ],
+      [
+       "HFmrEF, HFpEF, ischaemic or valvular disease",
+       "Dronedarone"
+      ],
+      [
+       "Any patient including HFrEF",
+       "Amiodarone (most effective, most toxic)"
+      ],
+      [
+       "Sotalol",
+       "May be considered (IIb) with QT, renal and potassium monitoring"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "الـ Catheter ablation",
+      "التوصية",
+      "الدرجة"
+     ],
+     "rows": [
+      [
+       "Paroxysmal AF، بعد فشل الأدوية أو عدم تحملها",
+       "موصى بيه",
+       "I"
+      ],
+      [
+       "Paroxysmal AF، كأول اختيار",
+       "موصى بيه في المريض المناسب، بقرار مشترك",
+       "I"
+      ],
+      [
+       "Persistent AF، بعد فشل الأدوية",
+       "موصى بيه",
+       "I"
+      ],
+      [
+       "HFrEF والـ AF غالبًا هو سبب ضعف العضلة (tachycardia-induced cardiomyopathy)",
+       "موصى بيه",
+       "I"
+      ],
+      [
+       "HFrEF مختار لتقليل الوفاة ودخول المستشفى (CASTLE-AF)",
+       "يتفكر فيه",
+       "IIa"
+      ],
+      [
+       "بعد الـ ablation",
+       "OAC شهرين على الأقل لكل المرضى، وبعدها حسب الـ CHA₂DS₂-VA مش حسب نجاح العملية",
+       "I"
+      ]
+     ],
+     "head_en": [
+      "Catheter ablation",
+      "Recommendation",
+      "Class"
+     ],
+     "rows_en": [
+      [
+       "Paroxysmal AF after AAD failure or intolerance",
+       "Recommended",
+       "I"
+      ],
+      [
+       "Paroxysmal AF as first-line",
+       "Recommended in suitable patients, shared decision",
+       "I"
+      ],
+      [
+       "Persistent AF after AAD failure",
+       "Recommended",
+       "I"
+      ],
+      [
+       "HFrEF with probable tachycardia-induced cardiomyopathy",
+       "Recommended",
+       "I"
+      ],
+      [
+       "Selected HFrEF to reduce mortality and HF hospitalisation",
+       "Should be considered",
+       "IIa"
+      ],
+      [
+       "After ablation",
+       "OAC for ≥2 months in all; then by CHA₂DS₂-VA irrespective of rhythm outcome",
+       "I"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الـ anticoagulation بيمشي مع خطر الجلطة مش مع النظم. لو الـ ablation أو الـ cardioversion نجح والمريض CHA₂DS₂-VA عنده ٢، الـ OAC مكمّل مدى الحياة.",
+     "x_en": "Continue anticoagulation according to thromboembolic risk irrespective of rhythm control success."
+    },
+    {
+     "t": "h",
+     "x": "التشخيص التفريقي على الـ ECG",
+     "x_en": "ECG differential diagnosis",
+     "cat": "ddx"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الـ Rhythm",
+      "يفرق عن الـ AF في إيه"
+     ],
+     "rows": [
+      [
+       "Atrial flutter",
+       "موجات flutter بشكل سنان المنشار، وسرعة البطين ثابتة غالبًا (زي ١٥٠ في ٢:١)؛ والـ anticoagulation زي الـ AF بالظبط"
+      ],
+      [
+       "Multifocal atrial tachycardia",
+       "فيه P waves واضحة بـ ٣ أشكال مختلفة أو أكتر؛ غالبًا مع COPD"
+      ],
+      [
+       "Sinus rhythm مع ectopics كتير",
+       "فيه P قبل الـ QRS الطبيعي، وعدم الانتظام مش كامل"
+      ],
+      [
+       "Pre-excited AF (WPW)",
+       "QRS عريض وبيتغير شكله، وسريع جدًا وغير منتظم"
+      ]
+     ],
+     "head_en": [
+      "Rhythm",
+      "Distinguishing feature"
+     ],
+     "rows_en": [
+      [
+       "Atrial flutter",
+       "Sawtooth flutter waves, often regular ventricular rate (e.g. 150 with 2:1); anticoagulate as for AF"
+      ],
+      [
+       "Multifocal atrial tachycardia",
+       "Distinct P waves of ≥3 morphologies; usually with COPD"
+      ],
+      [
+       "Sinus rhythm with frequent ectopics",
+       "P waves precede normal beats; irregularity is not continuous"
+      ],
+      [
+       "Pre-excited AF (WPW)",
+       "Very fast, irregular, broad QRS of varying morphology"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "حالات خاصة",
+     "x_en": "Special situations",
+     "cat": "spec"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الحالة",
+      "اللي لازم تفتكره"
+     ],
+     "rows": [
+      [
+       "Pre-excited AF (WPW)",
+       "ممنوع أدوية الـ AV node (adenosine و verapamil و diltiazem و digoxin و beta-blocker)، لأنها بتفتح الطريق للـ accessory pathway فيحصل VF. لو مش مستقر: DC cardioversion؛ وبعدها ablation للـ pathway"
+      ],
+      [
+       "AF بعد عملية (post-operative AF)",
+       "بعد عملية مش قلب: OAC طويل المدى يتفكر فيه (IIa)؛ بعد عملية قلب: ممكن (IIb)، حسب خطر الجلطة"
+      ],
+      [
+       "AF بسبب محفّز حاد زي sepsis",
+       "مش 'AF مؤقت وخلاص': OAC طويل المدى يتفكر فيه حسب خطر الجلطة، لأنه بيرجع كتير"
+      ],
+      [
+       "HCM و cardiac amyloidosis",
+       "OAC مهما كان الـ CHA₂DS₂-VA"
+      ],
+      [
+       "الحمل",
+       "الـ DOACs ممنوعة؛ LMWH هو الأساس؛ والـ beta-blocker للسرعة؛ و DC cardioversion آمن لو مش مستقرة"
+      ],
+      [
+       "Atrial flutter",
+       "نفس قواعد الـ anticoagulation؛ والـ cavotricuspid isthmus ablation علاجه الأساسي"
+      ]
+     ],
+     "head_en": [
+      "Situation",
+      "Key point"
+     ],
+     "rows_en": [
+      [
+       "Pre-excited AF (WPW)",
+       "Avoid AV-nodal blockers (adenosine, verapamil, diltiazem, digoxin, beta-blockers) — risk of VF; unstable: DC cardioversion; then ablate the pathway"
+      ],
+      [
+       "Post-operative AF",
+       "After non-cardiac surgery long-term OAC should be considered (IIa); after cardiac surgery may be considered (IIb), by stroke risk"
+      ],
+      [
+       "Trigger-induced AF (e.g. sepsis)",
+       "Consider long-term OAC by stroke risk; recurrence is common"
+      ],
+      [
+       "HCM and cardiac amyloidosis",
+       "OAC regardless of CHA₂DS₂-VA"
+      ],
+      [
+       "Pregnancy",
+       "DOACs contraindicated; LMWH; beta-blocker for rate; DC cardioversion safe if unstable"
+      ],
+      [
+       "Atrial flutter",
+       "Same anticoagulation rules; cavotricuspid isthmus ablation is the definitive treatment"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "أي AF سريع بـ QRS عريض وشكله متغير في شاب، فكّر في WPW، وأوعى تدي verapamil أو digoxin أو adenosine.",
+     "x_en": "Fast, irregular, broad-complex tachycardia with changing QRS morphology in a young patient is pre-excited AF until proven otherwise: avoid AV-nodal blockers."
+    },
+    {
+     "t": "traps",
+     "items": [
+      "الـ CHA₂DS₂-VA اتشال منه النوع: نفس الحدود للست والراجل (٢ أو أكتر I، و١ IIa).",
+      "نوع الـ AF ونجاح الـ rhythm control ملهمش دعوة بقرار الـ anticoagulation.",
+      "الـ DOAC مفضّل إلا مع صمام ميكانيكي أو mitral stenosis متوسطة أو شديدة: warfarin.",
+      "متقللش جرعة الـ DOAC إلا لو الشروط متحققة.",
+      "الـ HAS-BLED مش سبب لمنع الـ OAC: صلّح عوامل النزيف.",
+      "الـ aspirin مش بديل للـ OAC.",
+      "الـ cardioversion من غير OAC أو TOE بقى خلال ٢٤ ساعة بس مش ٤٨.",
+      "الـ diltiazem والـ verapamil ممنوعين لو الـ LVEF ٤٠٪ أو أقل.",
+      "الـ dronedarone ممنوع في الـ permanent AF.",
+      "الـ SGLT2 inhibitor لأي AF مع HF أيًا كان الـ EF.",
+      "AF عريض ومتغير الشكل في شاب: WPW، ممنوع أدوية الـ AV node.",
+      "الـ HCM والـ amyloidosis: OAC مهما كان السكور."
+     ],
+     "items_en": [
+      "CHA₂DS₂-VA has no sex criterion: same thresholds for all (≥2 Class I, 1 Class IIa).",
+      "AF pattern and rhythm-control success do not change the anticoagulation decision.",
+      "DOAC preferred except mechanical valves or moderate–severe mitral stenosis (warfarin).",
+      "Do not reduce DOAC dose unless criteria are met.",
+      "HAS-BLED is not a reason to withhold OAC: correct modifiable bleeding risks.",
+      "Aspirin is not an alternative to OAC.",
+      "Cardioversion without OAC or TOE only if AF <24 h (not 48 h).",
+      "Avoid diltiazem/verapamil if LVEF ≤40%.",
+      "Dronedarone is contraindicated in permanent AF.",
+      "SGLT2 inhibitor for all AF with HF regardless of LVEF.",
+      "Broad, irregular, changing QRS in a young patient: pre-excited AF — no AV-nodal blockers.",
+      "HCM and amyloidosis: OAC regardless of score."
+     ]
+    }
+   ],
+   "sets": [
+    {
+     "g": "AF-CARE",
+     "t": "التشخيص والأنواع والجلطة",
+     "t_en": "Diagnosis, types and stroke prevention",
+     "ids": [
+      "cardio-af-1",
+      "cardio-af-2",
+      "cardio-af-3",
+      "cardio-af-4",
+      "cardio-af-5",
+      "cardio-af-6",
+      "cardio-af-7",
+      "cardio-af-8"
+     ]
+    },
+    {
+     "g": "AF-CARE",
+     "t": "السرعة والنظم والحالات الخاصة",
+     "t_en": "Rate, rhythm and special situations",
+     "ids": [
+      "cardio-af-9",
+      "cardio-af-10",
+      "cardio-af-11",
+      "cardio-af-12",
+      "cardio-af-13",
+      "cardio-af-14",
+      "cardio-af-15",
+      "cardio-af-16"
+     ]
+    }
+   ],
+   "questions": {
+    "cardio-af-1": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 58-year-old man has palpitations. A smartwatch alert showed an [[irregular rhythm]] lasting 20 minutes yesterday. In clinic his pulse is regular and a 12-lead ECG shows sinus rhythm. What is required to diagnose atrial fibrillation?",
+     "opts": [
+      "The smartwatch tracing alone",
+      "Pulse palpation showing an irregular pulse",
+      "An ECG showing AF for [[at least 30 seconds]], reviewed by a physician",
+      "An echocardiogram showing left atrial enlargement",
+      "A CHA2DS2-VA score of 2 or more"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "irregular rhythm",
+       "n": "الساعة بتنبّه بس، مبتشخّصش.",
+       "n_en": "A wearable alert is a screening signal only."
+      },
+      {
+       "k": "at least 30 seconds",
+       "n": "ده الحد المطلوب لو الرسم single-lead.",
+       "n_en": "The minimum duration for a single-lead recording."
+      }
+     ],
+     "why": "التشخيص لازم يتأكد بـ ECG: يا إما 12-lead كامل، يا إما single-lead أو multiple-lead لمدة ٣٠ ثانية على الأقل. والرسم لازم دكتور يراجعه. والساعة الذكية بتنبّهك تدوّر، لكن مش كفاية لوحدها.",
+     "why_en": "AF diagnosis requires ECG documentation — a 12-lead ECG or ≥30 s of single/multiple-lead recording — reviewed by a physician.",
+     "wrong": {
+      "0": "الساعة لوحدها أداة screening مش تشخيص.",
+      "1": "جس النبض بيلفت النظر بس.",
+      "3": "الـ echo بيدوّر على سبب، مش بيشخّص الـ AF.",
+      "4": "السكور بيتحسب بعد التشخيص، مش بيشخّص."
+     },
+     "wrong_en": {
+      "0": "Wearables are screening tools.",
+      "1": "Pulse palpation is a screening tool.",
+      "3": "Echo assesses substrate, not rhythm.",
+      "4": "Risk scores follow diagnosis."
+     },
+     "trap": "الـ AF محتاج ECG وصاحبه دكتور: 12-lead أو ٣٠ ثانية.",
+     "trap_en": "AF needs an ECG: 12-lead or ≥30 s, physician-reviewed.",
+     "hot": 2
+    },
+    "cardio-af-2": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 12-lead ECG rhythm strip (paper speed 25 mm/s) shows atrial fibrillation. You count [[21 QRS complexes]] across the [[full 10-second strip]]. What is the ventricular rate?",
+     "opts": [
+      "84 bpm",
+      "105 bpm",
+      "126 bpm",
+      "150 bpm",
+      "210 bpm"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "21 QRS complexes",
+       "n": "عد الـ QRS مش المربعات، عشان الـ RR بيتغير.",
+       "n_en": "Count complexes because RR intervals vary."
+      },
+      {
+       "k": "full 10-second strip",
+       "n": "الـ strip الكامل ١٠ ثواني، يعني ٥٠ مربع كبير.",
+       "n_en": "A full strip is 10 s (50 large squares)."
+      }
+     ],
+     "why": "السرعة تساوي عدد الـ QRS في ٦٠ مقسوم على الثواني. يعني ٢١ في ٦٠ على ١٠، وده ٢١ في ٦، يساوي ١٢٦.",
+     "why_en": "Rate = QRS count × 60 ÷ seconds = 21 × 6 = 126 bpm.",
+     "wrong": {
+      "0": "ده حساب على ١٥ ثانية مش ١٠.",
+      "1": "ده ٢١ في ٥، غلط في الضرب.",
+      "3": "ده رقم الـ flutter الكلاسيكي ٢:١، مش حساب.",
+      "4": "ده ضرب في ١٠ كأن المدة ٦ ثواني."
+     },
+     "wrong_en": {
+      "0": "Assumes 15 s.",
+      "1": "21 × 5 is wrong.",
+      "3": "Classic 2:1 flutter rate, not calculated.",
+      "4": "Assumes a 6-s strip."
+     },
+     "trap": "في الـ AF: عد الـ QRS في الـ ١٠ ثواني واضرب في ٦.",
+     "trap_en": "In AF count QRS in 10 s and multiply by 6.",
+     "hot": 1
+    },
+    "cardio-af-3": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 66-year-old woman has AF that has been [[continuous for 9 months]]. She and her cardiologist plan a further attempt at cardioversion. How should her AF be classified?",
+     "opts": [
+      "Paroxysmal",
+      "Persistent",
+      "Long-standing persistent",
+      "Permanent",
+      "First diagnosed"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "continuous for 9 months",
+       "n": "أكتر من ٧ أيام وأقل من ١٢ شهر.",
+       "n_en": "More than 7 days but under 12 months."
+      }
+     ],
+     "why": "الـ AF مستمر أكتر من ٧ أيام، يعني persistent. ولسه موصلش ١٢ شهر عشان يبقى long-standing. ومش permanent، لأن الخطة لسه rhythm control.",
+     "why_en": "Continuous AF for >7 days but <12 months with rhythm control intended is persistent AF.",
+     "wrong": {
+      "0": "الـ paroxysmal بيقف خلال ٧ أيام.",
+      "2": "محتاج ١٢ شهر أو أكتر.",
+      "3": "الـ permanent قرار إننا مش هنرجّع النظم، وهنا الخطة عكس كده.",
+      "4": "مش أول مرة يتشخّص."
+     },
+     "wrong_en": {
+      "0": "Paroxysmal terminates within 7 days.",
+      "2": "Requires ≥12 months.",
+      "3": "Permanent means rhythm control is abandoned.",
+      "4": "Not newly diagnosed."
+     },
+     "trap": "أسبوع، سنة، قرار.",
+     "trap_en": "Seven days, twelve months, one decision.",
+     "hot": 1
+    },
+    "cardio-af-4": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 70-year-old woman with newly diagnosed paroxysmal AF has no other medical history. Blood pressure, glucose and echocardiogram are normal. What is the most appropriate stroke prevention advice?",
+     "opts": [
+      "No anticoagulation, as CHA2DS2-VA is 0",
+      "Aspirin 75 mg daily",
+      "Oral anticoagulation should be considered, as [[CHA2DS2-VA is 1]]",
+      "Oral anticoagulation is mandatory, as CHA2DS2-VASc is 2",
+      "No anticoagulation, because AF is [[paroxysmal]]"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "CHA2DS2-VA is 1",
+       "n": "السن ٧٠ بياخد نقطة واحدة، والنوع اتشال من السكور.",
+       "n_en": "Age 65–74 scores 1; sex no longer counts."
+      },
+      {
+       "k": "paroxysmal",
+       "n": "نوع الـ AF ملوش دعوة بالقرار.",
+       "n_en": "AF pattern is irrelevant to the decision."
+      }
+     ],
+     "why": "السن من ٦٥ لـ ٧٤ بياخد نقطة. والست مبقتش بتاخد نقطة زيادة في جايدلاين ٢٠٢٤. فالسكور ١، والتوصية إن الـ OAC يتفكر فيه (IIa). وفي السكور القديم CHA₂DS₂-VASc كانت هتاخد ٢.",
+     "why_en": "Age 65–74 scores 1 on CHA₂DS₂-VA (female sex removed in 2024), so OAC should be considered (Class IIa).",
+     "wrong": {
+      "0": "السكور مش صفر، السن بياخد نقطة.",
+      "1": "الـ aspirin مش بديل للـ OAC.",
+      "3": "ده السكور القديم بنقطة الست، واتلغى.",
+      "4": "الـ paroxysmal بيعمل جلطة زي غيره."
+     },
+     "wrong_en": {
+      "0": "Age scores 1.",
+      "1": "Aspirin is not an alternative.",
+      "3": "Uses the outdated sex criterion.",
+      "4": "Paroxysmal AF carries similar risk."
+     },
+     "trap": "الست مبقتش بتاخد نقطة: CHA₂DS₂-VA.",
+     "trap_en": "No point for female sex: CHA₂DS₂-VA.",
+     "hot": 2
+    },
+    "cardio-af-5": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 72-year-old man with AF has a [[mechanical mitral valve]] replacement. He asks to switch from warfarin to a newer anticoagulant. What is the most appropriate advice?",
+     "opts": [
+      "Switch to apixaban 5 mg twice daily",
+      "Switch to dabigatran 150 mg twice daily",
+      "[[Continue warfarin]] with an INR target appropriate for the valve",
+      "Switch to rivaroxaban 20 mg daily",
+      "Stop anticoagulation and start dual antiplatelet therapy"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "mechanical mitral valve",
+       "n": "الصمام الميكانيكي استثناء مطلق من الـ DOACs.",
+       "n_en": "Mechanical valves are an absolute exception to DOACs."
+      },
+      {
+       "k": "Continue warfarin",
+       "n": "الـ VKA هو الوحيد المسموح هنا.",
+       "n_en": "A VKA is the only option."
+      }
+     ],
+     "why": "الـ DOACs مفضلة في الـ AF، إلا مع الصمام الميكانيكي والـ mitral stenosis المتوسطة أو الشديدة. وتجربة RE-ALIGN لقت إن الـ dabigatran مع الصمامات الميكانيكية زوّد الجلطة والنزيف.",
+     "why_en": "DOACs are contraindicated with mechanical valves (RE-ALIGN: more thrombosis and bleeding with dabigatran); warfarin continues.",
+     "wrong": {
+      "0": "الـ DOAC ممنوع مع الصمام الميكانيكي.",
+      "1": "RE-ALIGN وقفت بسبب الضرر.",
+      "3": "نفس السبب.",
+      "4": "الـ antiplatelet مش بديل."
+     },
+     "wrong_en": {
+      "0": "DOACs contraindicated.",
+      "1": "Harmful in RE-ALIGN.",
+      "3": "DOACs contraindicated.",
+      "4": "Antiplatelets are not an alternative."
+     },
+     "trap": "صمام ميكانيكي أو MS متوسطة أو شديدة: warfarin.",
+     "trap_en": "Mechanical valve or moderate–severe MS: warfarin.",
+     "hot": 2
+    },
+    "cardio-af-6": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "An 82-year-old woman with AF weighs 68 kg. Her creatinine is 98 µmol/L. She is started on apixaban. What dose is appropriate?",
+     "opts": [
+      "2.5 mg twice daily because of her age",
+      "[[5 mg twice daily]]",
+      "2.5 mg once daily",
+      "5 mg once daily",
+      "10 mg twice daily for 7 days, then 5 mg twice daily"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "5 mg twice daily",
+       "n": "شرط واحد بس متحقق (السن)، والتقليل محتاج ٢ من ٣.",
+       "n_en": "Only one criterion (age) is met; reduction needs two of three."
+      }
+     ],
+     "why": "تقليل الـ apixaban لـ ٢٫٥ مجم محتاج ٢ من ٣: سن ٨٠ أو أكتر، ووزن ٦٠ كجم أو أقل، وكرياتينين ١٣٣ أو أكتر. هي عندها السن بس. والجايدلاين بيقول إن تقليل الجرعة من غير ما الشروط تتحقق ممنوع، لأنه بيزوّد الجلطة.",
+     "why_en": "Apixaban dose reduction requires two of: age ≥80, weight ≤60 kg, creatinine ≥133 µmol/L. Only age applies, so 5 mg twice daily; inappropriate under-dosing is not recommended.",
+     "wrong": {
+      "0": "السن لوحده مش كفاية.",
+      "2": "الـ apixaban بيتاخد مرتين.",
+      "3": "الـ apixaban بيتاخد مرتين.",
+      "4": "دي جرعة علاج الـ DVT مش الـ AF."
+     },
+     "wrong_en": {
+      "0": "Age alone is insufficient.",
+      "2": "Apixaban is twice daily.",
+      "3": "Apixaban is twice daily.",
+      "4": "This is the VTE treatment regimen."
+     },
+     "trap": "الـ Apixaban: اتنين من تلاتة عشان تقلل.",
+     "trap_en": "Apixaban: two of three criteria to reduce.",
+     "hot": 2
+    },
+    "cardio-af-7": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 76-year-old man with AF (CHA2DS2-VA 3) has a [[HAS-BLED score of 3]]. He takes ibuprofen for knee pain and drinks 20 units of alcohol a week. What is the most appropriate action?",
+     "opts": [
+      "Withhold anticoagulation because of the high bleeding score",
+      "Prescribe aspirin instead of anticoagulation",
+      "Start a DOAC and [[address modifiable bleeding risks]]",
+      "Start a reduced-dose DOAC",
+      "Refer for left atrial appendage occlusion"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "HAS-BLED score of 3",
+       "n": "سكور النزيف مش بيقرر تدي أو تمنع.",
+       "n_en": "Bleeding scores do not decide whether to anticoagulate."
+      },
+      {
+       "k": "address modifiable bleeding risks",
+       "n": "وقف الـ NSAID وتقليل الكحول.",
+       "n_en": "Stop NSAIDs and reduce alcohol."
+      }
+     ],
+     "why": "الجايدلاين بيقول إن سكور النزيف مش بيستخدم عشان تمنع الـ anticoagulation (Class III). المطلوب تصلّح العوامل اللي تتصلح: توقف الـ ibuprofen، وتقلل الكحول، وتظبط الضغط. والـ CHA₂DS₂-VA عنده ٣، فالـ OAC موصى بيه.",
+     "why_en": "Bleeding risk scores must not be used to withhold OAC; treat modifiable risk factors (NSAIDs, alcohol) and anticoagulate.",
+     "wrong": {
+      "0": "Class III: متمنعش بسبب السكور.",
+      "1": "الـ aspirin بينزّف وما بيمنعش الجلطة كويس.",
+      "3": "تقليل الجرعة من غير شروط ممنوع.",
+      "4": "الـ LAAO لموانع دائمة للـ OAC، مش للسكور العالي."
+     },
+     "wrong_en": {
+      "0": "Class III.",
+      "1": "Aspirin bleeds without adequate protection.",
+      "3": "Inappropriate dose reduction.",
+      "4": "LAAO is for absolute contraindications."
+     },
+     "trap": "HAS-BLED عالي: صلّح، متمنعش.",
+     "trap_en": "High HAS-BLED: correct, do not withhold.",
+     "hot": 2
+    },
+    "cardio-af-8": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 68-year-old man with AF on apixaban presents with an anterior STEMI and undergoes uncomplicated PCI with a drug-eluting stent. What antithrombotic plan is recommended?",
+     "opts": [
+      "Triple therapy (aspirin, clopidogrel, apixaban) for 12 months",
+      "Aspirin plus ticagrelor for 12 months, stopping apixaban",
+      "[[Aspirin for up to 1 week]], then apixaban plus clopidogrel up to 12 months, then apixaban alone",
+      "Apixaban plus aspirin lifelong",
+      "Apixaban alone from day 1"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "Aspirin for up to 1 week",
+       "n": "الـ triple therapy أقصر ما يمكن.",
+       "n_en": "Keep triple therapy as short as possible."
+      }
+     ],
+     "why": "في الـ AF مع ACS واتعمله PCI من غير مضاعفات، بنوقف الـ aspirin بدري، أسبوع أو أقل. وبعدها OAC مع P2Y12 inhibitor (الأفضل clopidogrel) لحد ١٢ شهر، وبعدها OAC لوحده. والسبب إن الـ triple therapy بتزوّد النزيف جامد من غير مكسب إضافي كبير.",
+     "why_en": "In AF with ACS and uncomplicated PCI: early cessation (≤1 week) of aspirin, OAC plus clopidogrel up to 12 months, then OAC alone.",
+     "wrong": {
+      "0": "الـ triple لمدة طويلة بينزّف جدًا.",
+      "1": "وقف الـ OAC بيسيب المريض من غير حماية من الجلطة.",
+      "3": "الـ aspirin مع الـ OAC مدى الحياة ممنوع.",
+      "4": "لازم P2Y12 عشان الـ stent."
+     },
+     "wrong_en": {
+      "0": "Prolonged triple therapy causes bleeding.",
+      "1": "Stopping OAC leaves stroke risk untreated.",
+      "3": "Long-term OAC + aspirin not recommended.",
+      "4": "A P2Y12 inhibitor is needed for the stent."
+     },
+     "trap": "AF مع PCI: aspirin أسبوع، و clopidogrel سنة، و OAC على طول.",
+     "trap_en": "AF + PCI: aspirin ≤1 week, clopidogrel to 12 months, OAC throughout.",
+     "hot": 2
+    },
+    "cardio-af-9": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 64-year-old man with AF at 135 bpm has breathlessness. Echocardiography shows [[LVEF 30%]]. He is haemodynamically stable. Which drug should be avoided for rate control?",
+     "opts": [
+      "Bisoprolol",
+      "Digoxin",
+      "[[Diltiazem]]",
+      "Metoprolol",
+      "Bisoprolol with digoxin"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "LVEF 30%",
+       "n": "الـ EF ٤٠٪ أو أقل.",
+       "n_en": "LVEF ≤40%."
+      },
+      {
+       "k": "Diltiazem",
+       "n": "بيضعف انقباض العضلة.",
+       "n_en": "Negatively inotropic."
+      }
+     ],
+     "why": "لو الـ LVEF ٤٠٪ أو أقل، الـ rate control بالـ beta-blocker و/أو الـ digoxin. والـ diltiazem والـ verapamil بيقللوا قوة الانقباض، فيوقّعوا القلب الضعيف أصلًا.",
+     "why_en": "With LVEF ≤40%, use beta-blockers and/or digoxin; non-dihydropyridine calcium channel blockers are negatively inotropic.",
+     "wrong": {
+      "0": "مسموح في أي EF.",
+      "1": "مسموح في أي EF.",
+      "3": "مسموح في أي EF.",
+      "4": "التركيبة مسموحة لو واحد مش كفاية."
+     },
+     "wrong_en": {
+      "0": "Suitable at any LVEF.",
+      "1": "Suitable at any LVEF.",
+      "3": "Suitable at any LVEF.",
+      "4": "Combination is acceptable."
+     },
+     "trap": "EF ٤٠٪ أو أقل: لا diltiazem ولا verapamil.",
+     "trap_en": "LVEF ≤40%: no diltiazem or verapamil.",
+     "hot": 2
+    },
+    "cardio-af-10": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 55-year-old woman presents with palpitations that started [[about 30 hours ago]]. She is haemodynamically stable. She takes no anticoagulant. She requests cardioversion today. What is the most appropriate next step?",
+     "opts": [
+      "Immediate DC cardioversion",
+      "Immediate flecainide cardioversion",
+      "Start anticoagulation and cardiovert after [[3 weeks]], or perform TOE to exclude thrombus first",
+      "Cardiovert if CHA2DS2-VA is 0",
+      "Start amiodarone and cardiovert tomorrow"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "about 30 hours ago",
+       "n": "أكتر من ٢٤ ساعة، الحد الجديد.",
+       "n_en": "Longer than the new 24-hour threshold."
+      },
+      {
+       "k": "3 weeks",
+       "n": "٣ أسابيع OAC قبل الـ cardioversion.",
+       "n_en": "Three weeks of OAC before cardioversion."
+      }
+     ],
+     "why": "جايدلاين ٢٠٢٤ نزّل الحد لـ ٢٤ ساعة. لو الـ AF أكتر من ٢٤ ساعة، ممنوع cardioversion بدري من غير ٣ أسابيع OAC أو TOE. والسبب إن الجلطة ممكن تبدأ تتكوّن قبل ٤٨ ساعة، والمريض مش دايمًا عارف بداية الـ AF بالظبط.",
+     "why_en": "ESC 2024: early cardioversion is not recommended if AF duration exceeds 24 h without ≥3 weeks of anticoagulation or TOE exclusion of thrombus.",
+     "wrong": {
+      "0": "ممنوع، لأنها مستقرة والمدة أكتر من ٢٤ ساعة.",
+      "1": "الـ pharmacological cardioversion ليه نفس خطر الجلطة.",
+      "3": "السكور الصفر مش بيلغي خطر الـ cardioversion نفسه.",
+      "4": "الـ amiodarone ممكن يرجّع النظم، فنفس الخطر."
+     },
+     "wrong_en": {
+      "0": "Not without OAC or TOE.",
+      "1": "Pharmacological cardioversion carries the same risk.",
+      "3": "A score of 0 does not remove procedural risk.",
+      "4": "Amiodarone may cardiovert, same risk."
+     },
+     "trap": "الحد بقى ٢٤ ساعة مش ٤٨.",
+     "trap_en": "Threshold is now 24 h, not 48 h.",
+     "hot": 2
+    },
+    "cardio-af-11": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 71-year-old man with AF (CHA2DS2-VA 2) had successful catheter ablation 6 months ago and has remained in [[sinus rhythm]] on repeated Holter monitoring. He asks to stop his DOAC. What is the most appropriate advice?",
+     "opts": [
+      "Stop the DOAC as he is in sinus rhythm",
+      "Switch to aspirin",
+      "[[Continue the DOAC]] according to his stroke risk",
+      "Stop the DOAC if a loop recorder shows no AF",
+      "Halve the DOAC dose"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "sinus rhythm",
+       "n": "النظم الطبيعي مش بيلغي خطر الجلطة.",
+       "n_en": "Sinus rhythm does not remove thromboembolic risk."
+      },
+      {
+       "k": "Continue the DOAC",
+       "n": "الـ OAC بيمشي مع الـ CHA₂DS₂-VA.",
+       "n_en": "OAC follows CHA₂DS₂-VA."
+      }
+     ],
+     "why": "الـ anticoagulation بيكمّل حسب خطر الجلطة، مهما كان نجاح الـ rhythm control. والسبب إن الـ AF ممكن يرجع من غير أعراض، والأذين المريض نفسه بيعمل جلطة حتى في الـ sinus rhythm.",
+     "why_en": "Continue OAC according to CHA₂DS₂-VA irrespective of rhythm outcome after ablation.",
+     "wrong": {
+      "0": "النجاح مش سبب لوقف الـ OAC.",
+      "1": "الـ aspirin مش بديل.",
+      "3": "حتى الـ loop recorder الطبيعي مش بيغير القرار.",
+      "4": "تقليل الجرعة من غير شروط ممنوع."
+     },
+     "wrong_en": {
+      "0": "Rhythm success is not a reason to stop.",
+      "1": "Aspirin is not an alternative.",
+      "3": "Monitoring does not change the decision.",
+      "4": "Inappropriate dose reduction."
+     },
+     "trap": "الـ OAC بيمشي مع السكور مش مع النظم.",
+     "trap_en": "OAC follows risk, not rhythm.",
+     "hot": 2
+    },
+    "cardio-af-12": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 24-year-old man collapses with palpitations. ECG shows an [[irregular broad-complex tachycardia]] at 250 bpm with [[varying QRS morphology]]. BP is 70/40 mmHg. What is the most appropriate immediate treatment?",
+     "opts": [
+      "IV adenosine",
+      "IV verapamil",
+      "[[Synchronised DC cardioversion]]",
+      "IV digoxin",
+      "IV metoprolol"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "irregular broad-complex tachycardia",
+       "n": "AF ماشي على accessory pathway.",
+       "n_en": "AF conducting over an accessory pathway."
+      },
+      {
+       "k": "varying QRS morphology",
+       "n": "علامة الـ pre-excitation.",
+       "n_en": "Sign of pre-excitation."
+      },
+      {
+       "k": "Synchronised DC cardioversion",
+       "n": "مش مستقر، يبقى كهربا فورًا.",
+       "n_en": "Unstable: electrical cardioversion."
+      }
+     ],
+     "why": "ده pre-excited AF على WPW، والمريض مش مستقر، فالعلاج DC cardioversion فورًا. وأدوية الـ AV node ممنوعة، لأنها بتقفل الطريق الطبيعي فالإشارات كلها تعدي من الـ accessory pathway بسرعة رهيبة، فيحصل VF.",
+     "why_en": "Pre-excited AF with haemodynamic compromise: immediate synchronised DC cardioversion. AV-nodal blockers may accelerate conduction over the accessory pathway and precipitate VF.",
+     "wrong": {
+      "0": "بيقفل الـ AV node فيسرّع الـ pathway.",
+      "1": "نفس الخطر، وكمان بيوطي الضغط.",
+      "3": "بيقصّر الـ refractory period للـ pathway.",
+      "4": "بيقفل الـ AV node، ومش مستقر أصلًا."
+     },
+     "wrong_en": {
+      "0": "Blocks the AV node; may precipitate VF.",
+      "1": "Same risk plus hypotension.",
+      "3": "Shortens accessory pathway refractoriness.",
+      "4": "AV-nodal blocker; patient unstable."
+     },
+     "trap": "AF عريض ومتغير في شاب: WPW، كهربا لو مش مستقر.",
+     "trap_en": "Broad, irregular, varying QRS in the young: pre-excited AF.",
+     "hot": 2
+    },
+    "cardio-af-13": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 62-year-old woman with paroxysmal AF and [[heart failure with LVEF 50%]] is on bisoprolol, apixaban and furosemide. Which additional drug is recommended to reduce heart failure hospitalisation and cardiovascular death?",
+     "opts": [
+      "Digoxin",
+      "Dronedarone",
+      "[[Dapagliflozin]]",
+      "Ivabradine",
+      "Verapamil"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "heart failure with LVEF 50%",
+       "n": "HF بأي EF.",
+       "n_en": "HF at any LVEF."
+      },
+      {
+       "k": "Dapagliflozin",
+       "n": "SGLT2 inhibitor.",
+       "n_en": "An SGLT2 inhibitor."
+      }
+     ],
+     "why": "الجايدلاين بيوصي بالـ SGLT2 inhibitors لكل مريض AF عنده HF أيًا كان الـ EF، لتقليل دخول المستشفى والوفاة القلبية (Class I). والـ EF هنا ٥٠٪، يعني HFpEF، والتوصية لسه منطبقة.",
+     "why_en": "SGLT2 inhibitors are recommended in AF with HF regardless of LVEF to reduce HF hospitalisation and cardiovascular death (Class I).",
+     "wrong": {
+      "0": "بيظبط السرعة بس، مش بيقلل الوفاة.",
+      "1": "مش لتقليل وفيات الـ HF.",
+      "3": "شغال على الـ sinus node، ملوش فايدة في الـ AF.",
+      "4": "مش لتقليل الوفاة، وبيضعف العضلة."
+     },
+     "wrong_en": {
+      "0": "Rate control only.",
+      "1": "No HF outcome benefit.",
+      "3": "Acts on the sinus node; ineffective in AF.",
+      "4": "No outcome benefit; negatively inotropic."
+     },
+     "trap": "AF مع HF أيًا كان الـ EF: SGLT2i.",
+     "trap_en": "AF with HF at any LVEF: SGLT2 inhibitor.",
+     "hot": 1
+    },
+    "cardio-af-14": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 52-year-old man with symptomatic persistent AF has a BMI of 34 kg/m² and drinks 18 units of alcohol per week. Which lifestyle advice is supported by the ESC 2024 guideline?",
+     "opts": [
+      "Lose 3% of body weight and stop exercising",
+      "Reduce alcohol to [[3 standard drinks or fewer per week]] and aim for [[10% weight loss]]",
+      "Alcohol has no effect on AF recurrence",
+      "Weight loss is only advised if BMI exceeds 40 kg/m²",
+      "Avoid all aerobic exercise"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "3 standard drinks or fewer per week",
+       "n": "٣٠ جرام كحول أو أقل في الأسبوع.",
+       "n_en": "≤30 g alcohol per week."
+      },
+      {
+       "k": "10% weight loss",
+       "n": "الهدف ١٠٪ أو أكتر.",
+       "n_en": "Target ≥10% weight loss."
+      }
+     ],
+     "why": "الجايدلاين بيوصي بتقليل الكحول لـ ٣ مشروبات أو أقل في الأسبوع، ونزول الوزن ١٠٪ أو أكتر لو BMI فوق ٢٥، وبرنامج رياضة مناسب. وكلهم Class I، لأنهم بيقللوا تمطيط وتليّف الأذين فيقل التكرار.",
+     "why_en": "Reduce alcohol to ≤3 standard drinks per week, target ≥10% weight loss, and follow a tailored exercise programme (all Class I).",
+     "wrong": {
+      "0": "الهدف ١٠٪، والرياضة مفيدة.",
+      "2": "الكحول بيزوّد التكرار.",
+      "3": "الحد BMI فوق ٢٥.",
+      "4": "الرياضة المناسبة Class I."
+     },
+     "wrong_en": {
+      "0": "Target is ≥10% and exercise helps.",
+      "2": "Alcohol increases recurrence.",
+      "3": "Threshold is BMI >25.",
+      "4": "Tailored exercise is Class I."
+     },
+     "trap": "كحول ٣ أو أقل، ووزن ١٠٪.",
+     "trap_en": "Alcohol ≤3/week, weight −10%.",
+     "hot": 1
+    },
+    "cardio-af-15": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 74-year-old woman with a dual-chamber pacemaker is found to have [[device-detected atrial high-rate episodes]] lasting up to 6 hours. She has no symptoms. CHA2DS2-VA is 4 and she has [[no bleeding risk factors]]. No AF has been seen on surface ECG. What is the most appropriate management?",
+     "opts": [
+      "Anticoagulation is mandatory (Class I)",
+      "Aspirin",
+      "A DOAC [[may be considered]] after shared decision-making",
+      "No action and no follow-up needed",
+      "Urgent catheter ablation"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "device-detected atrial high-rate episodes",
+       "n": "ده device-detected subclinical AF.",
+       "n_en": "This is device-detected subclinical AF."
+      },
+      {
+       "k": "no bleeding risk factors",
+       "n": "شرط عشان الـ DOAC يتفكر فيه.",
+       "n_en": "Required before considering a DOAC."
+      },
+      {
+       "k": "may be considered",
+       "n": "التوصية IIb.",
+       "n_en": "Class IIb."
+      }
+     ],
+     "why": "في الـ subclinical AF اللي الجهاز لقطه، الجايدلاين بيقول الـ DOAC ممكن يتفكر فيه للمرضى اللي خطر الجلطة عندهم عالي والنزيف قليل (IIb)، بعد تجربتي NOAH-AFNET 6 و ARTESiA. ولازم متابعة، لأن جزء منهم بيتحول لـ AF إكلينيكي.",
+     "why_en": "Device-detected subclinical AF: a DOAC may be considered in high stroke risk without major bleeding risk factors (IIb), with ongoing follow-up.",
+     "wrong": {
+      "0": "مش Class I، لأن خطر الجلطة أقل والنزيف زاد في التجارب.",
+      "1": "الـ aspirin مش بديل.",
+      "3": "لازم متابعة لاحتمال التحول.",
+      "4": "مفيش أعراض، ومفيش مكان للـ ablation."
+     },
+     "wrong_en": {
+      "0": "Not Class I.",
+      "1": "Aspirin is not an alternative.",
+      "3": "Follow-up required.",
+      "4": "Asymptomatic; no indication."
+     },
+     "trap": "AF من الجهاز: DOAC ممكن (IIb)، مش لازم.",
+     "trap_en": "Device-detected AF: DOAC may be considered (IIb).",
+     "hot": 2
+    },
+    "cardio-af-16": {
+     "src": "ESC 2024 · سؤال تدريب",
+     "src_en": "ESC 2024 · practice question",
+     "stem": "A 69-year-old man with persistent AF and [[ischaemic heart disease]] (previous MI, LVEF 50%) remains symptomatic despite rate control. Which antiarrhythmic drug should be avoided?",
+     "opts": [
+      "Amiodarone",
+      "Dronedarone",
+      "[[Flecainide]]",
+      "Sotalol",
+      "Bisoprolol"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "ischaemic heart disease",
+       "n": "Structural heart disease.",
+       "n_en": "Structural heart disease."
+      },
+      {
+       "k": "Flecainide",
+       "n": "Class IC.",
+       "n_en": "Class IC agent."
+      }
+     ],
+     "why": "الـ flecainide والـ propafenone ممنوعين في الـ structural heart disease، خصوصًا بعد جلطة القلب. والسبب تجربة CAST اللي لقت إن الـ class IC بيزوّد الوفاة من arrhythmias في الندبة. والـ dronedarone مسموح في الـ ischaemic heart disease مع EF محفوظ.",
+     "why_en": "Class IC agents are contraindicated in ischaemic/structural heart disease (CAST: excess arrhythmic mortality after MI).",
+     "wrong": {
+      "0": "مسموح في أي structural disease.",
+      "1": "مسموح في الـ IHD مع EF محفوظ.",
+      "3": "ممكن مع متابعة الـ QT.",
+      "4": "مسموح، ومش antiarrhythmic للنظم أساسًا."
+     },
+     "wrong_en": {
+      "0": "Suitable in structural disease.",
+      "1": "Suitable in IHD with preserved LVEF.",
+      "3": "May be used with QT monitoring.",
+      "4": "Acceptable."
+     },
+     "trap": "بعد جلطة القلب: لا flecainide.",
+     "trap_en": "After MI: no flecainide.",
+     "hot": 2
+    }
+   },
+   "info": {
+    "total": 16,
+    "part2": 0,
+    "by": {
+     "ESC 2024": 16
+    }
+   }
+  }
+ ]
+}

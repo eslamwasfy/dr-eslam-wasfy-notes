@@ -1,0 +1,10 @@
+{
+  "sections": [
+    { "id": "mrcp", "en": "MRCP", "ar": "الـ MRCP", "icon": "thyroid", "chapters": ["endo"] },
+    { "id": "cardio", "en": "Cardiology", "ar": "القلب (Cardiology)", "icon": "heart", "chapters": ["cardio"] }
+  ],
+  "chapters": [
+    { "id": "endo", "file": "content/endo.json", "en": "Endocrinology", "ar": "الغدد الصماء", "icon": "thyroid" },
+    { "id": "cardio", "file": "content/cardio.json", "en": "Cardiology guidelines", "ar": "جايدلاين القلب", "icon": "heart" }
+  ]
+}
