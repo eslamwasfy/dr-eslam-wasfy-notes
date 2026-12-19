@@ -4800,8 +4800,8 @@
        "n_en": "Hypertension with hyperkalaemic acidosis: the opposite of Conn's."
       }
      ],
-     "why": "ضغط عالي مع hyperkalaemia و metabolic acidosis: Gordon syndrome. ملحوظة: السؤال كاتب إن الـ aldosterone عالي، وده مش دقيق؛ في Gordon الـ renin واطي والـ aldosterone طبيعي أو واطي بالنسبة لدرجة البوتاسيوم، بس التشخيص نفسه صح. و Gordon، واسمه كمان pseudohypoaldosteronism type 2. المشكلة إن الـ NCC شغال أكتر من اللازم بسبب طفرات في WNK، فالملح بيتحجز والبوتاسيوم ما بيطلعش. وعلاجه thiazide.",
-     "why_en": "Hypertension with hyperkalaemic metabolic acidosis indicates Gordon syndrome (the stem's 'high aldosterone' is inaccurate: renin is low and aldosterone normal or inappropriately low) (pseudohypoaldosteronism type 2), caused by WNK mutations that overactivate the NCC; it responds to thiazides.",
+     "why": "ضغط عالي مع hyperkalaemia و metabolic acidosis: Gordon syndrome. في Gordon الـ renin واطي والـ aldosterone طبيعي أو واطي بالنسبة لدرجة البوتاسيوم. ولو السؤال كتب إن الـ aldosterone عالي، الإجابة برضه Gordon، لأن الضغط العالي مع البوتاسيوم العالي والـ acidosis هما اللي بيحسموها. و Gordon، واسمه كمان pseudohypoaldosteronism type 2. المشكلة إن الـ NCC شغال أكتر من اللازم بسبب طفرات في WNK، فالملح بيتحجز والبوتاسيوم ما بيطلعش. وعلاجه thiazide.",
+     "why_en": "Hypertension with hyperkalaemic metabolic acidosis indicates Gordon syndrome (pseudohypoaldosteronism type 2); renin is low and aldosterone normal or inappropriately low for the potassium, and the triad points to Gordon even when a stem quotes a high aldosterone. It is caused by WNK mutations that overactivate the NCC; it responds to thiazides.",
      "wrong": {
       "1": "Bartter فيه hypokalaemic alkalosis وضغط طبيعي.",
       "2": "الـ Addison's فيه hyperkalaemia بس الضغط واطي.",
@@ -4814,7 +4814,7 @@
       "3": "Hypokalaemic alkalosis.",
       "4": "Normotensive hypokalaemia."
      },
-     "trap": "ضغط عالي + بوتاسيوم عالي + acidosis: Gordon. وخلي بالك إن البنك كاتب aldosterone عالي، والأدق إنه طبيعي أو واطي بالنسبة للبوتاسيوم العالي.",
+     "trap": "ضغط عالي + بوتاسيوم عالي + acidosis: Gordon، حتى لو السؤال كاتب إن الـ aldosterone عالي.",
      "trap_en": "Hypertension, hyperkalaemia and acidosis: Gordon syndrome."
     },
     "endo-conn-pt25-057": {

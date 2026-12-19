@@ -58,6 +58,7 @@ b{font-weight:700}
 </style>
 <header class="top"><div>
 <button class="tb back" id="bk" hidden aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span id="bkt">رجوع</span></button>
+<a class="tb" id="hm" href="#home" hidden aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
 <a class="ttl" href="#home">Dr Eslam Wasfy Notes</a>
 <button class="tb" id="lg">English</button>
 <button class="tb" id="mk"><span id="mkt">أخطائي</span><span class="n" id="mkn" hidden></span></button>
@@ -90,7 +91,9 @@ main{max-width:820px;margin:auto;padding:16px 16px 120px}
 .sectabs::-webkit-scrollbar{display:none}
 .stab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
 .stab svg{width:22px;height:22px;color:var(--br)}
-.stab.on{background:var(--br);color:var(--brink);border-color:var(--br)}.stab.on svg{color:var(--brink)}
+.stab.on{background:var(--br);color:var(--brink);border-color:var(--br)}
+.hsec{scroll-margin-top:calc(var(--toph,56px) + 10px)}.hsec h2.sec{display:flex;align-items:center;gap:8px}.hsec h2.sec svg{width:28px;height:28px;color:var(--br)}
+#hm{flex:none}.stab.on svg{color:var(--brink)}
 .bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--br);border-radius:4px}
 h2.sec{font-size:1.2em;margin:24px 0 8px}
@@ -363,18 +366,17 @@ const secOf=c=>{const ch=IDX.chapters.find(x=>x.id===c);if(ch&&ch.sec&&SECS().so
 let SEC=null;try{SEC=localStorage.getItem('notes-sec')}catch(e){}
 /* views */
 function home(sid){
-  if(sid&&SECS().some(s=>s.id===sid)){SEC=sid;try{localStorage.setItem('notes-sec',sid)}catch(e){}}
-  if(!SEC||!SECS().some(s=>s.id===SEC))SEC=SECS()[0].id;
-  const sec=SECS().find(s=>s.id===SEC), chl=IDX.chapters.filter(c=>sec.id==='all'||secOf(c.id)===sec.id);
+  const jump=sid&&SECS().some(s=>s.id===sid)?sid:null;
   const st=allStats(), p=S.last;
   const cont=p&&topic(p.c,p.tp)?`<a class="btn" href="#${posHash(p)}"><span>${t('cont')}<small>${esc(posLabel(p))}</small></span></a>`
     :(IDX.chapters[0]?`<a class="btn" href="#${posHash(firstPos(IDX.chapters[0].id))}"><span>${t('start')}<small>${t('fromFirst')}${esc(nm(IDX.chapters[0]))}</small></span></a>`:'');
   V.innerHTML=`<section class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p>${cont}</section>
   <div class="stats"><div class="stat"><b>${NUM(st.done)}</b><span>${t('solved')}</span></div><div class="stat"><b>${NUM(pct(st.ok,st.done))}${PC()}</b><span>${t('acc')}</span></div><a class="stat" href="#mistakes"><b>${NUM(mistakes().length)}</b><span>${t('inMist')}</span></a></div>
-  ${SECS().length>1?`<div class="sectabs" role="tablist">${SECS().map(s=>`<a role="tab" class="stab ${s.id===SEC?'on':''}" href="#sec-${s.id}">${ICONS[s.icon]||''}<span>${esc(nm(s))}</span></a>`).join('')}</div>`:''}
-  <h2 class="sec">${sec.id==='all'?t('chapters'):esc(nm(sec))}</h2><div class="chs">${chl.map(ch=>{const s=CH[ch.id]?chStats(ch.id):{tot:0,done:0};
+  ${SECS().length>1?`<div class="sectabs">${SECS().map(s=>`<a class="stab ${s.id===jump?'on':''}" href="#sec-${s.id}">${ICONS[s.icon]||''}<span>${esc(nm(s))}</span></a>`).join('')}</div>`:''}
+  ${SECS().map(sec=>{const chl=IDX.chapters.filter(c=>sec.id==='all'||secOf(c.id)===sec.id);return `<section class="hsec" id="s-${sec.id}"><h2 class="sec">${sec.id==='all'?t('chapters'):(ICONS[sec.icon]||'')+esc(nm(sec))}</h2><div class="chs">${chl.map(ch=>{const s=CH[ch.id]?chStats(ch.id):{tot:0,done:0};
     return`<a class="ch" href="#ch-${ch.id}">${ICONS[ch.icon]||''}<h3>${esc(nm(ch))}</h3>${nm2(ch)?`<span class="muted en">${esc(nm2(ch))}</span>`:''}<div class="bar"><i style="width:${pct(s.done,s.tot)}%"></i></div><span class="muted">${NUM(s.done)}${t('of')}${NUM(s.tot)}${t('qWord')}</span></a>`}).join('')}
-    <div class="ch soon"><h3>${t('nextCh')}</h3><span class="muted">${t('nextChP')}</span></div></div>`;
+    <div class="ch soon"><h3>${t('nextCh')}</h3><span class="muted">${t('nextChP')}</span></div></div></section>`}).join('')}`;
+  if(jump){const el=document.getElementById('s-'+jump);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}
 }
 function chapter(c){
   const ch=CH[c]; if(!ch)return home();
@@ -548,7 +550,7 @@ function route(){
   if(!IDX)return;
   QZ=null; paintMk(); paintHeader();
   const h=(location.hash||'#home').slice(1), p=h.split('-');
-  const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('.ttl').style.visibility=isHome?'visible':'hidden';
+  const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('#hm').hidden=isHome;$('.ttl').style.visibility=isHome?'visible':'hidden';
   if(p[0]==='sec')home(p.slice(1).join('-'));
   else if(p[0]==='ch')chapter(p[1]);
   else if(p[0]==='tp')topicView(p[1],p.slice(2).join('-'),'card');
