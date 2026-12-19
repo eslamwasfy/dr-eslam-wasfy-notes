@@ -1,5 +1,5 @@
 // Network first, cache as fallback, so the notes open without internet after one visit.
-const C='notes-202612191225';
+const C='notes-202612191227';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
