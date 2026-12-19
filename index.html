@@ -159,7 +159,21 @@ html details.acc>summary,html details.acc[open]>summary{background:var(--br);col
 html details.acc .an{background:var(--brink);color:var(--br)}
 html details.acc .at small{color:var(--brink);opacity:.8}
 html details.acc .chev{border-color:var(--brink)}
-html details.acc>summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}.btn.sm{padding:8px 14px;font-size:.85em;min-height:0;flex:1}
+html details.acc>summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+:root,[data-theme=light]{--box:#f8eef2;--boxline:#dcc3cd;--thbg:#ecd6df;--zebra:#fcf7f9;--info:#1f5fa8;--lnk:#6b3fa0}
+[data-theme=green]{--box:#1f4d42;--boxline:#36695c;--thbg:#2b5c4f;--zebra:#183f36;--info:#8cc4ff;--lnk:#cdb0ff}
+[data-theme=black]{--box:#28232c;--boxline:#443b48;--thbg:#382d3e;--zebra:#211d24;--info:#8cc4ff;--lnk:#cdb0ff}
+html .note{background:var(--box);border:1px solid var(--boxline);border-inline-start:6px solid var(--br);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+html .note.star{border-inline-start-color:var(--acc)}html .note.trap,html .note.warn{border-inline-start-color:var(--bad)}
+html .note.new{border-inline-start-color:var(--ok)}html .note.add{border-inline-start-color:var(--info)}html .note.add .lb2{background:var(--info);color:var(--brink)}
+html .note.link{border-inline-start-color:var(--lnk)}html .note.link .lb2{background:var(--lnk);color:var(--brink)}
+html .note.miss{border-inline-start-color:var(--mute)}html .note.miss .lb2{background:var(--mute);color:var(--brink)}
+html .idea{background:var(--box);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+html .traps{border:1px solid var(--bad);border-inline-start:6px solid var(--bad)}
+html .tw{border:1px solid var(--boxline);border-radius:12px;background:var(--box);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+html .tw table{margin:0}html th{background:var(--thbg);color:var(--ink);border-bottom:2px solid var(--br)}
+html td{border-bottom:1px solid var(--boxline)}html td+td,html th+th{border-inline-start:1px solid var(--boxline)}
+html tbody tr:nth-child(even) td{background:var(--zebra)}html tbody tr:last-child td{border-bottom:0}.btn.sm{padding:8px 14px;font-size:.85em;min-height:0;flex:1}
 details.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
 details.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
 details.acc>summary::-webkit-details-marker{display:none}
