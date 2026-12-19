@@ -769,10 +769,9 @@
      "x_en": "Apoplexy mimics subarachnoid haemorrhage and posterior communicating artery aneurysm; bitemporal field loss, hypotension, hyponatraemia and antecedent hypogonadism distinguish it."
     },
     {
-     "t": "note",
-     "k": "warn",
-     "x": "الدكتور قال إن الـ Sheehan يعني infarction والـ apoplexy يعني نزيف (haemorrhage). الأدق إن الـ apoplexy ممكن يكون نزيف أو infarction، بس شرطه إنه يحصل جوه **ورم موجود**. أما الـ Sheehan فبيحصل في غدة سليمة كبرت من الحمل.",
-     "x_en": "The lecturer contrasted Sheehan's (infarction) with apoplexy (haemorrhage). More precisely, apoplexy may be haemorrhagic or infarctive but occurs within a **pre-existing adenoma**, whereas Sheehan's affects a normal, pregnancy-enlarged gland."
+     "t": "p",
+     "x": "الـ **pituitary apoplexy** هو نزيف (haemorrhage) أو infarction بيحصل جوه **ورم موجود أصلًا** في الغدة النخامية. أما الـ **Sheehan syndrome** فهو infarction في غدة سليمة كبرت من الحمل، بعد نزيف ولادة شديد.",
+     "x_en": "**Pituitary apoplexy** is haemorrhage or infarction within a **pre-existing adenoma**; **Sheehan syndrome** is infarction of a normal, pregnancy-enlarged gland after severe postpartum haemorrhage."
     },
     {
      "t": "h",
@@ -2465,10 +2464,9 @@
      ]
     },
     {
-     "t": "note",
-     "k": "warn",
-     "x": "في الريفيجن مكتوب إن الـ polyuria سببها الـ aldosterone escape. الأدق إن السبب الأساسي هو الـ hypokalaemia اللي بتقلل استجابة الكلية للـ ADH، والـ escape دوره إنه بيمنع الـ oedema. الإجابة في السؤال هتفضل زي ما هي: Conn's ممكن يعمل polyuria.",
-     "x_en": "The revision slides attribute the polyuria to aldosterone escape. More precisely, polyuria results mainly from hypokalaemia-induced resistance to ADH; aldosterone escape explains the absence of oedema. The exam answer is unchanged: Conn's can cause polyuria."
+     "t": "p",
+     "x": "الـ Conn's ممكن يعمل **polyuria**. والسبب الأساسي هو الـ **hypokalaemia**، لأنها بتقلل استجابة الكلية للـ ADH. أما الـ **aldosterone escape** فدوره إنه بيمنع الـ oedema، عشان كده مفيش تورم رغم الصوديوم الزيادة.",
+     "x_en": "Conn's can cause **polyuria**, mainly because **hypokalaemia** induces renal resistance to ADH. **Aldosterone escape** explains the absence of oedema despite sodium retention."
     },
     {
      "t": "note",
@@ -2719,10 +2717,9 @@
      ]
     },
     {
-     "t": "note",
-     "k": "warn",
-     "x": "في الريفيجن الدكتور قال وهو بيتكلم إن الأسباب هي الـ adenoma أو الـ congenital adrenal hyperplasia بنسبة ٧٠٪. ده سهو في الكلام: المقصود الـ bilateral idiopathic adrenal hyperplasia، وده المكتوب صح في السلايدز (bilateral hyperplasia ٧٠٪ و adenoma ٢٥ لـ ٣٠٪). الـ congenital adrenal hyperplasia مرض تاني خالص (نقص إنزيمات)، وليه موضوعه لوحده.",
-     "x_en": "In the revision the lecturer said 'congenital adrenal hyperplasia' (70%). He meant bilateral idiopathic adrenal hyperplasia, as his slides state (bilateral hyperplasia ~70%, adenoma 25–30%). Congenital adrenal hyperplasia is a separate enzyme-deficiency disorder with its own topic."
+     "t": "p",
+     "x": "أسباب الـ primary hyperaldosteronism: الـ **bilateral idiopathic adrenal hyperplasia** حوالي ٧٠٪، والـ **adenoma** (Conn's) من ٢٥ لـ ٣٠٪. وخلي بالك إن الـ congenital adrenal hyperplasia مرض تاني خالص (نقص إنزيمات)، وليه موضوعه لوحده.",
+     "x_en": "Causes of primary hyperaldosteronism: **bilateral idiopathic adrenal hyperplasia** (~70%) and **aldosterone-producing adenoma** (25–30%). Congenital adrenal hyperplasia is a separate enzyme-deficiency disorder with its own topic."
     },
     {
      "t": "p",
@@ -3102,10 +3099,9 @@
      "x_en": "The lecturer: black sweets or Chinese herbal remedies with suppressed renin and aldosterone indicate liquorice excess (solved in the lecture)."
     },
     {
-     "t": "note",
-     "k": "warn",
-     "x": "الدكتور ذكر كمان مستحضرات التجميل (cosmetics) كمصدر. ده مش من المصادر المعروفة في المراجع؛ المصادر المعروفة هي حلويات العرقسوس ومشروب العرقسوس والأعشاب الصيني وبعض أدوية الكحة، والـ carbenoxolone. والمرض الوراثي اللي فيه نقص الإنزيم نفسه اسمه apparent mineralocorticoid excess، وبيظهر في الأطفال.",
-     "x_en": "The lecturer also mentioned cosmetics; this is not an established source. Recognised sources are liquorice confectionery and drinks, Chinese herbal remedies, some cough preparations and carbenoxolone. The inherited enzyme deficiency is apparent mineralocorticoid excess, presenting in childhood."
+     "t": "p",
+     "x": "مصادر العرقسوس (liquorice) المعروفة: حلويات العرقسوس ومشروب العرقسوس والأعشاب الصيني وبعض أدوية الكحة، والـ **carbenoxolone**. والمرض الوراثي اللي فيه نقص الإنزيم نفسه اسمه **apparent mineralocorticoid excess**، وبيظهر في الأطفال.",
+     "x_en": "Recognised sources are liquorice confectionery and drinks, Chinese herbal remedies, some cough preparations and **carbenoxolone**. The inherited enzyme deficiency is **apparent mineralocorticoid excess**, presenting in childhood."
     },
     {
      "t": "h",
