@@ -153,7 +153,13 @@ ul.pts{margin:8px 0;padding-inline-start:20px}ul.pts li{margin:7px 0;line-height
 .btn.accb{background:var(--br);color:var(--brink);border:2px solid var(--br);box-shadow:0 2px 8px rgba(0,0,0,.18);font-weight:800}
 .btn.accb.out{background:var(--card);color:var(--br)}
 .btn.accb span{font-size:1.1em;line-height:1}
-.btn.accb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.btn.sm{padding:8px 14px;font-size:.85em;min-height:0;flex:1}
+.btn.accb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html details.acc{border-color:var(--br)}
+html details.acc>summary,html details.acc[open]>summary{background:var(--br);color:var(--brink);border-bottom:0}
+html details.acc .an{background:var(--brink);color:var(--br)}
+html details.acc .at small{color:var(--brink);opacity:.8}
+html details.acc .chev{border-color:var(--brink)}
+html details.acc>summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}.btn.sm{padding:8px 14px;font-size:.85em;min-height:0;flex:1}
 details.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
 details.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
 details.acc>summary::-webkit-details-marker{display:none}
