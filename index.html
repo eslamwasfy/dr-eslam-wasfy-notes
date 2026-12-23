@@ -20,7 +20,7 @@
 <meta property="og:description" content="ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.">
 <meta property="og:url" content="https://eslamwasfy.github.io/dr-eslam-wasfy-notes/">
 <meta name="twitter:card" content="summary">
-<meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology, including an ECG section with slides and drawn tracings that enlarge on tap. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
+<meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology, including a transthoracic echo section that opens as a grid of big icons, one per heart structure, and an ECG section with slides and drawn tracings that enlarge on tap. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -120,6 +120,12 @@ h2.sec{font-size:1.2em;margin:24px 0 8px}
 .nbar{display:block;height:5px;background:var(--soft);border-radius:3px;margin-top:5px;max-width:200px;overflow:hidden}.nbar i{display:block;height:100%;background:var(--acc)}
 .nchips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:2px}.nchips .chip{margin:0}
 .nhead{display:flex;align-items:center;gap:12px;margin:4px 0 6px}.nhi svg{width:46px;height:46px;color:var(--br);display:block}.nhead h1{font-size:clamp(24px,6vw,32px);color:var(--br)}.nhead .sub{color:var(--mute);font-size:.82em}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.ntile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:18px 10px 14px;background:var(--card);border:1.5px solid var(--line);border-bottom:3.5px solid color-mix(in srgb,var(--br) 35%,var(--line));border-radius:20px;text-decoration:none;color:inherit}
+.ntile:hover{border-color:var(--br)}.ntile:active{transform:translateY(2px)}.ntile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nti svg{width:76px;height:76px;color:var(--br);display:block}.ntile b{font-size:.92em;line-height:1.5}.ntile small{color:var(--mute);font-size:.78em;line-height:1.4;margin-top:auto}
+.ntile.soon{border-style:dashed;border-bottom-width:1.5px;background:transparent}.ntile.soon .nti{opacity:.55}
+figure video{width:100%;max-height:75vh;display:block;border-radius:12px;background:#000}
 .empty{text-align:center;padding:28px 12px;border:2px dashed var(--line);border-radius:18px;color:var(--mute);margin:14px 0}.empty svg{width:56px;height:56px;color:var(--br);opacity:.6}
 .crumb{font-size:.84em;line-height:1.8}
 .inst{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 4px;padding:10px 14px;border-radius:16px;border:1.5px dashed var(--acc);background:transparent;color:inherit;text-align:start}
@@ -336,6 +342,8 @@ ICONS.ecg=IC('<rect x="6" y="12" width="52" height="40" rx="6"/><path d="M10 34h
 ICONS.cath=IC('<path d="M8 54c10 0 12-8 18-14s14-6 18-12 2-14 8-18"/><circle cx="52" cy="10" r="4"/><path d="M8 54h6"/>');
 ICONS.tte=IC('<path d="M14 40c0-14 8-26 18-26s18 12 18 26"/><rect x="26" y="6" width="12" height="10" rx="3"/><path d="M32 16 20 44a16 16 0 0 0 24 0z"/>');
 ICONS.tee=IC('<path d="M32 4v26"/><rect x="27" y="30" width="10" height="9" rx="3"/><path d="M32 39 18 58h28z"/>');
+/* TTE topic icons */
+Object.assign(ICONS,{tla:IC('<path d="M32 36h24v4c0 10-8 18-24 18z" fill="currentColor" fill-opacity=".55" stroke="none"/><path d="M32 6C16 10 8 26 8 40c0 10 8 18 24 18s24-8 24-18C56 26 48 10 32 6z"/><path d="M32 6v52M8 36h48"/>'),tlv:IC('<path d="M32 6c14 4 23 17 24 30H32z" fill="currentColor" fill-opacity=".55" stroke="none"/><path d="M32 6C16 10 8 26 8 40c0 10 8 18 24 18s24-8 24-18C56 26 48 10 32 6z"/><path d="M32 6v52M8 36h48"/>'),tra:IC('<path d="M32 36H8v4c0 10 8 18 24 18z" fill="currentColor" fill-opacity=".55" stroke="none"/><path d="M32 6C16 10 8 26 8 40c0 10 8 18 24 18s24-8 24-18C56 26 48 10 32 6z"/><path d="M32 6v52M8 36h48"/>'),trv:IC('<path d="M32 6C18 10 9 23 8 36h24z" fill="currentColor" fill-opacity=".55" stroke="none"/><path d="M32 6C16 10 8 26 8 40c0 10 8 18 24 18s24-8 24-18C56 26 48 10 32 6z"/><path d="M32 6v52M8 36h48"/>'),tvw:IC('<path d="M32 8 8 48a34 34 0 0 0 48 0z"/><path d="M20 42 40 26M20 36v6h6M34 26h6v6"/>'),tdi:IC('<path d="M6 52h52"/><path d="M8 52c4 0 5-36 12-36s8 28 14 28 5-16 10-16 6 24 12 24"/>'),tmv:IC('<path d="M8 14c8 4 14 16 20 34M56 14c-8 4-14 16-20 34"/><path d="M6 10h10M48 10h10M32 12v18M27 25l5 6 5-6"/>'),tav:IC('<circle cx="32" cy="32" r="24"/><path d="M32 32V56M32 32 12 19M32 32l20-13"/>'),ttv:IC('<circle cx="32" cy="32" r="24"/><path d="M32 32 50 48M32 32 14 48M32 32V8"/><circle cx="32" cy="32" r="4"/>'),tao:IC('<path d="M16 58V28a16 16 0 0 1 32 0v30"/><path d="M28 58V28a4 4 0 0 1 8 0v30"/><path d="M24 14V6M32 12V4M40 14V6"/>'),tse:IC('<path d="M32 6v18M32 40v18"/><path d="M12 32h38M42 24l8 8-8 8"/>'),tpe:IC('<path d="M32 50S16 40 16 28c0-6 4-10 9-10 3 0 6 2 7 4 1-2 4-4 7-4 5 0 9 4 9 10 0 12-16 22-16 22z"/><path d="M32 60C18 54 6 42 6 27 6 15 14 6 26 6h12c12 0 20 9 20 21 0 15-12 27-26 33z" stroke-dasharray="5 6"/>'),tcm:IC('<path d="M32 6C16 10 8 26 8 42c0 8 4 14 8 16h32c4-2 8-8 8-16C56 26 48 10 32 6z"/><path d="M32 24c-6 4-9 12-9 20v14h18V44c0-8-3-16-9-20z"/>'),tms:IC('<path d="M32 6C16 10 8 26 8 40c0 10 8 18 24 18s24-8 24-18C56 26 48 10 32 6z"/><circle cx="36" cy="36" r="9" fill="currentColor" fill-opacity=".55"/><path d="M28 40l-18 6"/>'),tpr:IC('<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="17"/><path d="M26 17v30M38 17v30"/>'),tar:IC('<path d="M32 8 6 54h52z"/><path d="M32 24v14M32 46v1"/>')});
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const INSTSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>';
 const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
@@ -441,10 +449,13 @@ function nodeStats(n){let tot=0,done=0,tc=0,rd=0;const go=x=>{for(const tp of no
 const nrow=(i,href,icon,title,sub,extra,cls)=>`<a class="nrow ${cls||''}" href="${href}"><span class="nn">${NUM(i)}</span>${icon?`<span class="ni">${icon}</span>`:''}<span class="nt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="nc">${CHEV}</span></a>`;
 function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
   return nrow(i+1,'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.done?`<span class="nbar"><i style="width:${pct(st.done,st.tot)}%"></i></span>`:'',!k&&!st.tc?'soon':'')}).join('')}</div>`}
+/* big icon tiles, for a node with "grid": true in index.json */
+function nodeGrid(list){return`<div class="ngrid">${list.map(n=>{const st=nodeStats(n),e=!(n.kids||[]).length&&!st.tc;
+  return`<a class="ntile ${e?'soon':''}" href="#n-${n.id}"><span class="nti">${ICONS[n.icon]||''}</span><b>${md(nm(n))}</b><small>${st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')}</small></a>`}).join('')}</div>`}
 function nodeView(id){
   const n=NODES[id];if(!n)return home();
   let body;const tps=nodeTopics(n);
-  if(n.kids&&n.kids.length)body=nodeList(n.kids);
+  if(n.kids&&n.kids.length)body=n.grid?nodeGrid(n.kids):nodeList(n.kids);
   else if(!tps.length)body=`<div class="empty">${ICONS[n.icon]||''}<p>${t('emptyP')}</p></div>`;
   else{const c=n.src.ch,gs=(CH[c].groups||[]).filter(g=>!n.src.grp&&tps.some(tp=>tp.grp===g.id));let i=0;
     const one=tp=>{const ids=topicQs(tp),d=ids.filter(x=>S.answers[x]).length,o=ids.filter(x=>S.answers[x]&&S.answers[x].ok).length,rd=S.read[c+'/'+tp.id];i++;
@@ -498,10 +509,11 @@ function block(b){
   if(b.t==='note')return`<div class="note ${b.k}"><span class="lb2">${t('lbl')[b.k]||''}</span>${pts(L(b,'x'))}</div>`;
   if(b.t==='traps')return`<div class="traps"><span class="lb2">${t('traps')}</span><ul>${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`;
   if(b.t==='svg')return`<figure style="margin:8px 0">${b.svg}${b.cap?`<figcaption class="figc">${md(L(b,'cap'))}</figcaption>`:''}</figure>`;
-  if(b.t==='links')return`<div><p class="muted" style="margin:10px 0 0">${t('photos')}</p>${b.items.map(x=>/^https:\/\//.test(x.url)?`<a class="lnk" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L(x,'label'))}</a>`:'').join('')}</div>`;
+  if(b.t==='links')return`<div><p class="muted" style="margin:10px 0 0">${b.title?esc(L(b,'title')):t('photos')}</p>${b.items.map(x=>/^https:\/\//.test(x.url)?`<a class="lnk" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L(x,'label'))}</a>`:'').join('')}</div>`;
   if(b.t==='ul')return`<ul class="pts">${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ul>`;
   if(b.t==='btn')return/^(https:\/\/|[a-z0-9\-\/]+\.html)/.test(b.url)?`<p style="margin:12px 0"><a class="btn alt" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${md(L(b,'x'))}${b.sub?`<small>${md(L(b,'sub'))}</small>`:''}</span></a></p>`:'';
   if(b.t==='det')return`<details class="det"><summary>${md(L(b,'x'))}</summary><div dir="${b.dir||'auto'}" lang="${b.lang||'ar'}">${L(b,'items').map(y=>`<p>${esc(y)}</p>`).join('')}</div></details>`;
+  if(b.t==='video')return/^[a-z0-9\-\/]+\.(mp4|webm)$/i.test(b.src)?`<figure><video src="${esc(b.src)}"${b.poster?` poster="${esc(b.poster)}"`:''} controls loop muted playsinline preload="metadata" aria-label="${esc(L(b,'cap')||'')}"></video><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`:'';
   if(b.t==='img')return`<figure><img ${/\.enc$/.test(b.src)?'data-enc':'src'}="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
   return'';
 }

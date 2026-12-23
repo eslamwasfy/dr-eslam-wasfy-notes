@@ -17,6 +17,7 @@
       "chapters": [
         "cardio",
         "echo",
+        "tte",
         "ecg"
       ]
     }
@@ -42,6 +43,13 @@
       "en": "Echocardiography",
       "ar": "الإيكو (Echo)",
       "icon": "echo"
+    },
+    {
+      "id": "tte",
+      "file": "content/tte.json",
+      "en": "TTE by topic",
+      "ar": "الإيكو عبر الصدر (TTE)",
+      "icon": "tte"
     },
     {
       "id": "ecg",
@@ -95,10 +103,179 @@
               "ar": "الإيكو عبر الصدر",
               "en": "TTE",
               "icon": "tte",
-              "src": {
-                "ch": "echo",
-                "grp": "tte"
-              }
+              "grid": true,
+              "kids": [
+                {
+                  "id": "tte-views",
+                  "ar": "الـ views والقياسات الأساسية",
+                  "en": "Views and basic measurements",
+                  "icon": "tvw",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "views"
+                  }
+                },
+                {
+                  "id": "tte-la",
+                  "ar": "Left atrium",
+                  "en": "Left atrium",
+                  "icon": "tla",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "la"
+                  }
+                },
+                {
+                  "id": "tte-lv",
+                  "ar": "Left ventricle",
+                  "en": "Left ventricle",
+                  "icon": "tlv",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "lv"
+                  }
+                },
+                {
+                  "id": "tte-dias",
+                  "ar": "Diastolic function",
+                  "en": "Diastolic function",
+                  "icon": "tdi",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "dias"
+                  }
+                },
+                {
+                  "id": "tte-ra",
+                  "ar": "Right atrium والـ IVC",
+                  "en": "Right atrium and IVC",
+                  "icon": "tra",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "ra"
+                  }
+                },
+                {
+                  "id": "tte-rv",
+                  "ar": "Right ventricle",
+                  "en": "Right ventricle",
+                  "icon": "trv",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "rv"
+                  }
+                },
+                {
+                  "id": "tte-pe",
+                  "ar": "الجلطة الرئوية وضغط الرئة",
+                  "en": "PE and pulmonary hypertension",
+                  "icon": "lungs",
+                  "src": {
+                    "ch": "echo",
+                    "grp": "tte"
+                  }
+                },
+                {
+                  "id": "tte-mv",
+                  "ar": "Mitral valve",
+                  "en": "Mitral valve",
+                  "icon": "tmv",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "mv"
+                  }
+                },
+                {
+                  "id": "tte-av",
+                  "ar": "Aortic valve",
+                  "en": "Aortic valve",
+                  "icon": "tav",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "av"
+                  }
+                },
+                {
+                  "id": "tte-tpv",
+                  "ar": "Tricuspid والـ Pulmonary",
+                  "en": "Tricuspid and pulmonary valves",
+                  "icon": "ttv",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "tpv"
+                  }
+                },
+                {
+                  "id": "tte-ao",
+                  "ar": "Aorta",
+                  "en": "Aorta",
+                  "icon": "tao",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "ao"
+                  }
+                },
+                {
+                  "id": "tte-sept",
+                  "ar": "الـ Septum والعيوب الخلقية",
+                  "en": "Septa and congenital",
+                  "icon": "tse",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "sept"
+                  }
+                },
+                {
+                  "id": "tte-peri",
+                  "ar": "Pericardium",
+                  "en": "Pericardium",
+                  "icon": "tpe",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "peri"
+                  }
+                },
+                {
+                  "id": "tte-cm",
+                  "ar": "Cardiomyopathies",
+                  "en": "Cardiomyopathies",
+                  "icon": "tcm",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "cm"
+                  }
+                },
+                {
+                  "id": "tte-mass",
+                  "ar": "الكتل والجلطات والـ vegetations",
+                  "en": "Masses, thrombi and vegetations",
+                  "icon": "tms",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "mass"
+                  }
+                },
+                {
+                  "id": "tte-prost",
+                  "ar": "الصمامات الصناعية والأجهزة",
+                  "en": "Prosthetic valves and devices",
+                  "icon": "tpr",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "prost"
+                  }
+                },
+                {
+                  "id": "tte-art",
+                  "ar": "الـ Artifacts والفخاخ",
+                  "en": "Artifacts and pitfalls",
+                  "icon": "tar",
+                  "src": {
+                    "ch": "tte",
+                    "grp": "art"
+                  }
+                }
+              ]
             },
             {
               "id": "echo-tee",
