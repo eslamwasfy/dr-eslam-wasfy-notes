@@ -1,0 +1,3 @@
+heart.vol.gz, heart.mesh.gz: derived from BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Voxelised, labelled, simplified; aortic cusps added. These derived files are shared under the same licence.
+img/*: cropped from Kothavale AA, Yeon SB, Manning WJ. BMC Cardiovasc Disord 2009;9:18. doi:10.1186/1471-2261-9-18. CC BY 2.0.
+three.min.js, orbit.js: three.js, MIT licence.

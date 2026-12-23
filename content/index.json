@@ -331,10 +331,27 @@
               "ar": "الإيكو عن طريق المريء",
               "en": "TEE",
               "icon": "tee",
-              "src": {
-                "ch": "echo",
-                "grp": "tee"
-              }
+              "kids": [
+                {
+                  "id": "tee-sim",
+                  "ar": "ابدأ هنا: المحاكي",
+                  "en": "Start here: simulator",
+                  "icon": "tee",
+                  "url": "https://eslamwasfy.github.io/dr-eslam-wasfy-notes/echo/tee-sim.html",
+                  "sub": "لف الـ probe بنفسك وشوف القلب والشاشة مع بعض",
+                  "sub_en": "Move the probe and watch the heart and the screen"
+                },
+                {
+                  "id": "tee-notes",
+                  "ar": "الدروس المكتوبة",
+                  "en": "Written lessons",
+                  "icon": "book",
+                  "src": {
+                    "ch": "echo",
+                    "grp": "tee"
+                  }
+                }
+              ]
             }
           ]
         },
