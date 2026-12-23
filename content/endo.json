@@ -197,8 +197,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "من محاضرة الدكتور: أي سؤال غدد بيديك أرقام هرمونات، والسؤال الحقيقي: العيب فين؟ لو الهرمون الطرفي واطي والهرمون النخامي عالي (عكس بعض) يبقى primary في الغدة نفسها. لو الاتنين واطيين (في نفس الاتجاه) يبقى secondary في الغدة النخامية.",
-     "x_en": "From the lecture: every endocrine question asks where the fault lies. Opposite directions (low peripheral, high trophic hormone) indicate primary disease; the same direction (both low) indicates pituitary (secondary) disease."
+     "x": "أي سؤال غدد بيديك أرقام هرمونات، والسؤال الحقيقي: العيب فين؟ لو الهرمون الطرفي واطي والهرمون النخامي عالي (عكس بعض) يبقى primary في الغدة نفسها. لو الاتنين واطيين (في نفس الاتجاه) يبقى secondary في الغدة النخامية.",
+     "x_en": "Every endocrine question asks where the fault lies. Opposite directions (low peripheral, high trophic hormone) indicate primary disease; the same direction (both low) indicates pituitary (secondary) disease."
     },
     {
      "t": "note",
@@ -268,8 +268,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "الدكتور قال: الحجم مش دليل على النوع. عيب النظر بيثبت إن الورم كبير (macro) بس، لكن هو بيفرز ولا لأ ده بيتحدد بالهرمون. وقال كمان: كل ورم في الغدة النخامية بيميل يرفع الـ prolactin، الـ prolactinoma بيفرزه، والـ non-functioning بيرفعه بالـ stalk effect.",
-     "x_en": "The lecturer: size does not determine type — a field defect proves only that the tumour is large; function is defined by hormone levels. Every pituitary tumour tends to raise prolactin, by secretion (prolactinoma) or by stalk compression (non-functioning adenoma)."
+     "x": "الحجم مش دليل على النوع. عيب النظر بيثبت إن الورم كبير (macro) بس، لكن هو بيفرز ولا لأ ده بيتحدد بالهرمون. وكمان: كل ورم في الغدة النخامية بيميل يرفع الـ prolactin، الـ prolactinoma بيفرزه، والـ non-functioning بيرفعه بالـ stalk effect.",
+     "x_en": "Size does not determine type — a field defect proves only that the tumour is large; function is defined by hormone levels. Every pituitary tumour tends to raise prolactin, by secretion (prolactinoma) or by stalk compression (non-functioning adenoma)."
     },
     {
      "t": "p",
@@ -471,8 +471,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "من محاضرة الدكتور: لو الغدة النخامية اتضربت، مفيش cortisol يشد الأوعية (α1) ومفيش thyroid يشغّل القلب (β1)، فالمريض ممكن يدخل في shock مش بيستجيب للسوائل لحد ما ياخد hydrocortisone.",
-     "x_en": "From the lecture: without cortisol (α1 vascular tone) and thyroid hormone (cardiac β1 support), pituitary failure can cause shock refractory to fluids until hydrocortisone is given."
+     "x": "لو الغدة النخامية اتضربت، مفيش cortisol يشد الأوعية (α1) ومفيش thyroid يشغّل القلب (β1)، فالمريض ممكن يدخل في shock مش بيستجيب للسوائل لحد ما ياخد hydrocortisone.",
+     "x_en": "Without cortisol (α1 vascular tone) and thyroid hormone (cardiac β1 support), pituitary failure can cause shock refractory to fluids until hydrocortisone is given."
     },
     {
      "t": "table",
@@ -561,8 +561,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "من ريفيجن الدكتور: الـ insulin stress test بنديله insulin ونشوف الغدة النخامية هتطلّع هرموناتها ولا لأ، زي الـ GH والـ cortisol. لو ما طلّعتهاش يبقى hypopituitarism.",
-     "x_en": "From the lecturer's revision: in the insulin stress test the pituitary should release GH and cortisol in response to hypoglycaemia; failure indicates hypopituitarism."
+     "x": "الـ insulin stress test بنديله insulin ونشوف الغدة النخامية هتطلّع هرموناتها ولا لأ، زي الـ GH والـ cortisol. لو ما طلّعتهاش يبقى hypopituitarism.",
+     "x_en": "In the insulin stress test the pituitary should release GH and cortisol in response to hypoglycaemia; failure indicates hypopituitarism."
     },
     {
      "t": "table",
@@ -701,8 +701,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "الدكتور شدّد على النقطة دي أكتر من مرة: عيان الـ hypopituitarism أو الـ Sheehan، مين الأول؟ الكورتيزون الأول، وبعدين الـ thyroid. وده سؤال بيتكرر بشكل 'أنهي علاج ممنوع دلوقتي؟' والإجابة levothyroxine.",
-     "x_en": "Stressed repeatedly by the lecturer: cortisol first, then thyroid hormone. The question is often phrased 'which replacement is contraindicated now?' — levothyroxine."
+     "x": "⭐ نقطة مهمة جدًا: عيان الـ hypopituitarism أو الـ Sheehan، مين الأول؟ الكورتيزون الأول، وبعدين الـ thyroid. وده سؤال بيتكرر بشكل 'أنهي علاج ممنوع دلوقتي؟' والإجابة levothyroxine.",
+     "x_en": "Key point: cortisol first, then thyroid hormone. The question is often phrased 'which replacement is contraindicated now?' — levothyroxine."
     },
     {
      "t": "h",
@@ -787,8 +787,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "من محاضرة الدكتور: ست جت بعد ولادة فيها نزيف شديد وهبوط ضغط، وبعدها مفيش لبن: ده Sheehan، والـ Sheehan بيعمل pituitary infarction. وعلاجه زي أي hypopituitarism: الكورتيزون الأول.",
-     "x_en": "From the lecture: postpartum haemorrhage with hypotension followed by failed lactation is Sheehan's — pituitary infarction — treated like any hypopituitarism, cortisol first."
+     "x": "ست جت بعد ولادة فيها نزيف شديد وهبوط ضغط، وبعدها مفيش لبن: ده Sheehan، والـ Sheehan بيعمل pituitary infarction. وعلاجه زي أي hypopituitarism: الكورتيزون الأول.",
+     "x_en": "Postpartum haemorrhage with hypotension followed by failed lactation is Sheehan's — pituitary infarction — treated like any hypopituitarism, cortisol first."
     },
     {
      "t": "note",
@@ -912,8 +912,8 @@
    ],
    "questions": {
     "endo-pituitary-pm26-376": {
-     "src": "PassMedicine · اتحل في المحاضرة",
-     "src_en": "PassMedicine · solved in the lecture",
+     "src": "PassMedicine",
+     "src_en": "PassMedicine",
      "part": 1,
      "stem": "A 38-year-old male presents with chronic fatigue, [[headaches]], and poor hearing. He reports struggling a work with seemingly decreased memory and difficulty concentrating. On direct questioning, the patient confirms he has gained a significant amount of weight since his symptoms began. On examination, the patient has cool extremities and a cranial nerve exam reveals [[bitemporal hemianopia]]. Blood tests are taken: Patient's results Reference range [[8am ACTH 5 pg/mL]] 10-50 [[Prolactin 2 ug/L]] <17 TSH 0.2 mIU/L 0.4-4.0 GH 0 pg/L <5 What is the most likely diagnosis?",
      "opts": [
@@ -946,7 +946,7 @@
        "n_en": "Low prolactin excludes a prolactinoma."
       }
      ],
-     "why": "كل هرمونات الغدة واطية (ACTH و TSH و GH والـ prolactin)، ومعاها صداع و bitemporal hemianopia: ده ورم كبير مش بيفرز حاجة، يعني non-functioning pituitary macroadenoma، ضاغط على الغدة السليمة فبيعمل hypopituitarism، وضاغط على الـ chiasm فبيعمل عيب في النظر. والدكتور حل السؤال ده بالظبط في المحاضرة وقال: الـ non-functioning adenoma بيوقّع كل الهرمونات وبيعمل pressure symptoms على العين.",
+     "why": "كل هرمونات الغدة واطية (ACTH و TSH و GH والـ prolactin)، ومعاها صداع و bitemporal hemianopia: ده ورم كبير مش بيفرز حاجة، يعني non-functioning pituitary macroadenoma، ضاغط على الغدة السليمة فبيعمل hypopituitarism، وضاغط على الـ chiasm فبيعمل عيب في النظر. والـ non-functioning adenoma بيوقّع كل الهرمونات وبيعمل pressure symptoms على العين.",
      "why_en": "Global anterior pituitary hormone deficiency with headache and bitemporal hemianopia indicates a non-functioning pituitary macroadenoma compressing the normal gland and the optic chiasm.",
      "wrong": {
       "0": "الـ Cushing's disease فيه ACTH عالي أو طبيعي، مش واطي، ومعاه علامات Cushing.",
@@ -1120,7 +1120,7 @@
        "n_en": "Asymptomatic: incidental finding."
       }
      ],
-     "why": "السؤال بيسأل: أنهي هرمون غالبًا بيزيد؟ والإجابة المعتمدة الـ prolactin لسببين: الـ prolactinoma أشهر ورم وظيفي (functioning) في الغدة النخامية، وكمان أي ورم كبير بيضغط على الـ stalk فيرفع الـ prolactin (stalk effect). والدكتور قال: كل ورم في الغدة النخامية بيميل يرفع الـ prolactin.",
+     "why": "السؤال بيسأل: أنهي هرمون غالبًا بيزيد؟ والإجابة المعتمدة الـ prolactin لسببين: الـ prolactinoma أشهر ورم وظيفي (functioning) في الغدة النخامية، وكمان أي ورم كبير بيضغط على الـ stalk فيرفع الـ prolactin (stalk effect). وكل ورم في الغدة النخامية بيميل يرفع الـ prolactin.",
      "why_en": "Prolactinomas are the commonest functioning pituitary tumours, and any macroadenoma may raise prolactin by stalk compression; prolactin is therefore the hormone most likely to be raised.",
      "wrong": {
       "0": "الـ ACTH-secreting adenoma (Cushing's disease) أقل، وكان هيبقى في علامات Cushing.",
@@ -1719,7 +1719,7 @@
        "n_en": "Failure of lactation."
       }
      ],
-     "why": "Sheehan syndrome هو infarction في الغدة النخامية بعد نزيف شديد في الولادة. والدكتور فرّق: الـ Sheehan يعني infarction، والـ apoplexy يعني نزيف جوه ورم.",
+     "why": "Sheehan syndrome هو infarction في الغدة النخامية بعد نزيف شديد في الولادة. والفرق: الـ Sheehan يعني infarction، والـ apoplexy يعني نزيف جوه ورم.",
      "why_en": "Sheehan syndrome is infarction of the pituitary gland after major postpartum haemorrhage.",
      "wrong": {
       "0": "الغدة الكظرية نفسها سليمة، والنقص فيها ثانوي من نقص الـ ACTH.",
@@ -1907,7 +1907,7 @@
        "n_en": "Asks what is contraindicated now."
       }
      ],
-     "why": "لما المريض ناقص cortisol و thyroid مع بعض، لازم نبدأ بالـ cortisol (hydrocortisone) الأول. لو اديته thyroxine الأول، الـ metabolism بيعلى والجسم بيكسّر الـ cortisol أسرع، فاللي فاضل من الـ cortisol يخلص وتحصل adrenal crisis. والدكتور شدّد على النقطة دي: الكورتيزون الأول وبعدين الـ thyroid.",
+     "why": "لما المريض ناقص cortisol و thyroid مع بعض، لازم نبدأ بالـ cortisol (hydrocortisone) الأول. لو اديته thyroxine الأول، الـ metabolism بيعلى والجسم بيكسّر الـ cortisol أسرع، فاللي فاضل من الـ cortisol يخلص وتحصل adrenal crisis. والقاعدة: الكورتيزون الأول وبعدين الـ thyroid.",
      "why_en": "In combined ACTH and TSH deficiency, glucocorticoid must be started before levothyroxine; thyroxine increases cortisol clearance and may precipitate an adrenal crisis.",
      "wrong": {
       "0": "الـ hydrocortisone هو أول حاجة نبدأ بيها، وهو المفضل.",
@@ -2471,8 +2471,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "من ريفيجن الدكتور: قارن التلاتة ببعض. الـ Addison's يعني cortisol و aldosterone قليلين، فبيعمل hyperkalaemia و hypotension و metabolic acidosis. والـ Conn's عكسه بالظبط: hypokalaemia و hypertension و metabolic alkalosis. والـ phaeochromocytoma افتكره بالحروف PHE: palpitations و headache و hypertension، ومعاهم flushing أو عرق، وكله بييجي على نوبات (episodic).",
-     "x_en": "From the lecturer's revision: Addison's (cortisol and aldosterone deficiency) causes hyperkalaemia, hypotension and metabolic acidosis; Conn's is the mirror image — hypokalaemia, hypertension and metabolic alkalosis. Phaeochromocytoma: 'PHE' — palpitations, headache, hypertension — with sweating or flushing, characteristically episodic."
+     "x": "قارن التلاتة ببعض. الـ Addison's يعني cortisol و aldosterone قليلين، فبيعمل hyperkalaemia و hypotension و metabolic acidosis. والـ Conn's عكسه بالظبط: hypokalaemia و hypertension و metabolic alkalosis. والـ phaeochromocytoma افتكره بالحروف PHE: palpitations و headache و hypertension، ومعاهم flushing أو عرق، وكله بييجي على نوبات (episodic).",
+     "x_en": "Addison's (cortisol and aldosterone deficiency) causes hyperkalaemia, hypotension and metabolic acidosis; Conn's is the mirror image — hypokalaemia, hypertension and metabolic alkalosis. Phaeochromocytoma: 'PHE' — palpitations, headache, hypertension — with sweating or flushing, characteristically episodic."
     },
     {
      "t": "h",
@@ -2498,8 +2498,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "أول تلات نقط دول من ريفيجن الدكتور بالنص: ضغط مع hypokalaemia، أو ضغط مقاوم لتلات أدوية، أو ضغط قبل الأربعين، يبقى فكّر في Conn's.",
-     "x_en": "The first three indications are taken directly from the lecturer's revision slides."
+     "x": "أهم تلات نقط: ضغط مع hypokalaemia، أو ضغط مقاوم لتلات أدوية، أو ضغط قبل الأربعين، يبقى فكّر في Conn's.",
+     "x_en": "The three key triggers: hypertension with hypokalaemia, hypertension resistant to three drugs, or hypertension before the age of 40 — think of Conn's."
     },
     {
      "t": "note",
@@ -2542,8 +2542,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "الدكتور شدّد على النقطة دي جدًا وقال ما تنساهاش: تحليل واحد بيفرّق بين الـ primary والـ secondary hyperaldosteronism، وهو الـ renin:aldosterone ratio. لو الـ renin واطي والـ aldosterone عالي، يبقى primary، لأن الهرمون طالع من ورم أو تضخم في الغدة ومالوش علاقة بالـ renin. لو الاتنين عاليين، يبقى secondary، لأن في سبب في الكلية أو الدورة الدموية مخلّي الكلية تطلب renin، زي renal artery stenosis أو الـ diuretics.",
-     "x_en": "The lecturer stressed this point: a single test, the renin:aldosterone ratio, separates primary from secondary hyperaldosteronism. Low renin with high aldosterone indicates autonomous adrenal secretion (primary); high renin with high aldosterone indicates a renin-driven (secondary) cause such as renal artery stenosis or diuretics."
+     "x": "⭐ نقطة ما تتنسيش: تحليل واحد بيفرّق بين الـ primary والـ secondary hyperaldosteronism، وهو الـ renin:aldosterone ratio. لو الـ renin واطي والـ aldosterone عالي، يبقى primary، لأن الهرمون طالع من ورم أو تضخم في الغدة ومالوش علاقة بالـ renin. لو الاتنين عاليين، يبقى secondary، لأن في سبب في الكلية أو الدورة الدموية مخلّي الكلية تطلب renin، زي renal artery stenosis أو الـ diuretics.",
+     "x_en": "Key point: a single test, the renin:aldosterone ratio, separates primary from secondary hyperaldosteronism. Low renin with high aldosterone indicates autonomous adrenal secretion (primary); high renin with high aldosterone indicates a renin-driven (secondary) cause such as renal artery stenosis or diuretics."
     },
     {
      "t": "p",
@@ -2729,8 +2729,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "من ريفيجن الدكتور: ابدأ بالـ aldosterone antagonist زي الـ spironolactone قبل ما تفكر في العملية.",
-     "x_en": "From the lecturer's revision: start an aldosterone antagonist such as spironolactone before considering surgery."
+     "x": "ابدأ بالـ aldosterone antagonist زي الـ spironolactone قبل ما تفكر في العملية.",
+     "x_en": "Start an aldosterone antagonist such as spironolactone before considering surgery."
     },
     {
      "t": "note",
@@ -2837,8 +2837,8 @@
     },
     {
      "t": "p",
-     "x": "الدكتور قال إن الجدول ده مشهور جدًا ولازم يتحفظ. أول سؤال تسأله لنفسك قدام أي hypokalaemia: الضغط عالي ولا طبيعي؟ الإجابة بتقسم الأسباب نصين.",
-     "x_en": "The lecturer called this table essential. Faced with hypokalaemia, first ask whether blood pressure is raised: the answer divides the causes into two groups."
+     "x": "الجدول ده مشهور جدًا ولازم يتحفظ. أول سؤال تسأله لنفسك قدام أي hypokalaemia: الضغط عالي ولا طبيعي؟ الإجابة بتقسم الأسباب نصين.",
+     "x_en": "This table is essential. Faced with hypokalaemia, first ask whether blood pressure is raised: the answer divides the causes into two groups."
     },
     {
      "t": "table",
@@ -3057,8 +3057,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "الجدول ده من ريفيجن الدكتور، وقال إن الفرق بين Bartter و Gitelman بيتسأل كتير: Bartter عيل صغير والكالسيوم في البول عالي، و Gitelman كبير والكالسيوم في البول واطي والماغنيسيوم في الدم واطي. وقال كمان: عمرك ما تشوف hypertension في Gitelman، وده سؤال اتحل في المحاضرة.",
-     "x_en": "From the lecturer's revision table: Bartter's presents in childhood with hypercalciuria; Gitelman's in older patients with hypocalciuria and hypomagnesaemia. He emphasised that hypertension is not a feature of Gitelman's (a question solved in the lecture)."
+     "x": "الفرق بين Bartter و Gitelman بيتسأل كتير: Bartter عيل صغير والكالسيوم في البول عالي، و Gitelman كبير والكالسيوم في البول واطي والماغنيسيوم في الدم واطي. وكمان: عمرك ما تشوف hypertension في Gitelman.",
+     "x_en": "Bartter's presents in childhood with hypercalciuria; Gitelman's in older patients with hypocalciuria and hypomagnesaemia. Hypertension is not a feature of Gitelman's."
     },
     {
      "t": "p",
@@ -3095,8 +3095,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "الدكتور قال: لو في السؤال حلويات سودا (black sweets) أو أعشاب صيني (Chinese herbal remedies) والـ renin والـ aldosterone الاتنين واطيين، فكّر في الـ liquorice. وحل في المحاضرة سؤال الست اللي بتاخد Chinese herbal remedy.",
-     "x_en": "The lecturer: black sweets or Chinese herbal remedies with suppressed renin and aldosterone indicate liquorice excess (solved in the lecture)."
+     "x": "لو في السؤال حلويات سودا (black sweets) أو أعشاب صيني (Chinese herbal remedies) والـ renin والـ aldosterone الاتنين واطيين، فكّر في الـ liquorice.",
+     "x_en": "Black sweets or Chinese herbal remedies with suppressed renin and aldosterone indicate liquorice excess."
     },
     {
      "t": "p",
@@ -3174,8 +3174,8 @@
     {
      "t": "note",
      "k": "star",
-     "x": "الدكتور حل سؤالين من دول في المحاضرة: الست اللي بتشتغل في صيدلية وعندها اضطراب أكل، والإجابة thiazide abuse؛ والست اللي أغمى عليها في السوبر ماركت وعندها calluses على صوابعها، والإجابة laxative abuse.",
-     "x_en": "Two of these were solved in the lecture: the pharmacy worker with an eating disorder (thiazide abuse) and the woman who fainted in a supermarket with knuckle calluses (laxative abuse)."
+     "x": "سؤالين مشهورين من دول: الست اللي بتشتغل في صيدلية وعندها اضطراب أكل، والإجابة thiazide abuse؛ والست اللي أغمى عليها في السوبر ماركت وعندها calluses على صوابعها، والإجابة laxative abuse.",
+     "x_en": "Two classic questions: the pharmacy worker with an eating disorder (thiazide abuse) and the woman who fainted in a supermarket with knuckle calluses (laxative abuse)."
     },
     {
      "t": "h",
@@ -4261,8 +4261,8 @@
      "trap_en": "Hypomagnesaemia is a Gitelman clue."
     },
     "endo-conn-pm26-321": {
-     "src": "PassMedicine · اتحل في المحاضرة",
-     "src_en": "PassMedicine · solved in the lecture",
+     "src": "PassMedicine",
+     "src_en": "PassMedicine",
      "part": 1,
      "stem": "Which one of the following features is [[least commonly seen in Gitelman's syndrome]]?",
      "opts": [
@@ -4280,7 +4280,7 @@
        "n_en": "An 'except' question."
       }
      ],
-     "why": "الـ Gitelman زي الـ thiazide بالظبط: بيفقد ملح، فالضغط طبيعي أو واطي، والـ hypertension تقريبًا عمرها ما بتيجي فيه. والدكتور حل السؤال ده في المحاضرة وقال: عمرك ما تشوف hypertension في Gitelman.",
+     "why": "الـ Gitelman زي الـ thiazide بالظبط: بيفقد ملح، فالضغط طبيعي أو واطي، والـ hypertension تقريبًا عمرها ما بتيجي فيه.",
      "why_en": "Gitelman's syndrome causes salt wasting, so blood pressure is normal or low; hypertension is not a feature.",
      "wrong": {
       "0": "الـ hypokalaemia أساس المرض.",
@@ -4954,8 +4954,8 @@
      "trap_en": "Family history with low renin and aldosterone: Liddle's."
     },
     "endo-conn-pt25-100": {
-     "src": "PasTest · اتحل في المحاضرة",
-     "src_en": "PasTest · solved in the lecture",
+     "src": "PasTest",
+     "src_en": "PasTest",
      "part": 2,
      "stem": "A 27-year-old woman presents to the Endocrine Clinic for review. She has a history of hypertension which is resistant to dual therapy with 20 mg of lisinopril and 10 mg of amlodipine. Other past medical history of note includes asthma for which she takes a [[Chinese herbal remedy]] and a fluticasone/salmeterol inhaler. Examination reveals a blood pressure of 162/95 mmHg and a pulse of 78 bpm and regular. Heart sounds are normal. The chest is clear, and there are no signs of peripheral oedema. Abdominal examination reveals no palpable masses. Investigations: Investigations Results Normal Values Haemoglobin (Hb): 131 g/l 115–155 g/l White cell count (WCC): 6.4 × 10 9/l 4–11 × 10 9/l Platelets (PLT): 200 × 10 9/l 150–400 × 10 9/l Sodium (Na +): 137 mmol/l 135–145 mmol/l Potassium (K +): 3.0 mmol/l 3.5–5.0 mmol/l Bicarbonate: 34 mmol/l 22–30 mmol/l Creatinine: 90 µmol/l 50–120 µmol/l [[Aldosterone: 60 pmol/l]] (sample taken standing up) 55–250 pmol/l [[Renin: 5.4 mU/l]] (sample taken standing up) 5.4–60 mU/l Which of the following is the most likely diagnosis?",
      "opts": [
@@ -4983,7 +4983,7 @@
        "n_en": "Low renin."
       }
      ],
-     "why": "الـ liquorice فيه مادة (glycyrrhizic acid) بتقفل إنزيم 11β-HSD2 اللي بيحوّل الـ cortisol لـ cortisone في الكلية. فالـ cortisol بيشتغل على مستقبل الـ aldosterone ويعمل ضغط عالي و hypokalaemia، والـ renin والـ aldosterone الاتنين بيبقوا واطيين. والدكتور حل السؤال ده في المحاضرة.",
+     "why": "الـ liquorice فيه مادة (glycyrrhizic acid) بتقفل إنزيم 11β-HSD2 اللي بيحوّل الـ cortisol لـ cortisone في الكلية. فالـ cortisol بيشتغل على مستقبل الـ aldosterone ويعمل ضغط عالي و hypokalaemia، والـ renin والـ aldosterone الاتنين بيبقوا واطيين.",
      "why_en": "Glycyrrhetinic acid in liquorice inhibits 11β-HSD2, allowing cortisol to activate the mineralocorticoid receptor: hypertension, hypokalaemia, and suppressed renin and aldosterone.",
      "wrong": {
       "0": "Bartter ضغطه طبيعي.",
@@ -5073,7 +5073,7 @@
        "n_en": "Young woman: fibromuscular dysplasia."
       }
      ],
-     "why": "الـ renal artery stenosis بتقلل الدم الواصل للكلية، فالكلية بتطلّع renin كتير، وده بيرفع الـ aldosterone وبيعمل hypokalaemia. يعني الاتنين عاليين: secondary hyperaldosteronism. والدكتور ركّز إن ده الفرق بين الـ primary والـ secondary.",
+     "why": "الـ renal artery stenosis بتقلل الدم الواصل للكلية، فالكلية بتطلّع renin كتير، وده بيرفع الـ aldosterone وبيعمل hypokalaemia. يعني الاتنين عاليين: secondary hyperaldosteronism. وده الفرق بين الـ primary والـ secondary.",
      "why_en": "Renal artery stenosis causes renin-driven (secondary) hyperaldosteronism: high renin, high aldosterone and hypokalaemia.",
      "wrong": {
       "1": "مفيش سبب يخلّي الـ aldosterone يقل.",
@@ -5139,8 +5139,8 @@
      "trap_en": "Low blood pressure, lifelong cramps, low magnesium: Gitelman's."
     },
     "endo-conn-pt25-144": {
-     "src": "PasTest · اتحل في المحاضرة",
-     "src_en": "PasTest · solved in the lecture",
+     "src": "PasTest",
+     "src_en": "PasTest",
      "part": 2,
      "stem": "A 32-year-old woman presents to her General Practitioner (GP) complaining of lethargy. [[She works in the local pharmacy]] and has had to ask for increasing amounts of time off work. Apparently there is no past medical history of note, apart from some trouble due to an [[eating disorder as a teenager]]. On examination, she looks normal. [[Her BP is 105/64 mmHg]]. Her BMI is 20 kg/m 2. Investigations reveal the following: Haemoglobin (Hb): 121 g/l 115–155 g/l White cell count (WCC): 4.6 × 10 9/l 4.0–11.0 × 10 9/l Platelets (PLT): 200 × 10 9/l 150–400 × 10 9/l Sodium (Na +): 134 mmol/l 135–145 mmol/l Potassium (K +): 3.1 mmol/l 3.5–5.0 mmol/l Creatinine (Cr): 90 μmol/l 50–120 µmol/l Bicarbonate (HCO 3 2-): 34 mmol/l 24–30 mmol/l Which of the following is the most likely diagnosis?",
      "opts": [
@@ -5168,7 +5168,7 @@
        "n_en": "Low blood pressure."
       }
      ],
-     "why": "hypokalaemic alkalosis مع ضغط واطي في ست بتشتغل في صيدلية وعندها تاريخ اضطراب أكل: الأرجح thiazide abuse. والدكتور حل السؤال ده في المحاضرة وقال إن الـ diuretic abuse بيعمل secondary hyperaldosteronism.",
+     "why": "hypokalaemic alkalosis مع ضغط واطي في ست بتشتغل في صيدلية وعندها تاريخ اضطراب أكل: الأرجح thiazide abuse. والـ diuretic abuse بيعمل secondary hyperaldosteronism.",
      "why_en": "Hypokalaemic alkalosis with low blood pressure in a pharmacy worker with a history of eating disorder: thiazide abuse.",
      "wrong": {
       "0": "Bartter بييجي في الطفولة.",
@@ -5187,8 +5187,8 @@
      "hot": 1
     },
     "endo-conn-pt25-177": {
-     "src": "PasTest · اتحل في المحاضرة",
-     "src_en": "PasTest · solved in the lecture",
+     "src": "PasTest",
+     "src_en": "PasTest",
      "part": 2,
      "stem": "A 23-year-old woman is referred to the clinic by the Emergency Department, having been admitted after fainting in the local supermarket. On further questioning it transpires that she has been feeling weak and washed out for quite some time. On examination, her BP is 105/60 mmHg, pulse is 75/min. [[Her BMI is 18]]. She has [[calluses on her knuckles]] but tells you these are due to her job as a landscape gardener. Investigations: Haemoglobin: 109 g/l 115–155 g/l White cell count (WCC): 5.0 × 10 9/l 4–11 × 10 9/l Platelets: 194 × 10 9/l 150–400 × 10 9/l Sodium (Na +): 140 mmol/l 135–145 mmol/l Potassium (K +): 3.3 mmol/l 3.5–5.0 mmol/l Creatinine: 115 µmol/l 50–120 µmol/l [[Urinary potassium: 0.7 mmol/l/24 h]] 25–100 mmol/24 h Which of the following is the most likely diagnosis?",
      "opts": [
@@ -5216,7 +5216,7 @@
        "n_en": "Very low urinary potassium: extrarenal loss."
       }
      ],
-     "why": "البوتاسيوم في البول واطي جدًا، يعني الكلية بتحافظ على البوتاسيوم والفقد من برا الكلية، يعني من الأمعاء. ومع الـ calluses على صوابع الإيد والـ BMI الواطي، الأرجح laxative abuse مع bulimia. والدكتور حل السؤال ده في المحاضرة.",
+     "why": "البوتاسيوم في البول واطي جدًا، يعني الكلية بتحافظ على البوتاسيوم والفقد من برا الكلية، يعني من الأمعاء. ومع الـ calluses على صوابع الإيد والـ BMI الواطي، الأرجح laxative abuse مع bulimia.",
      "why_en": "Very low urinary potassium indicates extrarenal loss; with knuckle calluses and low BMI, laxative abuse with bulimia is most likely.",
      "wrong": {
       "0": "Bartter بيفقد البوتاسيوم في البول، فالبوتاسيوم في البول هيبقى عالي.",
