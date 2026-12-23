@@ -44,38 +44,44 @@ b{font-weight:700}
 </style>
 <script>try{if(!(Date.now()-(+sessionStorage.getItem('ewz-sess')||0)<120000))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <style>
-html.locked body>*:not(#gate){display:none!important}#gate [hidden],#bioof[hidden]{display:none!important}#gate{display:none}
+html.locked body>*:not(#gate){display:none!important}#gate [hidden]{display:none!important}#gate{display:none}
 html.locked #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:20px;background:var(--bg)}
-#gate form{width:100%;max-width:380px;display:grid;gap:12px;text-align:center}#gate img{width:112px;height:112px;border-radius:26px;margin:auto}
-#gate h1{font-size:28px;color:var(--br)}#gate p{margin:0;color:var(--mute);font-size:.86em}#gate #ge{color:var(--bad);min-height:1.8em}
+#gate form,#gs2{width:100%;max-width:380px;display:grid;gap:12px;text-align:center}#gate img{width:112px;height:112px;border-radius:26px;margin:auto}
+#gate h1{font-size:28px;color:var(--br)}#gate p{margin:0;color:var(--mute);font-size:.86em}#gate #ge,#gate #ge2{color:var(--bad);min-height:1.8em}#gate .alt{background:transparent;color:var(--br);border:1.5px solid var(--br)}
 #gate input{width:100%;min-height:54px;font:600 18px/1.4 Inter,sans-serif;text-align:center;direction:ltr;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 #gate input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#gate label{display:flex;gap:8px;justify-content:center;align-items:center;font-size:.86em;min-height:44px}#gate label input{width:20px;min-height:20px}
 </style>
 </head>
 <body>
-<div id="gate"><form id="gf"><img src="icon-192.png" alt=""><h1>Dr EWZ Notes</h1><button class="btn" type="button" id="gf1" hidden>افتح بالبصمة أو الوش</button><p id="gt">اكتب الباسورد.</p>
+<div id="gate"><form id="gf"><img src="icon-192.png" alt=""><h1>Dr EWZ Notes</h1><button class="btn" type="button" id="gf1">افتح بالبصمة أو الوش</button><p id="gt"></p>
 <input id="gp" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-label="الباسورد" required>
-<label><input id="gs" type="checkbox">اظهر الباسورد</label><button class="btn" id="gb">افتح البرنامج</button><p id="ge" role="alert"></p></form></div>
+<label><input id="gs" type="checkbox">اظهر الباسورد</label><button class="btn" id="gb">افتح بالباسورد</button><p id="ge" role="alert"></p></form>
+<div id="gs2" hidden><img src="icon-192.png" alt=""><h1>شغّل البصمة</h1><p>خطوة واحدة، وبعدها تفتح بصباعك أو وشك من غير باسورد.</p><button class="btn" type="button" id="gy">شغّل البصمة دلوقتي</button><button class="btn alt" type="button" id="gn">ادخل من غيرها المرة دي</button><p id="ge2" role="alert"></p></div></div>
 <script>
 { // Opens the app. This is a door, not encryption: the files on GitHub stay readable. Only a 12-bit check is kept, so the password can't be worked back from it.
 // The app asks for the password, or the fingerprint if it is on (ewz-bio = passkey id), on every fresh open and after 2 minutes in the background.
 const go=()=>{try{sessionStorage.setItem('ewz-sess',Date.now())}catch(y){}r.classList.remove('locked');dispatchEvent(new Event('resize'));scrollTo(0,0)};
 const bid=()=>{try{return localStorage.getItem('ewz-bio')}catch(y){return null}},rnd=n=>crypto.getRandomValues(new Uint8Array(n));let bz=false,hid=0;
 const can=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(y){return false}};
-const show=()=>{const b=!!bid();document.getElementById('gf1').hidden=!b;document.getElementById('gt').textContent=b?'أو افتح بالباسورد.':'اكتب الباسورد.'};
-const ask=async()=>{if(bz)return;bz=true;e.textContent='';try{const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(bid()),x=>x.charCodeAt(0)),transports:['internal']}],userVerification:'required',timeout:60000}});
-if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0;go()}catch(y){e.textContent='البصمة ما اتقرتش. اضغط تاني، أو افتح بالباسورد.'}bz=false};
-window.EWZBIO={can,on:()=>!!bid(),off(){localStorage.removeItem('ewz-bio');show()},async enable(){bz=true;try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Dr EWZ Notes'},user:{id:rnd(16),name:'notes',displayName:'Dr EWZ Notes'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000}});
-localStorage.setItem('ewz-bio',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));sessionStorage.setItem('ewz-sess',Date.now());show();return true}catch(y){return false}finally{bz=false}}};
-const offer=async()=>{const x=document.getElementById('bioof');if(x)x.hidden=!(!bid()&&localStorage.getItem('ewz-bio-no')!=='1'&&await can())};window.EWZOFFER=offer;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();if(!r.classList.contains('locked'))try{sessionStorage.setItem('ewz-sess',hid)}catch(y){}}else if(hid&&Date.now()-hid>120000&&!bz){try{sessionStorage.removeItem('ewz-sess')}catch(y){}r.classList.add('locked');show()}});
+const $g=i=>document.getElementById(i);let CAN=null;
+const show=()=>{const b=!!bid();$g('gf1').hidden=!b&&CAN===false;$g('gt').textContent=b?'أو بالباسورد:':CAN===false?'المتصفح ده مش بيدعم البصمة. افتح البرنامج من Chrome، وتأكد إن التليفون عليه قفل ببصمة.':'أول مرة بس: اكتب الباسورد، وبعدها تشغّل البصمة.'};
+const why=y=>({NotAllowedError:'اتلغت أو وقتها خلص.',SecurityError:'المتصفح منعها في الصفحة دي.',NotSupportedError:'التليفون رفض الطريقة دي.',InvalidStateError:'فيه بصمة متسجلة قبل كده.'})[y&&y.name]||'حصلت مشكلة.';
+const ask=async auto=>{if(bz||!bid())return;bz=true;e.textContent='';try{const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(bid()),x=>x.charCodeAt(0)),transports:['internal']}],userVerification:'required',timeout:60000}});
+if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0;go()}catch(y){if(auto!==true)e.textContent=why(y)+' اضغط زرار البصمة تاني، أو افتح بالباسورد.'}bz=false};
+// 'discouraged' keeps the key on the phone and shows the plain fingerprint prompt; if the phone refuses it, the next try uses a saved passkey.
+let way='discouraged';window.EWZBIO={can,err:'',on:()=>!!bid(),off(){localStorage.removeItem('ewz-bio');show()},async enable(){bz=true;try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Dr EWZ Notes'},user:{id:rnd(16),name:'notes',displayName:'Dr EWZ Notes'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:way,userVerification:'required'},timeout:60000}});
+localStorage.setItem('ewz-bio',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));show();return true}catch(y){way=way==='discouraged'?'required':'discouraged';EWZBIO.err=why(y)+' ('+(y&&y.name||'?')+')';return false}finally{bz=false}}};
+const step=on=>{$g('gf').hidden=on;$g('gs2').hidden=!on;$g('ge2').textContent=''};
+$g('gy').onclick=async()=>{$g('ge2').textContent='';if(await EWZBIO.enable()){step(false);go()}else $g('ge2').textContent=EWZBIO.err+' اضغط تاني، هنجرّب بطريقة مختلفة.'};
+$g('gn').onclick=()=>{step(false);go()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();if(!r.classList.contains('locked'))try{sessionStorage.setItem('ewz-sess',hid)}catch(y){}}else if(hid&&Date.now()-hid>120000&&!bz){try{sessionStorage.removeItem('ewz-sess')}catch(y){}r.classList.add('locked');show();setTimeout(()=>ask(true),300)}});
 addEventListener('pagehide',()=>{if(!r.classList.contains('locked'))try{sessionStorage.setItem('ewz-sess',Date.now())}catch(y){}});
 const f=document.getElementById('gf'),p=document.getElementById('gp'),e=document.getElementById('ge'),r=document.documentElement;let n=0;
 document.getElementById('gs').onchange=x=>{p.type=x.target.checked?'text':'password'};
-document.getElementById('gf1').onclick=ask;show();if(bid()&&r.classList.contains('locked'))setTimeout(ask,300);
+$g('gf1').onclick=()=>{if(bid())return ask();e.textContent='البصمة لسه مش متشغّلة. اكتب الباسورد المرة دي بس.';p.focus()};show();can().then(v=>{CAN=v;show()});if(bid()&&r.classList.contains('locked'))setTimeout(()=>ask(true),300);
 f.onsubmit=async x=>{x.preventDefault();const b=document.getElementById('gb');b.disabled=true;e.textContent='ثانية واحدة…';if(n)await new Promise(s=>setTimeout(s,Math.min(n*1000,8000)));
 try{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(p.value.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);const h=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('dr-ewz-notes-gate-v1'),iterations:300000},k,256));
-if(((h[0]<<8|h[1])>>4)===3684){try{localStorage.setItem('ewz-open','1')}catch(y){}p.value='';go();setTimeout(offer,400)}else{n++;e.textContent='الباسورد مش مظبوط، جرّب تاني.'}}catch(y){e.textContent='المتصفح ده مش داعم القفل. افتحه من Chrome أو Safari.'}b.disabled=false}
+if(((h[0]<<8|h[1])>>4)===3684){try{localStorage.setItem('ewz-open','1')}catch(y){}p.value='';e.textContent='';if(!bid()&&await can())step(true);else go()}else{n++;e.textContent='الباسورد مش مظبوط، جرّب تاني.'}}catch(y){e.textContent='المتصفح ده مش داعم القفل. افتحه من Chrome أو Safari.'}b.disabled=false}
 }
 </script>
 
@@ -461,7 +467,7 @@ function openSettings(){
   <h3>${t('size')}</h3>${seg('size',[['s',t('sS')],['m',t('sM')],['l',t('sL')]])}
   <div id="biobox"></div>
   <div class="gap"><button class="btn" id="cl">${t('close')}</button></div>`;
-  (async()=>{const on=EWZBIO.on();if(!on&&!await EWZBIO.can())return;const x=$('#biobox');if(!x)return;const en=LANG==='en';x.innerHTML=`<h3>${en?'Lock':'القفل'}</h3><div class="seg"><button class="${on?'on':''}">${en?'Fingerprint or face':'بصمة أو وش'}</button><button class="${on?'':'on'}">${en?'Password':'باسورد'}</button></div>`;const b=x.querySelectorAll('button');b[0].onclick=async()=>{if(!EWZBIO.on())toast(await EWZBIO.enable()?(en?'Fingerprint is on':'البصمة اتفعّلت'):(en?'It did not turn on':'ما اتفعّلتش'));openSettings();EWZOFFER()};b[1].onclick=()=>{EWZBIO.off();openSettings();EWZOFFER()}})();
+  (async()=>{const on=EWZBIO.on();if(!on&&!await EWZBIO.can())return;const x=$('#biobox');if(!x)return;const en=LANG==='en';x.innerHTML=`<h3>${en?'Lock':'القفل'}</h3><div class="seg"><button class="${on?'on':''}">${en?'Fingerprint or face':'بصمة أو وش'}</button><button class="${on?'':'on'}">${en?'Password':'باسورد'}</button></div>`;const b=x.querySelectorAll('button');b[0].onclick=async()=>{if(!EWZBIO.on())toast(await EWZBIO.enable()?(en?'Fingerprint is on':'البصمة اتفعّلت'):(en?'It did not turn on. ':'')+EWZBIO.err);openSettings()};b[1].onclick=()=>{EWZBIO.off();openSettings()}})();
   $('#panel').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPref(b.dataset.k,b.dataset.v));
   $('#cl').onclick=()=>{$('#sheet').hidden=true};
   $('#sheet').hidden=false;
@@ -529,8 +535,7 @@ function nodeView(id){
 function home(){
   const p=S.last;
   const cont=p&&topic(p.c,p.tp)?`<a class="cont" href="#${posHash(p)}"><span class="ci">${CHEV}</span><span><b>${t('cont')}</b><small>${esc(posLabel(p))}</small></span></a>`:'';
-  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<button class="inst" id="bioof" hidden><span class="ii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg></span><span><b>${LANG==='en'?'Open with fingerprint or face':'افتح بالبصمة أو الوش بدل الباسورد'}</b><small>${LANG==='en'?'Asked every time you open the app':'التليفون يطلبها كل مرة تفتح البرنامج'}</small></span></button><p class="priv">${t('priv')}</p>`;
-  $('#bioof').onclick=async()=>{const k=await EWZBIO.enable();toast(k?(LANG==='en'?'Fingerprint is on':'البصمة اتفعّلت'):(LANG==='en'?'It did not turn on. Try again.':'ما اتفعّلتش. جرّب تاني.'));EWZOFFER()};EWZOFFER();
+  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
   scrollTo(0,0);
 }
 function homeOld(sid){

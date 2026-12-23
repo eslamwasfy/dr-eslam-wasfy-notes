@@ -45,9 +45,9 @@ function gate(){
   if(!b||!b.d)return setup();
   V.innerHTML=`<div class="gate col"><h1>ترتيباتي</h1>${b.bio?'<button class="btn" id="fb">افتح بالبصمة أو الوش</button>':''}<form id="pf" class="col"><label class="f">${b.bio?'أو ':''}باسورد القسم<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn ${b.bio?'o':''}">افتح بالباسورد</button></form><p id="er" class="neg" role="alert"></p></div>`;
   const er=m=>{const x=$('#er');if(x)x.textContent=m};
-  const bio=async()=>{if(busy)return;busy=true;er('');try{await unlock(await open(await prfKey(await bioGet(un(b.bio.id),un(b.bio.salt))),b.bio))}catch(e){er(e.name==='NotAllowedError'?'البصمة اتلغت. اضغط تاني، أو افتح بالباسورد.':'البصمة ما فتحتش. افتح بالباسورد، وفعّلها من جديد من الإعدادات.')}busy=false};
-  if(b.bio)$('#fb').onclick=bio;let n=0;
-  $('#pf').onsubmit=async e=>{e.preventDefault();er('ثانية واحدة…');if(n)await new Promise(r=>setTimeout(r,Math.min(n*1000,8000)));let raw;try{raw=await open(await pwKey($('#pw').value,un(b.salt),b.it),b.pw)}catch(x){n++;return er('الباسورد مش مظبوط.')}try{await unlock(raw)}catch(x){er('البيانات ما اتقرتش. رجّع نسخة احتياطية.')}};
+  const bio=async auto=>{if(busy)return;busy=true;er('');try{await unlock(await open(await prfKey(await bioGet(un(b.bio.id),un(b.bio.salt))),b.bio))}catch(e){if(auto!==true)er(e.name==='NotAllowedError'?'البصمة اتلغت. اضغط تاني، أو افتح بالباسورد.':'البصمة ما فتحتش. افتح بالباسورد، وفعّلها من جديد من الإعدادات.')}busy=false};
+  if(b.bio){$('#fb').onclick=()=>bio();if(!document.hidden)setTimeout(()=>{if(!DEK&&$('#fb'))bio(true)},300)}let n=0;
+  $('#pf').onsubmit=async e=>{e.preventDefault();er('ثانية واحدة…');if(n)await new Promise(r=>setTimeout(r,Math.min(n*1000,8000)));let raw;try{raw=await open(await pwKey($('#pw').value,un(b.salt),b.it),b.pw)}catch(x){n++;return er('الباسورد مش مظبوط.')}try{await unlock(raw);if(!box().bio&&await bioOK())askBio()}catch(x){er('البيانات ما اتقرتش. رجّع نسخة احتياطية.')}};
 }
 function setup(){
   V.innerHTML=`<div class="gate col"><h1>ترتيباتي</h1><p>اختار باسورد للقسم ده لوحده. البيانات هتتشفر بيه على جهازك، وبعدها تفتح بالبصمة.</p><form id="sf" class="col"><label class="f">الباسورد (٨ حروف أو أكتر)<input id="p1" type="password" autocomplete="new-password" minlength="8" required></label><label class="f">اكتبه تاني<input id="p2" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn">ابدأ</button></form><p class="mute">احفظه كويس. لو نسيته مفيش طريقة نرجّعه بيها.</p><button class="btn o" id="rs">عندي نسخة احتياطية</button><p id="er" class="neg" role="alert"></p></div>`;
@@ -57,7 +57,7 @@ function setup(){
   $('#rs').onclick=()=>pick(async t=>{const o=JSON.parse(t);if(!o.tartib||!o.box||!o.box.d||!o.box.pw)throw 0;put(o.box);gate();toast('النسخة رجعت. افتحها بالباسورد بتاعها.')});
 }
 function askBio(){sheet(`<h2>تفتح بالبصمة؟</h2><p>التليفون هيطلب بصمتك أو وشك كل مرة تدخل القسم. الباسورد يفضل احتياطي.</p><div class="col" style="margin-top:14px"><button class="btn" id="by">فعّل البصمة</button><button class="btn o" id="bn">بعدين</button></div>`);$('#bn').onclick=shut;$('#by').onclick=doBio}
-async function doBio(){busy=true;try{await bioOn();shut();toast('البصمة اتفعّلت');if(D)paint()}catch(e){toast(e.message==='noprf'?'الجهاز ده ما بيدعمش التشفير بالبصمة. كمّل بالباسورد.':'البصمة ما اتفعّلتش. جرّب تاني.')}busy=false}
+async function doBio(){busy=true;try{await bioOn();shut();toast('البصمة اتفعّلت');if(D)paint()}catch(e){toast(e.message==='noprf'?'الجهاز ده ما بيدعمش التشفير بالبصمة. كمّل بالباسورد.':'البصمة ما اتفعّلتش ('+(e.name||'?')+'). جرّب تاني.')}busy=false}
 function pick(fn){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';busy=true;i.oncancel=()=>{busy=false};i.onchange=async()=>{try{await fn(await i.files[0].text())}catch(e){toast('الملف ده مش مظبوط.')}busy=false};i.click();setTimeout(()=>{busy=false},120000)}
 
 /* ---------- data ---------- */
