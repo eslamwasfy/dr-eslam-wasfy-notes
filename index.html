@@ -63,6 +63,7 @@ b{font-weight:700}
 <button class="tb back" id="bk" hidden aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span id="bkt">رجوع</span></button>
 <a class="tb" id="hm" href="#home" hidden aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
 <a class="ttl" href="#home">Dr Eslam Wasfy Notes</a>
+<button class="tb" id="ins" aria-label="تثبيت البرنامج" title="تثبيت البرنامج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></button>
 <button class="tb" id="lg">English</button>
 <button class="tb" id="mk"><span id="mkt">أخطائي</span><span class="n" id="mkn" hidden></span></button>
 <button class="tb" id="st" aria-label="الإعدادات" title="الإعدادات"><svg class="gear" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -328,7 +329,7 @@ ICONS.tee=IC('<path d="M32 4v26"/><rect x="27" y="30" width="10" height="9" rx="
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const INSTSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>';
 const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
-let DEFER=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e});addEventListener('appinstalled',()=>{DEFER=null;toast(t('instDone'));if(!location.hash||location.hash==='#home')route()});
+let DEFER=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e});addEventListener('appinstalled',()=>{DEFER=null;toast(t('instDone'));const b=document.getElementById('ins');if(b)b.hidden=true});
 async function doInstall(){if(DEFER){try{DEFER.prompt();await DEFER.userChoice}catch(e){}DEFER=null;return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   $('#panel').innerHTML=`<h2>${t('instB')}</h2>${ios?'':`<p class="muted">${t('instNoPrompt')}</p>`}<h3>${t('iIos')}</h3><ol class="isteps">${t('iIosS').map(x=>`<li>${x}</li>`).join('')}</ol><h3>${t('iAnd')}</h3><ol class="isteps">${t('iAndS').map(x=>`<li>${x}</li>`).join('')}</ol><h3>${t('iPc')}</h3><ol class="isteps">${t('iPcS').map(x=>`<li>${x}</li>`).join('')}</ol><div class="gap"><button class="btn" id="cl">${t('close')}</button></div>`;
@@ -369,7 +370,7 @@ async function initDB(){
 
 /* header */
 function paintHeader(){
-  $('#lg').textContent=t('lang');$('#mkt').textContent=t('mist');$('#bkt').textContent=t('back');$('#bk').setAttribute('aria-label',t('back'));$('#st').setAttribute('aria-label',t('settings'));
+  $('#lg').textContent=t('lang');$('#mkt').textContent=t('mist');$('#bkt').textContent=t('back');$('#bk').setAttribute('aria-label',t('back'));$('#ins').setAttribute('aria-label',t('instB'));$('#ins').title=t('instB');$('#st').setAttribute('aria-label',t('settings'));
 }
 let depth=0;
 $('#bk').onclick=()=>{if(depth>0){depth-=2;history.back()}else location.hash=parentOf(location.hash.slice(1))};
@@ -388,6 +389,7 @@ function openSettings(){
   $('#sheet').hidden=false;
 }
 $('#st').onclick=openSettings;
+$('#ins').onclick=()=>doInstall();if(STANDALONE())$('#ins').hidden=true;
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
 
@@ -445,8 +447,7 @@ function nodeView(id){
 function home(){
   const p=S.last;
   const cont=p&&topic(p.c,p.tp)?`<a class="cont" href="#${posHash(p)}"><span class="ci">${CHEV}</span><span><b>${t('cont')}</b><small>${esc(posLabel(p))}</small></span></a>`:'';
-  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}${STANDALONE()?'':`<button class="inst" id="inst"><span class="ii">${INSTSVG}</span><span><b>${t('instB')}</b><small>${t('instS')}</small></span></button>`}`;
-  const ib=$('#inst');if(ib)ib.onclick=doInstall;
+  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}`;
   scrollTo(0,0);
 }
 function homeOld(sid){
