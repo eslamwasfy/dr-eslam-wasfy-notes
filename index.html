@@ -338,7 +338,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 #ferr,.er{color:var(--bad);font-weight:700;margin:0;font-size:.9em}#ferr:empty,.er:empty{display:none}.rc img{max-height:70vh;object-fit:contain;border-radius:12px}
 .ft td,.ft th{white-space:nowrap;padding:8px}.ft .tt td{font-weight:700;background:var(--thbg)!important}.nrow.hot{border-color:var(--bad)}.nrow.hot small{color:var(--bad);font-weight:700}
 </style>
-<script src="party.js?v=20261223142319"></script><script src="search.js?v=20261223142319"></script>
+<script src="party.js?v=20261223143723"></script><script src="search.js?v=20261223143723"></script>
 <script src="finance.js?v=20261223104756"></script>
 
 <link rel="stylesheet" href="maqamat.css?v=20261223105244">
@@ -382,7 +382,7 @@ const T={
   lbl:{star:'مهم للامتحان',warn:'تصحيح',new:'تحديث',add:'إضافة MRCP',link:'شابتر تاني',trap:'فخ',miss:'جزء ناقص',pic:'تخيّلها كده',drug:'اربطها بدوا',see:'خلّي بالك'},traps:'فخاخ الامتحان',
   OK:['برافو عليك يا دكتور','ممتاز، بارك الله فيك','كده صح، شد حيلك','الله ينوّر، كمّل','إجابة دكتور شاطر','حلو أوي، ماشي صح'],
   BAD:['ولا يهمك، الغلطة دي اتسجلت في أخطائي وهترجعلها','الغلط هنا أحسن ألف مرة من الغلط في الامتحان','معلش، اقرا الشرح كويس وهتفتكرها على طول','كده الفخ ده مش هيضحك عليك تاني إن شاء الله']},
- en:{back:'Back',mist:'Mistakes',lang:'عربي',home:'Home',load:'Loading…',loadErr:'The content could not load. Try opening the page again.',
+ en:{back:'Back',mist:'Errors',lang:'عربي',home:'Home',load:'Loading…',loadErr:'The content could not load. Try opening the page again.',
   heroT:'Dr EWZ Notes',heroP:'Everything I study in one place: clear explanations and exam-style questions.',secHint:'Choose a section',cont:'Continue',start:'Start studying',fromFirst:'From the start of ',
   solved:'answered',acc:'correct',inMist:'in mistakes',chapters:'Chapters',nextCh:'Next chapter',nextChP:'Appears here when it is ready',of:' of ',qWord:' questions',
   contCh:'Continue this chapter',startCh:'Start the chapter',firstTopic:'From the first topic',qsDone:'answered',readDone:'cards read',topics:'Topics',
@@ -756,7 +756,7 @@ function showFeedback(j,fresh){
   ${q.keys&&q.keys.length?`<div class="blk"><h3>${t('watch')}</h3><ul>${q.keys.map(k=>`<li><span class="kw" lang="en">${esc(k.k)}</span> ${md(L(k,'n'))}</li>`).join('')}</ul></div>`:''}
   <div class="blk"><h3>${t('whyA')}${LET[q.a]}</h3><p style="margin:0">${md(L(q,'why'))}</p></div>
   ${q.rec&&q.rec.length?`<div class="recs"><h3>${t('recT')}</h3>${q.rec.map(x=>`<div class="rec">${CLS(x.c,x.l)}<p>${md(x.x)}</p></div>`).join('')}</div>`:''}
-  ${q.say?`<div class="say"><span class="lb2">${t('sayT')}</span><p>${md(q.say)}</p></div>`:''}
+  ${q.say?`<div class="say"><span class="lb2">${t('sayT')}</span><p dir="ltr">${md(q.say)}</p></div>`:''}
   ${wrong.length?`<div class="blk"><h3>${t('whyW')}</h3><ul>${wrong.map(([k,x])=>`<li><span class="lt">${LET[k]}</span>${md(x)}</li>`).join('')}</ul></div>`:''}
   ${q.trap?`<div class="traps"><span class="lb2">${t('trap')}</span>${md(L(q,'trap'))}</div>`:''}
   ${q.links?block({t:'links',items:q.links}):''}
@@ -849,6 +849,8 @@ function route(){
   else home();
 }
 window.EWZ={esc,md,block,toast,ICONS};
+function fitT(){document.querySelectorAll('.tw:not([data-f])').forEach(w=>{if(!w.clientWidth)return;w.dataset.f=1;for(const k of ['t1','t2'])if(w.scrollWidth>w.clientWidth+1)w.classList.add(k);if(w.scrollWidth>w.clientWidth+1){const h=document.createElement('div');h.className='swh';h.textContent=LANG==='en'?'Swipe the table sideways':'اسحب الجدول بالجنب تشوف الباقي';w.before(h)}})}
+new MutationObserver(()=>requestAnimationFrame(fitT)).observe(V,{childList:true,subtree:true});addEventListener('toggle',()=>requestAnimationFrame(fitT),true);
 addEventListener('hashchange',()=>{depth++;PARTY.stop();$('#sheet').hidden=true;route()});
 paintHeader();
 
@@ -905,7 +907,7 @@ main .cont{margin:0;background:var(--br);color:var(--brink);border-color:var(--b
 /* recommendations */
 .cls{display:inline-block;min-width:44px;text-align:center;padding:1px 10px;border-radius:9px;font:800 14px/1.8 Inter,sans-serif;color:#fff;white-space:nowrap}.cls i{font-style:normal;font-weight:600;opacity:.92}.cI{background:#1f6b45}.cIIa{background:#8a6a1f}.cIIb{background:#b4531a}.cIII{background:#ad2a22}
 .recs{border:2.5px solid var(--ok);border-radius:18px;padding:12px 16px;background:var(--okbg)}.recs h3{color:var(--ok);font-size:1.08em}.rec{display:flex;gap:12px;align-items:flex-start;margin-top:8px}.rec .cls{flex:none;margin-top:6px}.rec p{margin:0;font-weight:700}
-.say{border:2px dashed var(--acc);border-radius:18px;padding:12px 16px;background:var(--box)}.say .lb2{background:var(--acc);color:var(--brink)}.say p{margin:6px 0 0}
+.say{border:2px dashed var(--acc);border-radius:18px;padding:12px 16px;background:var(--box)}.say .lb2{background:var(--acc);color:var(--brink)}.say p{margin:6px 0 0;text-align:left}.tw.t1 td,.tw.t1 th{padding:8px 6px;font-size:.93em}.tw.t2 td,.tw.t2 th{padding:7px 4px;font-size:.86em}.swh{font-size:.78em;color:var(--mute);margin:10px 0 -6px;text-align:start}
 .btn.rev{background:var(--bad);color:var(--card);margin:4px 0 8px;box-shadow:0 3px 0 color-mix(in srgb,var(--bad) 55%,#000)}.wl{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.wl .qli:first-child{border-top:0}.wl .qli i{color:var(--bad);font-weight:800}
 /* party */
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41}

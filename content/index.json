@@ -110,6 +110,16 @@
               }
             },
             {
+              "id": "gl-vhd",
+              "ar": "الصمامات 2025",
+              "en": "Valves (ESC/EACTS)",
+              "icon": "heart",
+              "src": {
+                "ch": "cardio",
+                "grp": "valves"
+              }
+            },
+            {
               "id": "gl-arr",
               "ar": "اضطرابات النظم",
               "en": "Arrhythmias",
