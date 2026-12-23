@@ -620,6 +620,7 @@ function qRender(){
   V.innerHTML=`<div class="crumb">${meta.crumb()}</div>
   <div class="qtop"><span class="qno">${t('q')} ${NUM(base+i+1)}</span><span>${NUM(i+1)}${t('of')}${NUM(ids.length)}</span></div><div class="qchips">${dots}</div>${qlist}
   <div class="meta">${q.src?`<span class="bdg">${esc(L(q,'src'))}</span>`:''}${q.part?`<span class="bdg ${q.part===2?'p2':''}">${q.part===2?t('part2'):t('part1')}</span>`:''}${q.hot===2?`<span class="bdg hot">${t('hot2')}</span>`:q.hot===1?`<span class="bdg h1">${t('hot1')}</span>`:''}</div>
+  ${q.fig?`<figure class="qfig">${q.fig}</figure>`:''}
   <div class="stem" lang="en">${stem}</div>
   <div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="fb"></div>

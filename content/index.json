@@ -372,6 +372,26 @@
                   }
                 }
               ]
+            },
+            {
+              "id": "ecg-mix",
+              "ar": "رسومات بتلخبط",
+              "en": "Look-alikes side by side",
+              "icon": "ecg",
+              "src": {
+                "ch": "ecg",
+                "grp": "mix"
+              }
+            },
+            {
+              "id": "ecg-case",
+              "ar": "نوتة الأسئلة: رسمة وسؤال",
+              "en": "ECG question notes",
+              "icon": "book",
+              "src": {
+                "ch": "ecg",
+                "grp": "case"
+              }
             }
           ]
         },
