@@ -1,0 +1,23 @@
+# Dr EWZ Notes: rules for every session that edits this repo
+
+The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ignore `v2-preview*` and any copy kept elsewhere.
+
+- Before every change: `git pull --ff-only` on `main`. Several sessions work here at the same time. Before pushing, pull again and never force-push.
+- Edit only your own section's files. Never put back an older copy of a shared file (`index.html`, `sw.js`, `content/index.json`).
+- The repo is PUBLIC: no names, amounts, patient or trainee data, passwords or links to private pages in any file or commit message.
+- After every change: new number in `sw.js` (`const C`), and a new `?v=` on any changed script or style.
+- Run `node tools/check-entities.mjs .` and open the page at phone width (390 px) before pushing.
+- Text is Egyptian Arabic with English medical terms. No lecturer names.
+
+| Section | Files |
+|---|---|
+| Shell, quizzes, progress | `index.html`, `party.js`, `search.js` |
+| Endocrine (MRCP) | `content/endo.json` |
+| Guidelines | `content/cardio.json` |
+| Echo | `content/echo.json`, `content/tte.json`, `echo/` |
+| ECG | `content/ecg.json`, `ecg/real/` |
+| ECG of the day and reminders | `daily.js`, end of `sw.js` |
+| ترتيباتي (private, encrypted on the device) | `tartib.*`, `finance.js` |
+| Maqamat | `maqamat.*` |
+
+Reminders: `daily.js` stores settings and dates in the cache `ewz-day`. `sw.js` must never delete that cache or `mq-inbox`.

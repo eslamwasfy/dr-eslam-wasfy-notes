@@ -104,6 +104,7 @@ const rAt=()=>D.rate.at?new Date(D.rate.at).toLocaleString('ar-EG-u-nu-latn',{da
 const TABS=[['home','الرئيسية'],['pay','المدفوعات'],['rep','التقارير'],['plan','الخطة'],['gold','الدهب']];
 const CATS=[['in','داخل لك'],['inst','الأقساط'],['home','البيت والمدارس'],['me','مصاريفي هنا'],['give','تبرعات وكفالات'],['debt','ديون ومعارف']],catOf=x=>x.dir==='in'?'in':CATS.some(c=>c[0]===x.cat)?x.cat:'debt';
 function paint(){
+  if(window.DAY&&DAY.finOn()){const l=[],n=ym(new Date()),t=iso(new Date());for(let i=0;i<4;i++)for(const x of month(addM(n,i)))if(x.dir!=='in'&&x.date>=t&&!D.paid[x.key])l.push(x.date);DAY.finDates(l)}
   $('#eye').hidden=$('#calc').hidden=$('#gear').hidden=$('#nav').hidden=false;$('#eye').textContent=D.show?'إخفاء الأرقام':'إظهار الأرقام';$('#eye').onclick=()=>{D.show=!D.show;save();paint()};
   $('#nav').innerHTML=TABS.map(([k,n])=>`<button data-k="${k}" ${k===TAB?'aria-current="page"':''}>${n}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.k;paint();scrollTo(0,0)});

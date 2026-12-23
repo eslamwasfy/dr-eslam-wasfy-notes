@@ -338,7 +338,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 #ferr,.er{color:var(--bad);font-weight:700;margin:0;font-size:.9em}#ferr:empty,.er:empty{display:none}.rc img{max-height:70vh;object-fit:contain;border-radius:12px}
 .ft td,.ft th{white-space:nowrap;padding:8px}.ft .tt td{font-weight:700;background:var(--thbg)!important}.nrow.hot{border-color:var(--bad)}.nrow.hot small{color:var(--bad);font-weight:700}
 </style>
-<script src="party.js?v=20261223143931"></script><script src="search.js?v=20261223143931"></script>
+<script src="daily.js?v=20261223214450"></script><script src="party.js?v=20261223143931"></script><script src="search.js?v=20261223143931"></script>
 <script src="finance.js?v=20261223104756"></script>
 
 <link rel="stylesheet" href="maqamat.css?v=20261223213758">
@@ -479,11 +479,12 @@ function openSettings(){
   <h3>${t('font')}</h3>${seg('font',[['sheikh',t('fSheikh')+'<br>الفكرة في سطرين','font-family:SheikhText'],['amiri',t('fAmiri')+'<br>الفكرة في سطرين','font-family:Amiri'],['amiriq',t('fAmiriq')+'<br>الفكرة في سطرين','font-family:"Amiri Quran"'],['sch',t('fSch')+'<br>الفكرة في سطرين','font-family:"Scheherazade New"'],['naskh',t('fNaskh')+'<br>الفكرة في سطرين','font-family:"Noto Naskh Arabic"'],['cairo',t('fCairo')+'<br>الفكرة في سطرين','font-family:Cairo']])}
   <h3>${t('size')}</h3>${seg('size',[['s',t('sS')],['m',t('sM')],['l',t('sL')]])}
   <h3>${t('sound')}</h3><div class="seg" id="snd"><button class="${PARTY.on()?'on':''}">${t('on')}</button><button class="${PARTY.on()?'':'on'}">${t('off')}</button></div>
+  <h3>${LANG==='en'?'Reminders':'الإشعارات'}</h3><a class="btn alt" href="#day" id="rml">${LANG==='en'?'ECG of the day and reminders':'رسمة اليوم والتذكيرات'}</a>
   <div id="biobox"></div>
   <div class="gap"><button class="btn" id="cl">${t('close')}</button></div>`;
   (async()=>{const on=EWZBIO.on();if(!on&&!await EWZBIO.can())return;const x=$('#biobox');if(!x)return;const en=LANG==='en';x.innerHTML=`<h3>${en?'Lock':'القفل'}</h3><div class="seg"><button class="${on?'on':''}">${en?'Fingerprint or face':'بصمة أو وش'}</button><button class="${on?'':'on'}">${en?'Password':'باسورد'}</button></div>`;const b=x.querySelectorAll('button');b[0].onclick=async()=>{if(!EWZBIO.on())toast(await EWZBIO.enable()?(en?'Fingerprint is on':'البصمة اتفعّلت'):(en?'It did not turn on. ':'')+EWZBIO.err);openSettings()};b[1].onclick=()=>{EWZBIO.off();openSettings()}})();
   $('#panel').querySelectorAll('.seg button[data-k]').forEach(b=>b.onclick=()=>setPref(b.dataset.k,b.dataset.v));$('#snd').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{try{localStorage.setItem('mrcp-sound',i?'off':'on')}catch(e){}openSettings();if(!i)PARTY.go(1,'')});
-  $('#cl').onclick=()=>{$('#sheet').hidden=true};
+  $('#cl').onclick=$('#rml').onclick=()=>{$('#sheet').hidden=true};
   $('#sheet').hidden=false;
 }
 $('#st').onclick=openSettings;
@@ -573,7 +574,7 @@ function nodeView(id){
 function home(){
   const l=allOf(TREE()),r0=contOf(l),mq=S.mq&&/^mq/.test(S.mq.h||'')?`<a class="cont" href="#${esc(S.mq.h)}"><span class="ci">${CHEV}</span><span class="ct"><b>${t('contHere')}: ${t('maqam')}</b><small>${esc(S.mq.n)}</small></span></a>`:'';
   const c0=nodeProgCard(l,'home'),cont=`<a class="sbar" href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>${t('searchP')}</span></a>`+(mq&&S.mq.t>((r0&&r0.t)||0)?mq+c0:c0+mq);
-  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
+  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${DAY.card()}${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
   scrollTo(0,0);
 }
 function homeOld(sid){
@@ -740,7 +741,7 @@ function answer(j){
   QZ.picks[id]=j;QZ.fresh=true;
   S.answers[id]={ok,n:(prev?prev.n:0)+1,t:Date.now(),p:j};
   if(QZ.meta.pos)mark(QZ.meta.pos);else save();
-  paintMk();
+  paintMk();if(QZ.meta.day)DAY.mark(id,ok);
   QZ.str=ok?(QZ.str||0)+1:0;
   showFeedback(j,true);if(ok&&QZ.str&&QZ.str%5===0)PARTY.go(1,NUM(QZ.str)+t('streak'),pick(t('OK')));
 }
@@ -843,6 +844,8 @@ function route(){
   else if(p[0]==='qz')quizSet(p[1],p.slice(2,-1).join('-'),+p[p.length-1]);
   else if(p[0]==='qq'){const c=p[1],tpid=p.slice(2,-1).join('-'),n=+p[p.length-1],tp=topic(c,tpid);if(!tp)return home();let k=n-1,s=1;for(const x of tp.sets){const L2=setIds(x).length;if(k<L2)break;k-=L2;s++}quizSet(c,tpid,s,k)}
   else if(h==='mistakes')mistakesView();
+  else if(h==='day')DAY.view();
+  else if(h==='day-go')DAY.go();
   else if(p[0]==='mq'){MQ.show();if(p[1]==='u')setTimeout(()=>{const x=V.querySelector('h1');if(x&&location.hash.slice(1)===h){S.mq={h,n:x.textContent.slice(0,80),t:Date.now()};save()}},900)}
   else if(h==='find')findView();
   else if(p[0]==='mx')mistTopic(p[1],p.slice(2).join('-'));
@@ -861,6 +864,7 @@ paintHeader();
       const d=await (await fetch(ch.file)).json(); CH[ch.id]=d;
       for(const tp of d.topics)for(const[id,q]of Object.entries(tp.questions||{})){q._c=ch.id;q._t=tp.id;Q[id]=q}
     }
+    DAY.init({S,save,CH,Q,V,num:NUM,en:()=>LANG==='en',start:startQuiz,toast,icon:ICONS.ecg});
     route();FIN.start(()=>{if(/^#?(home|fin.*|n-fin)?$/.test(location.hash))route()});
   }catch(e){V.innerHTML=`<p>${t('loadErr')}</p>`}
   initDB();
@@ -915,5 +919,7 @@ main .cont{margin:0;background:var(--br);color:var(--brink);border-color:var(--b
 @keyframes brv{0%{transform:scale(.2) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:none}}
 </style>
 <style id="ecgnotes">html .note.pic{border-inline-start-color:var(--acc)}html .note.pic .lb2{background:var(--acc);color:var(--brink)}html .note.drug{border-inline-start-color:var(--ok)}html .note.drug .lb2{background:var(--ok);color:var(--brink)}html .note.see{border-inline-start-color:var(--info)}html .note.see .lb2{background:var(--info);color:var(--brink)}</style>
+<style id="daycss">.dayc{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;margin:12px 0;border:2.5px solid var(--br);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;line-height:1.6}.dayc b{display:block;font-size:1.12em;color:var(--br)}.dayc small{color:var(--mute);font-size:.84em}.dci{flex:none;width:44px;height:44px;color:var(--br)}.dci svg{width:100%;height:100%}.dayc.dn{border-color:var(--ok)}.dayc.dn b,.dayc.dn .dci{color:var(--ok)}.dayc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ddots{display:flex;gap:6px;justify-content:center;margin:16px 0 4px;direction:ltr}html[dir=rtl] .ddots{direction:rtl}.ddots i{width:15px;height:15px;border-radius:50%;background:var(--soft);border:1px solid var(--line)}.ddots .g{background:var(--ok)}.ddots .y{background:var(--acc)}.ddots .t{outline:2px solid var(--br);outline-offset:2px}#rmd .seg{margin-bottom:14px}</style>
 </body>
 </html>
