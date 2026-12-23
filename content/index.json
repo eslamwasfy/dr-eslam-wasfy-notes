@@ -403,6 +403,13 @@
           "kids": []
         }
       ]
+    },
+    {
+      "id": "fin",
+      "ar": "السجل المالي",
+      "en": "Finance ledger",
+      "icon": "fin",
+      "app": "fin"
     }
   ]
 }

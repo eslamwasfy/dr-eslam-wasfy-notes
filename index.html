@@ -301,6 +301,24 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>
 
+<style id="fincss">
+.fin [hidden]{display:none!important}.fst .stat b{font-size:1.12em;line-height:1.5}.fst .stat b small{font-size:.62em;font-weight:400;color:var(--mute)}.fst .stat span{display:block;line-height:1.5}
+.fal{display:grid;gap:8px;margin:10px 0}.fa{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--box);border:1px solid var(--boxline);border-inline-start:6px solid var(--acc);line-height:1.6}
+.fa div{flex:1}.fa b{display:block}.fa span{font-size:.84em}.fa.late{border-inline-start-color:var(--bad);background:var(--badbg)}.fa.ok{border-inline-start-color:var(--ok);background:var(--okbg);margin:10px 0}
+.fab{flex:none;min-height:44px;display:grid;place-items:center;padding:4px 14px;border-radius:12px;background:var(--br);color:var(--brink);font-weight:700;font-size:.84em;text-decoration:none}
+.fdl{display:grid;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin:8px 0 14px}.fd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:56px;color:inherit;text-decoration:none;line-height:1.6;border-top:1px solid var(--line)}.fd:first-child{border-top:0}
+.fd b{display:block;font-size:.94em}.fd small{display:block;color:var(--mute);font-size:.78em}.fr{flex:none;text-align:end}.fr b{white-space:nowrap}.fr .chip{margin:0;font-style:normal}.chip.late{background:var(--badbg);color:var(--bad)}.fdl>p{padding:0 14px}
+.fx{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--mute)}.fsum{margin:4px 2px}
+.ff{display:grid;gap:12px;margin:12px 0}.fl{display:grid;gap:3px;font-weight:700;font-size:.88em;line-height:1.6;align-content:end}.fl input,.fl select,.fl textarea{width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:400 max(16px,1.05em)/1.6 "Inter",var(--af)}.fl input[dir=ltr]{text-align:right}
+.fl input:focus-visible,.fl select:focus-visible,.fl textarea:focus-visible,.fab:focus-visible,.fd:focus-visible,.fx:focus-visible,.fchip:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f3 .fl:first-child{grid-column:1/-1}
+.fc{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;line-height:1.6}.fc input{flex:none;width:24px;height:24px;accent-color:var(--br)}.fc small{display:block;color:var(--mute);font-size:.8em}
+.pl{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:6px 14px;margin:8px 0}.pl:has(.pc:checked){border-color:var(--br)}.plb{padding:4px 0 10px}
+#ferr,.er{color:var(--bad);font-weight:700;margin:0;font-size:.9em}#ferr:empty,.er:empty{display:none}.rc img{max-height:70vh;object-fit:contain;border-radius:12px}
+.ft td,.ft th{white-space:nowrap;padding:8px}.ft .tt td{font-weight:700;background:var(--thbg)!important}.nrow.hot{border-color:var(--bad)}.nrow.hot small{color:var(--bad);font-weight:700}
+</style>
+<script src="finance.js?v=20261223104756"></script>
+
 <script>
 {
 const $=s=>document.querySelector(s), V=$('#view'), R=document.documentElement;
@@ -358,6 +376,7 @@ ICONS.echo='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-wi
 ICONS.lungs='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v22M32 30l-6 6M32 30l6 6"/><path d="M24 18c-8 2-14 14-14 28 0 6 4 8 9 6l7-3V22c0-3-1-4-2-4zM40 18c8 2 14 14 14 28 0 6-4 8-9 6l-7-3V22c0-3 1-4 2-4z"/></svg>';
 const IC=d=>'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 ICONS.mrcp=IC('<path d="M18 8v18a14 14 0 0 0 28 0V8"/><path d="M14 8h8M42 8h8"/><path d="M32 40v6a10 10 0 0 0 20 0v-6"/><circle cx="52" cy="34" r="5"/>');
+ICONS.fin=FIN.icon;
 ICONS.book=IC('<path d="M10 12h16a6 6 0 0 1 6 6v34a5 5 0 0 0-5-5H10z"/><path d="M54 12H38a6 6 0 0 0-6 6v34a5 5 0 0 1 5-5h17z"/><path d="M38 22h10M38 30h10"/>');
 ICONS.ecg=IC('<rect x="6" y="12" width="52" height="40" rx="6"/><path d="M10 34h10l4-10 6 20 5-14 3 4h16"/>');
 ICONS.cath=IC('<path d="M8 54c10 0 12-8 18-14s14-6 18-12 2-14 8-18"/><circle cx="52" cy="10" r="4"/><path d="M8 54h6"/>');
@@ -450,7 +469,7 @@ function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tp
 const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:(p.m==='quick'?'tq-':'tp-')+p.c+'-'+p.tp;
 function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):t('tabE')))}
 const firstPos=c=>({c,tp:CH[c].topics[0].id,m:'card'});
-function parentOf(h){const p=h.split('-');if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
+function parentOf(h){const p=h.split('-');if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
 
 /* sections (tabs on the home page) */
 const SECS=()=>IDX.sections&&IDX.sections.length?IDX.sections:[{id:'all',ar:'',en:'',chapters:IDX.chapters.map(c=>c.id)}];
@@ -468,7 +487,7 @@ const crumbOf=(c,tpid)=>{const id=nodeOfTopic(c,tpid);return id?crumbIn(id):`<a 
 const cnt=(k,a,b,m)=>k===1?t(a):k===2?t(b):NUM(k)+' '+t(LANG==='ar'&&k>10?m+'1':m);
 function nodeStats(n){let tot=0,done=0,tc=0,rd=0;const go=x=>{for(const tp of nodeTopics(x)){tc++;if(S.read[x.src.ch+'/'+tp.id])rd++;for(const id of topicQs(tp)){tot++;if(S.answers[id])done++}}(x.kids||[]).forEach(go)};go(n);return{tot,done,tc,rd}}
 const nrow=(i,href,icon,title,sub,extra,cls)=>`<a class="nrow ${cls||''}" href="${href}"><span class="nn">${NUM(i)}</span>${icon?`<span class="ni">${icon}</span>`:''}<span class="nt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="nc">${CHEV}</span></a>`;
-function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
+function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{if(n.app==='fin')return nrow(i+1,'#fin',ICONS.fin,esc(nm(n)),LANG==='en'?'Private, on this device only':FIN.sub(),'',FIN.hot()?'hot':'');const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
   return nrow(i+1,'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.done?`<span class="nbar"><i style="width:${pct(st.done,st.tot)}%"></i></span>`:'',!k&&!st.tc?'soon':'')}).join('')}</div>`}
 /* big icon tiles, for a node with "grid": true in index.json */
 function nodeGrid(list){return`<div class="ngrid">${list.map(n=>{const st=nodeStats(n),e=!(n.kids||[]).length&&!st.tc;
@@ -703,6 +722,7 @@ function route(){
   const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('#hm').hidden=isHome;$('.ttl').style.visibility='hidden';
   indexTree();
   if(p[0]==='sec'){const id=p.slice(1).join('-');NODES[id]?nodeView(id):home()}
+  else if(p[0]==='fin'||h==='n-fin')FIN.view(V,p[0]==='fin'?p.slice(1):[]);
   else if(p[0]==='n')nodeView(p.slice(1).join('-'));
   else if(p[0]==='ch'){const id=Object.keys(NODES).find(k=>NODES[k].src&&NODES[k].src.ch===p[1]&&!NODES[k].src.grp);id?nodeView(id):chapter(p[1])}
   else if(p[0]==='tp')topicView(p[1],p.slice(2).join('-'),'card');
@@ -723,7 +743,7 @@ paintHeader();
       const d=await (await fetch(ch.file)).json(); CH[ch.id]=d;
       for(const tp of d.topics)for(const[id,q]of Object.entries(tp.questions||{})){q._c=ch.id;q._t=tp.id;Q[id]=q}
     }
-    route();
+    route();FIN.start(()=>{if(/^#?(home|fin.*|n-fin)?$/.test(location.hash))route()});
   }catch(e){V.innerHTML=`<p>${t('loadErr')}</p>`}
   initDB();
 })();
