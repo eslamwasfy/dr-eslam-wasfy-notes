@@ -20,7 +20,7 @@
 <meta property="og:description" content="ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.">
 <meta property="og:url" content="https://eslamwasfy.github.io/dr-eslam-wasfy-notes/">
 <meta name="twitter:card" content="summary">
-<meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology, including a transthoracic echo section that opens as a grid of big icons, one per heart structure, and an ECG section with slides and drawn tracings that enlarge on tap. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
+<meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology, including a transthoracic echo section that opens as a grid of big icons, one per heart structure, and an ECG section with clean drawn tracings that enlarge on tap. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,8 +42,29 @@ mark{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 3px}
 b{font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem('ewz-open')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+<style>
+html.locked body>*:not(#gate){display:none!important}#gate{display:none}
+html.locked #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:20px;background:var(--bg)}
+#gate form{width:100%;max-width:380px;display:grid;gap:12px;text-align:center}#gate img{width:112px;height:112px;border-radius:26px;margin:auto}
+#gate h1{font-size:28px;color:var(--br)}#gate p{margin:0;color:var(--mute);font-size:.86em}#gate #ge{color:var(--bad);min-height:1.8em}
+#gate input{width:100%;min-height:54px;font:600 18px/1.4 Inter,sans-serif;text-align:center;direction:ltr;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+#gate input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#gate label{display:flex;gap:8px;justify-content:center;align-items:center;font-size:.86em;min-height:44px}#gate label input{width:20px;min-height:20px}
+</style>
 </head>
 <body>
+<div id="gate"><form id="gf"><img src="icon-192.png" alt=""><h1>Dr EWZ Notes</h1><p>اكتب الباسورد مرة واحدة على الجهاز ده.</p>
+<input id="gp" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-label="الباسورد" required>
+<label><input id="gs" type="checkbox">اظهر الباسورد</label><button class="btn" id="gb">افتح البرنامج</button><p id="ge" role="alert"></p></form></div>
+<script>
+{ // Opens the app once per device. This is a door, not encryption: the files on GitHub stay readable. Only a 12-bit check is kept, so the password can't be worked back from it.
+const f=document.getElementById('gf'),p=document.getElementById('gp'),e=document.getElementById('ge'),r=document.documentElement;let n=0;
+document.getElementById('gs').onchange=x=>{p.type=x.target.checked?'text':'password'};
+f.onsubmit=async x=>{x.preventDefault();const b=document.getElementById('gb');b.disabled=true;e.textContent='ثانية واحدة…';if(n)await new Promise(s=>setTimeout(s,Math.min(n*1000,8000)));
+try{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(p.value.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);const h=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('dr-ewz-notes-gate-v1'),iterations:300000},k,256));
+if(((h[0]<<8|h[1])>>4)===3684){try{localStorage.setItem('ewz-open','1')}catch(y){}p.value='';r.classList.remove('locked');dispatchEvent(new Event('resize'));scrollTo(0,0)}else{n++;e.textContent='الباسورد مش مظبوط، جرّب تاني.'}}catch(y){e.textContent='المتصفح ده مش داعم القفل. افتحه من Chrome أو Safari.'}b.disabled=false}
+}
+</script>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--top);color:var(--topink);box-shadow:0 1px 0 var(--line)}
@@ -514,7 +535,7 @@ function block(b){
   if(b.t==='btn')return/^(https:\/\/|[a-z0-9\-\/]+\.html)/.test(b.url)?`<p style="margin:12px 0"><a class="btn alt" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${md(L(b,'x'))}${b.sub?`<small>${md(L(b,'sub'))}</small>`:''}</span></a></p>`:'';
   if(b.t==='det')return`<details class="det"><summary>${md(L(b,'x'))}</summary><div dir="${b.dir||'auto'}" lang="${b.lang||'ar'}">${L(b,'items').map(y=>`<p>${esc(y)}</p>`).join('')}</div></details>`;
   if(b.t==='video')return/^[a-z0-9\-\/]+\.(mp4|webm)$/i.test(b.src)?`<figure><video src="${esc(b.src)}"${b.poster?` poster="${esc(b.poster)}"`:''} controls loop muted playsinline preload="metadata" aria-label="${esc(L(b,'cap')||'')}"></video><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`:'';
-  if(b.t==='img')return`<figure><img ${/\.enc$/.test(b.src)?'data-enc':'src'}="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
+  if(b.t==='img')return`<figure><img src="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
   return'';
 }
 /* filter kinds for the explanation blocks */
@@ -708,35 +729,18 @@ paintHeader();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <style>
-main figure{margin:14px 0!important}figure img{width:100%;display:block;margin:auto;cursor:zoom-in}figure figcaption{text-align:center;font-size:.82em;line-height:1.8;margin-top:6px}
-figure img[data-enc]:not([src]){display:none}.lockb{width:100%;min-height:120px;border:2px dashed var(--acc);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;padding:12px}
+main figure{margin:14px 0!important}main figure img,main figure svg{cursor:zoom-in}figure img{width:100%;display:block;margin:auto}figure figcaption{text-align:center;font-size:.82em;line-height:1.8;margin-top:6px}
 #zoom{position:fixed;inset:0;z-index:30;background:rgba(10,4,7,.94);overflow:auto;direction:ltr}#zoom[hidden]{display:none}
-#zoom img{display:block;width:max(100%,820px);margin:max(60px,calc(50vh - 200px)) auto 40px}
-#zoom button{position:fixed;top:12px;left:12px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff8ec;color:#6e1b30;font-weight:700}
-#pic{width:100%;min-height:52px;font:700 20px/1.4 Inter,monospace;text-align:center;direction:ltr;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin:8px 0}
+#zoomb{width:max(100%,820px);padding:70px 12px 40px}#zoomb.wide{width:max(100%,1180px)}
+#zoomb>*{display:block!important;width:100%!important;max-width:none!important;margin:0!important;background:var(--card);border-radius:12px}
+#zoom button{position:fixed;top:12px;left:12px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff8ec;color:#6e1b30;font-weight:700;z-index:1}
 </style>
-<div id="zoom" role="dialog" aria-modal="true" aria-label="الصورة مكبّرة" hidden><button id="zoomx">قفل ✕</button><img id="zoomi" alt=""></div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="الرسمة مكبّرة" hidden><button id="zoomx">قفل ✕</button><div id="zoomb"></div></div>
 <script>
-{ // tap to enlarge
-const z=document.getElementById('zoom'),x=()=>{z.hidden=true};
-document.addEventListener('click',e=>{const i=e.target.closest('main figure img');if(i&&i.src){const o=document.getElementById('zoomi');o.src=i.src;o.alt=i.alt;z.hidden=false;z.scrollTo(0,0)}});
-document.getElementById('zoomx').onclick=x;z.onclick=e=>{if(e.target===z)x()};addEventListener('keydown',e=>{if(e.key==='Escape')x()});addEventListener('hashchange',x);
-}
-{ // course slides are stored encrypted (*.enc = 12-byte IV + AES-GCM); the code is typed once per device and is never in this repo
-const LK='notes-pic-code',urls={};let key=null;
-const get=()=>{try{return localStorage.getItem(LK)||''}catch(e){return ''}};
-const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-const derive=async c=>{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(clean(c)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:t.encode('dr-ewz-notes-ecg-v1'),iterations:300000},k,{name:'AES-GCM',length:256},false,['decrypt'])};
-const open=async(u,k)=>{if(urls[u])return urls[u];const r=await fetch(u);if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}catch(e){throw new Error('code')}return urls[u]=URL.createObjectURL(new Blob([p],{type:'image/jpeg'}))};
-const lock=(i,msg,fn)=>{let b=i.parentNode.querySelector('.lockb');if(!b){b=document.createElement('button');b.className='lockb';i.before(b)}b.textContent=msg;b.onclick=fn};
-const show=async i=>{const u=i.dataset.enc;if(i.src||i.dataset.busy)return;if(!get()){lock(i,'🔒 افتح صور الكورس',()=>ask(u));return}
-  i.dataset.busy=1;try{key=key||derive(get());i.src=await open(u,await key);i.parentNode.querySelector('.lockb')?.remove()}catch(e){delete i.dataset.busy;e.message==='code'?lock(i,'🔒 الكود مش مظبوط، اكتبه تاني',()=>ask(u)):lock(i,'الصورة محتاجة نت. دوس تجرّب تاني',()=>show(i))}delete i.dataset.busy};
-const all=()=>document.querySelectorAll('main img[data-enc]').forEach(show);
-function ask(u){const p=document.getElementById('panel'),s=document.getElementById('sheet');
-  p.innerHTML='<h2>كود صور الكورس</h2><p class="muted">اكتبه مرة واحدة على الجهاز ده وهيفضل محفوظ.</p><input id="pic" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="كود الصور" placeholder="xxxx-xxxx-xxxx"><p id="pice" role="alert" class="muted"></p><div class="gap"><button class="btn" id="pico">افتح الصور</button></div>';
-  s.hidden=false;const f=document.getElementById('pic'),go=async()=>{const er=document.getElementById('pice');er.textContent='ثانية واحدة…';try{const k=await derive(f.value);await open(u,k);key=Promise.resolve(k);try{localStorage.setItem(LK,clean(f.value))}catch(e){}s.hidden=true;all()}catch(e){er.textContent=e.message==='code'?'الكود مش مظبوط، راجعه واكتبه تاني.':'مفيش نت دلوقتي، جرّب تاني.'}};
-  document.getElementById('pico').onclick=go;f.onkeydown=e=>{if(e.key==='Enter')go()};f.focus()}
-new MutationObserver(all).observe(document.getElementById('view'),{childList:true});all();
+{ // tap any picture or drawing to enlarge it
+const z=document.getElementById('zoom'),b=document.getElementById('zoomb'),x=()=>{z.hidden=true;b.replaceChildren()};
+document.addEventListener('click',e=>{const i=e.target.closest('main figure img, main figure svg');if(!i)return;const c=i.cloneNode(true);c.removeAttribute('id');b.classList.toggle('wide',!!i.viewBox&&i.viewBox.baseVal.width>700);b.replaceChildren(c);z.hidden=false;z.scrollTo(0,0)});
+document.getElementById('zoomx').onclick=x;z.onclick=e=>{if(e.target===z||e.target===b)x()};addEventListener('keydown',e=>{if(e.key==='Escape')x()});addEventListener('hashchange',x);
 }
 </script>
 </body>
