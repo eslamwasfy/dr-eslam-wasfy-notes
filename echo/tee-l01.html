@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEE L01 - Probe Manipulation - Foundation and Lesson 1</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:#f7f4ee;color:#2b2926;font:20px/1.95 "Traditional Arabic","Amiri","Noto Naskh Arabic","Geeza Pro","Times New Roman",serif}
+main{max-width:760px;margin:auto;padding:20px 16px 90px}
+section{background:#fffdf9;border:1px solid #e5ddcf;border-radius:14px;padding:18px 18px 22px;margin:0 0 22px}
+h1{font-size:1.5em;line-height:1.5;color:#6d2932;margin:0 0 .5em;border-bottom:2px solid #dccfb8;padding-bottom:.35em}
+h2{font-size:1.22em;line-height:1.6;color:#234b57;margin:1.6em 0 .4em}h3{font-size:1.08em;color:#6d2932;margin:1.3em 0 .3em}
+p{margin:.55em 0}ul,ol{padding-inline-start:1.3em;margin:.5em 0}li{margin:.35em 0}a{color:#1f5f73}
+.tw{overflow-x:auto;margin:.9em 0}table{border-collapse:collapse;width:100%;font-size:.88em;line-height:1.7}
+th,td{border:1px solid #ddd3c2;padding:7px 10px;text-align:right;vertical-align:top;min-width:92px}th{background:#efe8db;color:#234b57}
+figure{margin:1.1em auto;max-width:460px;background:#fff;border:1px solid #e5ddcf;border-radius:12px;padding:10px}
+figure svg{display:block;width:100%;height:auto;direction:ltr}figcaption{font-size:.82em;text-align:center;color:#6b655c;margin-top:6px}
+nav ol{columns:1}nav a{text-decoration:none}
+.back{position:fixed;bottom:16px;left:16px;background:#234b57;color:#fff;padding:7px 18px;border-radius:24px;text-decoration:none;font-size:.85em;box-shadow:0 2px 8px #0003}
+details.tr summary{cursor:pointer;background:#efe8db;border-radius:8px;padding:8px 14px}details.tr div{text-align:left;font:17px/1.7 Georgia,serif}
+.lbl{font-size:.82em;color:#6b655c;margin:8px 0 2px}.out{font-size:.9em;line-height:1.6}.warn{font-size:.9em;color:#a02c2c;min-height:1.8em}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g button{font:600 16px/1.3 system-ui,sans-serif;padding:12px 6px;border:1px solid #b9ab93;border-radius:10px;background:#efe8db;color:#234b57;cursor:pointer}
+.g button:active{background:#dccfb8}.g .rs{grid-column:1/-1;background:#234b57;color:#fff}
+svg text{font-family:system-ui,"Segoe UI",sans-serif;fill:#2b2926}.th{font-size:14px;font-weight:600}.ts{font-size:12px}.leader{stroke:#a09a8e;stroke-width:.8}
+.c-gray{fill:#dedcd3;stroke:#77756c}.c-pink{fill:#f4c0d1;stroke:#993556}.c-red{fill:#f3b3b3;stroke:#a32d2d}.c-teal{fill:#9fe1cb;stroke:#0f6e56}.c-blue{fill:#b5d4f4;stroke:#185fa5}
+.c-amber{fill:#fac775;stroke:#854f0b}.c-coral{fill:#ee8a63;stroke:#993c1d}.c-green{fill:#c0dd97;stroke:#3b6d11}.c-purple{fill:#dcd9fb;stroke:#534ab7}
+@media print{.back,.g{display:none}section{border:0}figure,tr{break-inside:avoid}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5"/></marker><marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5"/></marker></defs></svg><main><section><h1 id="top">الـ TEE من الصفر: التأسيس والدرس الأول</h1>
+<p><strong>إعداد:</strong> د. إسلام وصفي زاهر — استشاري أمراض القلب والأوعية الدموية</p>
+<p><strong>المصدر:</strong> مذاكرة على كورس الـ TEE للدكتور هاني محمود السيد، الدرس الأول TEE Probe Manipulation، ومعاها تأسيس وشرح إضافي مش من كلام الدكتور ومتعلّم عليه.</p>
+<nav id="toc" aria-label="الفهرس"><h2>الفهرس</h2><ol><li><a href="#s2">التأسيس 1: المريء والمعدة بالنسبة للقلب</a></li><li><a href="#s3">التأسيس 2: الـ probe نفسه</a></li><li><a href="#s4">التأسيس 3: حركات الـ probe</a></li><li><a href="#s5">التأسيس 4: زاوية الـ Omniplane والمستويات</a></li><li><a href="#s6">الدرس الأول: TEE Probe Manipulation</a></li><li><a href="#s7">💡 خبرة المحاضر في صفحة واحدة</a></li><li><a href="#s8">مراجعة سريعة</a></li><li><a href="#s9">القاموس</a></li><li><a href="#s10">مصادر للتدريب</a></li><li><a href="#s11">ملحق: تفريغ المحاضرة بعد التصحيح</a></li></ol></nav><h2>مفتاح العلامات</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>العلامة</th>
+<th>معناها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧱</td>
+<td>تأسيس وشرح إضافي، مش من كلام المحاضر</td>
+</tr>
+<tr>
+<td>📘</td>
+<td>محتوى المحاضرة نفسه</td>
+</tr>
+<tr>
+<td>💡</td>
+<td>خبرة المحاضر الشخصية ونصايحه</td>
+</tr>
+<tr>
+<td>🔗</td>
+<td>نقطة هترجع بالتفصيل في درس جاي</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>تنبيه</td>
+</tr>
+</tbody>
+</table></div>
+<h2>ألوان ثابتة في كل الرسومات</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>التركيب</th>
+<th>اللون</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الـ LA</td>
+<td>وردي</td>
+</tr>
+<tr>
+<td>الـ LV</td>
+<td>أحمر</td>
+</tr>
+<tr>
+<td>الـ RA</td>
+<td>أخضر مزرق</td>
+</tr>
+<tr>
+<td>الـ RV</td>
+<td>أزرق</td>
+</tr>
+<tr>
+<td>الـ Aorta بكل أجزائها</td>
+<td>أصفر برتقالي</td>
+</tr>
+<tr>
+<td>المريء والمعدة</td>
+<td>رمادي</td>
+</tr>
+<tr>
+<td>طرف الـ probe والـ ultrasound beam</td>
+<td>برتقالي محروق</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s2"><h1>التأسيس 1: المريء والمعدة بالنسبة للقلب</h1>
+<h2>🧱 يعني إيه TEE، وليه من المريء بالذات</h2>
+<p>كلمة <strong>TEE</strong> اختصار <strong>Transesophageal Echocardiography</strong>، يعني إيكو عن طريق المريء. في الإيكو العادي <strong>TTE</strong> المجس بيتحط على صدر المريض. في الـ TEE بندخّل مجس رفيع شبه منظار المعدة من البق لحد المريء.</p>
+<p><strong>القلب قاعد قدام المريء، والـ LA بالذات لازق فيه.</strong> دي الفكرة الكبيرة كلها.</p>
+<p>الـ LA هو أكتر chamber لورا في القلب، والمريء نازل في الـ <strong>posterior mediastinum</strong> يعني الحيز الخلفي من الصدر، لازق في ضهر الـ LA.</p>
+<p>اللي بيفصلهم حاجتين رفيعين بس: <strong>جدار المريء</strong> و<strong>الـ pericardium</strong> عند الـ oblique sinus. يعني الـ probe لما يبقى في نص المريء، بيبقى على بعد <strong>ملّيمترات</strong> من الـ LA.</p>
+<p>الحقيقة دي معروفة من حاجتين في شغل القلب:</p>
+<ul>
+<li><strong>الـ AF ablation</strong>: خطر الـ atrio-esophageal fistula موجود لأن الـ posterior wall بتاع الـ LA ملاصق للمريء، فالحرارة بتوصله.</li>
+<li><strong>الـ LA الكبير جداً</strong> في الـ mitral stenosis القديم: بيضغط على المريء ويعمل dysphagia، وده اللي كان بيبان في الـ barium swallow زمان كانطباعة على المريء.</li>
+</ul>
+<h2>🧱 مشوار المريء من فوق لتحت</h2>
+<p>الرسمة دي <strong>sagittal</strong>، يعني كأنك واقف جنب المريض وبتبص على صدره من الجنب: قدام المريض على الشمال، وضهره على اليمين.</p>
+<figure><svg viewBox="0 0 380 440" role="img"><title>Sagittal view of the esophagus path behind the heart</title>
+<text class="ts" x="40" y="24">front</text><text class="ts" x="282" y="24" text-anchor="end">back</text>
+<rect class="c-gray" x="40" y="150" width="10" height="170" rx="3"/>
+<path d="M160 245 L160 215 Q160 92 215 92 Q274 92 274 125" fill="none" stroke="#EF9F27" stroke-width="14"/>
+<rect class="c-amber" x="266" y="120" width="16" height="250" rx="8"/>
+<rect class="c-gray" x="205" y="40" width="18" height="115" rx="6"/>
+<rect class="c-gray" x="240" y="40" width="18" height="290" rx="8"/>
+<path d="M249 325 Q249 362 215 368" fill="none" stroke="#B4B2A9" stroke-width="16" stroke-linecap="round"/>
+<ellipse class="c-gray" cx="175" cy="385" rx="70" ry="28"/><text class="th" x="175" y="385" text-anchor="middle" dominant-baseline="central">Stomach</text>
+<ellipse class="c-blue" cx="85" cy="262" rx="30" ry="32"/><text class="th" x="85" y="262" text-anchor="middle" dominant-baseline="central">RV</text>
+<ellipse class="c-red" cx="150" cy="300" rx="52" ry="32"/><text class="th" x="145" y="304" text-anchor="middle" dominant-baseline="central">LV</text>
+<ellipse class="c-pink" cx="212" cy="250" rx="26" ry="24"/><text class="th" x="210" y="250" text-anchor="middle" dominant-baseline="central">LA</text>
+<path d="M50 352 Q160 334 290 352" fill="none" stroke="#888780" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect class="c-coral" x="242" y="238" width="14" height="22" rx="4"/>
+<text class="ts" x="196" y="64" text-anchor="end">Trachea</text>
+<line class="leader" x1="260" y1="52" x2="292" y2="52"/><text class="ts" x="296" y="56">Esophagus</text>
+<text class="ts" x="148" y="110" text-anchor="end">Aortic arch</text>
+<line class="leader" x1="284" y1="200" x2="292" y2="200"/><text class="ts" x="296" y="204">Desc. aorta</text>
+<line class="leader" x1="258" y1="249" x2="292" y2="249"/><text class="ts" x="296" y="253">Probe tip</text>
+<text class="ts" x="296" y="356">Diaphragm</text><text class="ts" x="30" y="340">Sternum</text></svg><figcaption>مشوار المريء ورا القلب، منظر جانبي</figcaption></figure>
+<p>بص في الرسمة على <strong>طرف الـ probe البرتقالي</strong>: لازق في ضهر الـ LA الوردي، ووراه على طول الـ Descending aorta الصفرا. وتحت الحجاب الحاجز المتقطع، المعدة قاعدة <strong>تحت الـ LV</strong> مباشرة.</p>
+<p>المريء في مشواره بيعدّي على أربع محطات، وكل محطة منهم هي مستوى من مستويات الـ TEE:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>المحطة</th>
+<th>قدام المريء إيه</th>
+<th>جنبه أو وراه إيه</th>
+<th>هتبقى إيه في الـ TEE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>فوق في الصدر</td>
+<td>الـ Trachea ثم الـ Left main bronchus</td>
+<td>الـ Aortic arch على الشمال</td>
+<td>المستوى العالي UE</td>
+</tr>
+<tr>
+<td>نص الصدر</td>
+<td>الـ LA مباشرة</td>
+<td>الـ Descending aorta ورا وعلى الشمال</td>
+<td>المستوى الأوسط ME، وده أغنى مستوى</td>
+</tr>
+<tr>
+<td>تحت قرب الحجاب</td>
+<td>الـ Coronary sinus والجزء السفلي من القلب</td>
+<td>الأورطي بقى وراه</td>
+<td>منطقة الـ GEJ</td>
+</tr>
+<tr>
+<td>المعدة</td>
+<td>الـ LV فوقها عبر الحجاب</td>
+<td>مفيش</td>
+<td>المستوى TG جوه المعدة</td>
+</tr>
+</tbody>
+</table></div>
+<p>🔗 تلات حاجات من الجدول ده الدكتور هيستخدمها بعدين من غير ما يشرحها:</p>
+<ul>
+<li><strong>الـ Left main bronchus</strong> واقف بين المريء والـ Left pulmonary artery، فالـ LPA مش بتبان كويس، وده في L04.</li>
+<li><strong>الـ Coronary sinus</strong> معناه إنك وصلت للـ GEJ يعني مكان دخول المريء للمعدة، وده في L04 و L08.</li>
+<li><strong>الأورطي ورا المريء</strong> وعلى شماله، فعشان تشوفه بتلف الـ probe ناحية الشمال، وده في L04 و L09.</li>
+</ul>
+<h2>🧱 نفس الكلام في مقطع عرضي</h2>
+<p>دلوقتي هنقطع الصدر <strong>بالعرض</strong> عند مستوى نص المريء، زي شريحة CT بالظبط.</p>
+<p>⚠️ الرسمة دي متوجهة <strong>زي الـ CT</strong>، يعني يمين المريض على شمال الشاشة، وقدام المريض فوق. شاشة الـ TEE شكلها مختلف: الـ probe بيبقى فوق، فالـ LA هي اللي بتظهر فوق.</p>
+<figure><svg viewBox="0 0 380 400" role="img"><title>Axial slice at mid-esophageal level, TEE versus TTE beam path</title>
+<text class="ts" x="150" y="24" text-anchor="middle">Anterior (chest wall)</text>
+<text class="ts" x="14" y="184">R</text><text class="ts" x="358" y="184">L</text>
+<ellipse cx="190" cy="180" rx="160" ry="130" fill="none" stroke="#888780" stroke-width="1"/>
+<ellipse class="c-gray" cx="62" cy="190" rx="24" ry="70"/><ellipse class="c-gray" cx="322" cy="190" rx="22" ry="70"/>
+<rect class="c-gray" x="175" y="52" width="30" height="12" rx="3"/>
+<ellipse class="c-blue" cx="150" cy="105" rx="42" ry="34"/><text class="th" x="140" y="98" text-anchor="middle" dominant-baseline="central">RV</text>
+<ellipse class="c-red" cx="235" cy="135" rx="48" ry="42"/><text class="th" x="245" y="135" text-anchor="middle" dominant-baseline="central">LV</text>
+<ellipse class="c-teal" cx="120" cy="178" rx="30" ry="26"/><text class="th" x="115" y="180" text-anchor="middle" dominant-baseline="central">RA</text>
+<ellipse class="c-pink" cx="190" cy="205" rx="40" ry="22"/><text class="th" x="190" y="207" text-anchor="middle" dominant-baseline="central">LA</text>
+<circle class="c-amber" cx="228" cy="262" r="16"/><circle class="c-gray" cx="185" cy="284" r="18"/><circle class="c-gray" cx="185" cy="245" r="12"/>
+<rect class="c-coral" x="179" y="239" width="12" height="12" rx="3"/>
+<path d="M185 233 L110 130 A127 127 0 0 1 260 130 Z" fill="#D85A30" fill-opacity="0.12" stroke="#D85A30" stroke-width="1"/>
+<line x1="222" y1="56" x2="197" y2="182" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ab)"/>
+<text class="ts" x="230" y="44">TTE probe</text><text class="ts" x="190" y="332" text-anchor="middle">Spine</text>
+<line class="leader" x1="176" y1="253" x2="110" y2="334"/><text class="ts" x="20" y="348">Esophagus + TEE probe</text>
+<line class="leader" x1="240" y1="276" x2="272" y2="334"/><text class="ts" x="250" y="348">Desc. aorta</text>
+<text class="ts" x="40" y="372">coral fan: TEE beam, short path</text><text class="ts" x="40" y="390">blue dashes: TTE beam, long path</text></svg><figcaption>مقطع عرضي عند منتصف المريء: مسار الـ TEE قصير ومسار الـ TTE طويل</figcaption></figure>
+<p>بص على <strong>المروحة البرتقالي</strong>: طالعة من المريء وبتدخل الـ LA على طول. والخط الأزرق المتقطع هو الـ TTE، وماشي مشوار طويل من جدار الصدر لحد ما يوصل لنفس المكان.</p>
+<h2>🧱 ليه الـ TEE بيشوف ورا القلب أحسن من الـ TTE</h2>
+<p>سلسلة سبب ونتيجة:</p>
+<ul>
+<li><strong>الألتراساوند ما بيعديش في الهوا ولا العضم</strong>، فالـ TTE مجبور يدور على شبابيك بين الضلوع وبعيد عن الرئة.</li>
+<li>في الـ TTE الحاجات اللي ورا، زي الـ LA والـ LAA والـ pulmonary veins، <strong>بعيدة عن الـ probe</strong>، يعني في الـ far field.</li>
+<li>كل ما المسافة تزيد، الموجة بتضعف أكتر، وكل ما الـ frequency تعلى، الضعف ده بيزيد. فالـ TTE <strong>مجبور يستخدم frequency واطية</strong> عشان يوصل.</li>
+<li>الـ frequency الواطية معناها <strong>resolution أقل</strong>، وكمان الـ beam بيوسع كل ما يبعد، فالتفاصيل الصغيرة بتسيح.</li>
+<li>في الـ TEE، الـ probe على بعد ملّيمترات من الـ LA ومفيش بينهم رئة ولا عضم، فتقدر <strong>تستخدم frequency أعلى</strong>، والحاجات اللي ورا تبقى في الـ near field، يعني أوضح منطقة في الصورة.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>الـ TTE</th>
+<th>الـ TEE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المسافة للـ LA</td>
+<td>بعيدة، في آخر الصورة</td>
+<td>ملّيمترات، في أول الصورة</td>
+</tr>
+<tr>
+<td>اللي في الطريق</td>
+<td>ضلوع ورئة وجدار صدر</td>
+<td>جدار المريء والـ pericardium بس</td>
+</tr>
+<tr>
+<td>الـ frequency المعتادة</td>
+<td>حوالي 2 لـ 4 MHz</td>
+<td>حوالي 5 لـ 7 MHz</td>
+</tr>
+<tr>
+<td>أحسن حاجة بيشوفها</td>
+<td>الـ apex والجدار الأمامي</td>
+<td>الـ LA والـ LAA والميترال والـ septum والـ pulmonary veins والأورطي النازل</td>
+</tr>
+<tr>
+<td>أضعف حاجة</td>
+<td>الحاجات اللي ورا</td>
+<td>الـ LV apex والحاجات اللي قدام</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>تشبيه:</strong> الـ TTE كأنك بتبص على بيت من الشارع، من ورا سور حديد هو الضلوع، وفي شبورة هي الرئة. الـ TEE كأنك واقف في الجنينة اللي ورا البيت ووشّك في الحيطة الخلفية، اللي هي الـ LA.</p>
+<p><strong>الثمن اللي بتدفعه:</strong> اللي قدام بقى بعيد. عشان كده الـ <strong>LV apex في الـ TEE كتير بيطلع foreshortened</strong> يعني مقصوص، وده اللي الدكتور هيحله في L03.</p>
+<p><strong>مثال من الـ TTE:</strong> صمام ميترالي صناعي بيعمل <strong>acoustic shadow</strong> على الـ LA، فالـ MR بيستخبى ورا الصمام. في الـ TEE إنت جاي من ناحية الـ LA، فالظل بيقع على الـ LV والـ LA يبان نضيف، فتشوف أي تسريب. ده السبب إن الـ PVL تقريباً شغلانة TEE، وده موضوع L07.</p>
+<p>ولنفس السبب، الـ <strong>LAA thrombus</strong> بندوّر عليه بالـ TEE مش بالـ TTE: الـ LAA ورا وعلى الشمال، يعني في الـ near field بتاع الـ TEE.</p>
+<h2>الخلاصة العملية</h2>
+<ul>
+<li><strong>المريء لازق في ضهر الـ LA</strong>، والفاصل بينهم ملّيمترات، وده أساس كل حاجة في الـ TEE.</li>
+<li><strong>الأورطي النازل ورا المريء وعلى شماله</strong>، فعشان تشوفه هتلف ناحية الشمال.</li>
+<li><strong>المعدة تحت الـ LV</strong>، فلما تنزل في المعدة وتبص لفوق هتشوف الـ LV من تحت.</li>
+<li><strong>الـ TEE ممتاز للي ورا وضعيف في اللي قدام</strong>، والعكس في الـ TTE.</li>
+<li><strong>الـ Trachea والـ bronchus بيعملوا نقط عميا فوق</strong>، لأنهم مليانين هوا وواقفين في الطريق.</li>
+</ul>
+</section><section id="s3"><h1>التأسيس 2: الـ probe نفسه</h1>
+<h2>🧱 أجزاء الـ probe</h2>
+<p>الـ probe عبارة عن تلات حاجات: <strong>مقبض</strong> في إيدك، و<strong>ماسورة مرنة</strong> طويلة، و<strong>طرف</strong> فيه المجس نفسه.</p>
+<figure><svg viewBox="0 0 380 410" role="img"><title>TEE probe parts</title>
+<rect class="c-gray" x="60" y="40" width="70" height="150" rx="8"/><circle class="c-teal" cx="95" cy="85" r="26"/>
+<circle cx="95" cy="85" r="13" fill="none" stroke="#0F6E56" stroke-width="1.5"/>
+<rect class="c-teal" x="82" y="128" width="26" height="12" rx="3"/><rect class="c-teal" x="82" y="146" width="26" height="12" rx="3"/>
+<path d="M95 190 L95 335 Q95 372 125 376" fill="none" stroke="#888780" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#5F5E5A" stroke-width="1"><line x1="88" y1="225" x2="102" y2="225"/><line x1="88" y1="260" x2="102" y2="260"/><line x1="88" y1="295" x2="102" y2="295"/></g>
+<rect class="c-coral" x="122" y="366" width="46" height="20" rx="8"/><rect x="136" y="370" width="20" height="12" rx="2" fill="none" stroke="#993C1D" stroke-width="1"/>
+<line class="leader" x1="121" y1="78" x2="194" y2="66"/><text class="th" x="200" y="66">Big wheel</text><text class="ts" x="200" y="84">ante / retroflexion</text>
+<line class="leader" x1="104" y1="94" x2="194" y2="112"/><text class="th" x="200" y="112">Small wheel</text><text class="ts" x="200" y="130">lateral flexion</text>
+<line class="leader" x1="108" y1="143" x2="194" y2="158"/><text class="th" x="200" y="158">Omniplane buttons</text><text class="ts" x="200" y="176">angle 0° to 180°</text>
+<line class="leader" x1="130" y1="186" x2="194" y2="206"/><text class="th" x="200" y="206">Handle</text><text class="ts" x="200" y="224">control housing</text>
+<line class="leader" x1="102" y1="262" x2="194" y2="268"/><text class="th" x="200" y="268">Shaft</text><text class="ts" x="200" y="286">depth marks in cm</text>
+<line class="leader" x1="168" y1="370" x2="194" y2="356"/><text class="th" x="200" y="356">Tip</text><text class="ts" x="200" y="374">transducer inside</text></svg><figcaption>أجزاء الـ TEE probe</figcaption></figure>
+<p>بص في الرسمة على حاجتين: <strong>أدوات التحكم كلها بالأخضر المزرق في المقبض</strong>، و<strong>الطرف بالبرتقالي</strong> بعيد خالص عنها، وبينهم الـ shaft بطوله.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>اسمه</th>
+<th>وظيفته</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المقبض</td>
+<td>Handle</td>
+<td>فيه كل أدوات التحكم، وبتمسكه بإيد واحدة</td>
+</tr>
+<tr>
+<td>العجلة الكبيرة</td>
+<td>Big wheel</td>
+<td>بتثني الطرف لقدّام أو لورا</td>
+</tr>
+<tr>
+<td>العجلة الصغيرة</td>
+<td>Small wheel</td>
+<td>بتثني الطرف يمين أو شمال، واستخدامها قليل</td>
+</tr>
+<tr>
+<td>زرارين الزاوية</td>
+<td>Omniplane buttons</td>
+<td>بيلفوا المقطع جوه الطرف من 0 لـ 180 درجة</td>
+</tr>
+<tr>
+<td>الفرامل</td>
+<td>Lock / Brake</td>
+<td>بتثبت العجلة على وضعها</td>
+</tr>
+<tr>
+<td>الماسورة المرنة</td>
+<td>Shaft</td>
+<td>الأنبوبة الطويلة، وعليها علامات بالسنتيمتر</td>
+</tr>
+<tr>
+<td>الطرف</td>
+<td>Tip</td>
+<td>فيه الـ Transducer، ووشه بيبص لقدّام ناحية القلب</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>القاعدة اللي بتفهّمك الجزء ده كله:</strong> إنت بتحرك حاجة بره المريض، والحركة لازم <strong>تسافر</strong> في الـ shaft كله لحد ما توصل للطرف.</p>
+<h2>🧱 العجلتين: إزاي حاجة بره تثني حاجة جوه</h2>
+<p>جوه الـ shaft فيه <strong>أسلاك شدّ رفيعة</strong>، متوصلة من العجل لحد الطرف. كل عجلة ماسكة سلكين قصاد بعض:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>العجلة</th>
+<th>السلكين اللي ماسكاهم</th>
+<th>النتيجة عند الطرف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الكبيرة Big wheel</td>
+<td>سلك قدّام وسلك ورا</td>
+<td>الطرف يتثني لقدّام ناحية القلب أو لورا ناحية الضهر</td>
+</tr>
+<tr>
+<td>الصغيرة Small wheel</td>
+<td>سلك يمين وسلك شمال</td>
+<td>الطرف يتثني يمين أو شمال</td>
+</tr>
+</tbody>
+</table></div>
+<p>العجلتين <strong>فوق بعض على نفس المحور</strong>، الصغيرة فوق الكبيرة، وده اللي بيخلّي إيد واحدة تقدر تحركهم الاتنين.</p>
+<p><strong>تشبيه:</strong> أوتار الصوابع. العضلة قاعدة في الساعد بعيد، والوتر بيشد طرف الصباع فيتثني. المقبض هو الساعد، والأسلاك هي الأوتار، والطرف هو طرف الصباع.</p>
+<figure><svg viewBox="0 0 380 310" role="img"><title>How the wheel bends the probe tip through steering wires</title>
+<text class="ts" x="20" y="30">heart (front)</text><text class="ts" x="360" y="30" text-anchor="end">spine (back)</text>
+<g fill="none" stroke-linecap="round"><g stroke="#B4B2A9" stroke-width="14"><path d="M80 50V230"/><path d="M190 50V170Q190 215 148 222"/><path d="M300 50V170Q300 215 342 222"/></g>
+<g stroke="#1D9E75"><path stroke-width="1.2" d="M76 50V226"/><path stroke-width="2.5" d="M186 50V170Q186 206 150 214"/><path stroke-width="1.2" d="M296 50V170Q296 222 338 230"/></g>
+<g stroke="#7F77DD"><path stroke-width="1.2" d="M84 50V226"/><path stroke-width="1.2" d="M194 50V170Q194 222 152 230"/><path stroke-width="2.5" d="M304 50V170Q304 206 340 214"/></g></g>
+<circle class="c-coral" cx="80" cy="236" r="8"/><circle class="c-coral" cx="142" cy="223" r="8"/><circle class="c-coral" cx="348" cy="223" r="8"/>
+<g text-anchor="middle"><text class="th" x="70" y="272">Neutral</text><text class="ts" x="70" y="290">tip straight</text><text class="th" x="185" y="272">Front pulled</text><text class="ts" x="185" y="290">anteflexion</text><text class="th" x="310" y="272">Back pulled</text><text class="ts" x="310" y="290">retroflexion</text></g></svg><figcaption>أسلاك الشد بتثني الطرف، منظر جانبي والقلب على الشمال</figcaption></figure>
+<p>بص على <strong>السلك اللي بقى تخين</strong>: الأخضر هو سلك القدّام، لما يتشد الطرف ينحني ناحية القلب. والبنفسجي سلك الورا، لما يتشد الطرف ينحني ناحية الضهر.</p>
+<p>تلات حاجات عملية بتطلع من الميكانيزم ده، والدكتور هيقولهم من غير ما يشرح ليه:</p>
+<ul>
+<li><strong>لو سبت العجلة، الطرف بيرجع مفرود لوحده</strong> طالما الفرامل مفتوحة، لأن مفيش حاجة شادّة السلك. عشان كده الدكتور في L03 بيقول إنه أول ما يسيب العجلة الـ foreshortening بيرجع تاني.</li>
+<li><strong>قبل ما تنزل عميق لازم تسيب العجلة الأول</strong>، لأن طرف مثني بتزقه لقدّام بيخبط في جدار المريء أو المعدة بدل ما ينزلق. ده كلام الدكتور في L04 قبل الـ Deep TG.</li>
+<li><strong>العجلة ما بتقولكش هي ثنيت لقدّام ولا لورا</strong>، وده بيختلف حسب مسكتك وموديل الـ probe. عشان كده الدكتور بيقول جرّب ناحية، ولو الصورة بقت أوحش ارجع للناحية التانية.</li>
+</ul>
+<p><strong>نصيحة:</strong> قبل ما تدخّل الـ probe للمريض، لف العجلة وبص على الطرف، واعرف أنهي اتجاه بيعمل Anteflexion في جهازك.</p>
+<h2>🧱 زراير الـ Omniplane</h2>
+<p>زرارين تحت <strong>الصباع الكبير</strong>: واحد بيزوّد الزاوية وواحد بيقللها. الزاوية الحالية بتبان على الشاشة كرقم وأيقونة صغيرة.</p>
+<p><strong>الزراير دي ما بتحركش الـ probe خالص.</strong> الـ probe ثابت في مكانه، واللي بيلف هو <strong>مستوى المقطع</strong> جوه الطرف.</p>
+<h2>🧱 الطرف من جوه</h2>
+<p>الطرف ليه <strong>وش وضهر</strong>. الـ transducer مش حوالين الطرف كله، ده في <strong>ناحية واحدة بس</strong> اسمها الوش. لما الـ probe يدخل بالطريقة العادية، الوش ده بيبص لقدّام ناحية القلب.</p>
+<p>ولو لفّيت الـ probe كله نص لفة، الوش هيبص لورا ناحية العمود الفقري والأورطي النازل، ودي الفكرة اللي هتشوف بيها الأورطي في L04 و L09.</p>
+<figure><svg viewBox="0 0 380 260" role="img"><title>Close-up of the TEE probe tip</title>
+<text class="ts" x="210" y="66" text-anchor="middle">front face: looks at the heart</text>
+<rect class="c-gray" x="30" y="104" width="40" height="32" rx="4"/><rect class="c-gray" x="60" y="90" width="240" height="60" rx="28"/>
+<rect class="c-coral" x="160" y="84" width="100" height="10" rx="3"/><circle class="c-coral" cx="210" cy="120" r="22"/>
+<line x1="186" y1="120" x2="234" y2="120" stroke="#712B13" stroke-width="2"/><line x1="210" y1="96" x2="210" y2="144" stroke="#712B13" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="110" cy="120" r="5" fill="#5F5E5A"/>
+<line class="leader" x1="110" y1="126" x2="110" y2="176"/><text class="ts" x="50" y="190">temperature sensor</text>
+<line class="leader" x1="226" y1="136" x2="262" y2="176"/><text class="ts" x="240" y="190">rotating array</text>
+<text class="ts" x="40" y="222">solid: plane at 0°, dashed: plane at 90°</text><text class="ts" x="40" y="242">the array turns, the probe stays still</text></svg><figcaption>الطرف من قريب: المقطع بيلف والـ probe ثابت</figcaption></figure>
+<p>بص على <strong>الخطين جوه الدايرة</strong>: المتصل هو المقطع عند صفر درجة، والمتقطع هو المقطع عند 90 درجة. البلّورة هي اللي لفّت، والطرف ما اتحركش.</p>
+<ul>
+<li><strong>الـ Temperature sensor:</strong> حساس حرارة في الطرف. الطرف بيفضل ملامس لجدار المريء مدة طويلة، فالمكنة بتراقب حرارته عشان ما تأذيش الجدار.</li>
+<li><strong>الـ Multiplane probe:</strong> النوع القديم، بيلف بلّورة واحدة بموتور.</li>
+<li><strong>الـ Matrix probe:</strong> النوع الحديث، فيه شبكة عناصر، بيلف المقطع إلكترونياً ويقدر يعمل 3D.</li>
+</ul>
+<h2>🧱 الـ Bite block</h2>
+<p>قطعة بلاستيك بتتحط بين سنان المريض، وفي نصها فتحة الـ probe بيعدّي منها. المريض بيعض عليها بدل ما يعض على الـ shaft، فبتحمي الـ probe والسنان.</p>
+<p>ده بيوضح كمان كلام الدكتور في L02 عن اللي <strong>بيلوي الـ probe من عند البق</strong>: إيدك اللي عند البق بتزنق الـ shaft وتلويه، فالأسلاك والكابلات جواه بتتلوي، ولما تسيبه بيرجع لمكانه زي الزنبرك. ده ما بيلفّش الطرف بشكل نضيف، وبيأذي الـ probe مع الوقت.</p>
+<h2>الخلاصة العملية</h2>
+<ul>
+<li><strong>العجلة بتشد سلك</strong>، والسلك بيثني الطرف، وأول ما تسيبها الطرف يرجع مفرود.</li>
+<li><strong>قبل ما تغيّر المستوى كتير سيب العجلة</strong>، لأن الطرف المثني بيخبط في الجدار.</li>
+<li><strong>زراير الـ Omniplane بتلف المقطع مش الـ probe</strong>.</li>
+<li><strong>الطرف ليه وش بيبص على القلب</strong>، ولو لفّيته نص لفة هيبص على الضهر.</li>
+<li><strong>الـ bite block دايماً</strong>، لأنه بيحمي الـ probe والسنان.</li>
+</ul>
+</section><section id="s4"><h1>التأسيس 3: حركات الـ probe</h1>
+<h2>🧱 الفكرة في تشبيه واحد</h2>
+<p>تخيل إنك واقف جوه <strong>أسانسير</strong> هو المريء، وفي إيدك <strong>كشاف</strong> نوره على شكل مروحة رفيعة.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>الحركة</th>
+<th>اسمها</th>
+<th>بتتعمل بإيه</th>
+<th>التشبيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دخّل أو اسحب</td>
+<td>Advance / Withdraw</td>
+<td>الإيد اللي عند البق</td>
+<td>الأسانسير ينزل أو يطلع دور</td>
+</tr>
+<tr>
+<td>لف يمين أو شمال</td>
+<td>Turn right / Turn left</td>
+<td>لف الـ probe كله من المقبض</td>
+<td>تلف جسمك يمين أو شمال</td>
+</tr>
+<tr>
+<td>اثني لقدّام أو لورا</td>
+<td>Anteflexion / Retroflexion</td>
+<td>العجلة الكبيرة</td>
+<td>تميّل الكشاف لفوق أو لتحت</td>
+</tr>
+<tr>
+<td>اثني يمين أو شمال</td>
+<td>Flex right / Flex left</td>
+<td>العجلة الصغيرة</td>
+<td>تميل على جنبك</td>
+</tr>
+<tr>
+<td>لف المقطع نفسه</td>
+<td>Omniplane rotation</td>
+<td>زرارين الزاوية</td>
+<td>تلف الكشاف حوالين نفسه وإنت واقف مكانك</td>
+</tr>
+</tbody>
+</table></div>
+<h2>🧱 جرّب الحركات بنفسك</h2>
+<figure><div class="sim" id="tee-sim">
+<div class="lbl">منظر جانبي، وش المريض ناحية الشمال</div>
+<svg viewBox="0 0 360 240" role="img"><title>Side view</title>
+<path d="M20 185Q150 172 300 186" fill="none" stroke="#888780" stroke-width="1.5" stroke-dasharray="5 4"/>
+<ellipse class="c-blue" cx="60" cy="105" rx="28" ry="30"/><text class="th" x="60" y="105" text-anchor="middle" dominant-baseline="central">RV</text>
+<ellipse class="c-red" cx="115" cy="140" rx="45" ry="28"/><text class="th" x="110" y="142" text-anchor="middle" dominant-baseline="central">LV</text>
+<ellipse class="c-pink" cx="180" cy="95" rx="26" ry="22"/><text class="th" x="178" y="95" text-anchor="middle" dominant-baseline="central">LA</text>
+<rect class="c-amber" x="236" y="40" width="14" height="160" rx="7"/><rect class="c-gray" x="210" y="10" width="18" height="170" rx="8"/>
+<path d="M219 175Q219 200 190 205" fill="none" stroke="#B4B2A9" stroke-width="14" stroke-linecap="round"/><ellipse class="c-gray" cx="150" cy="212" rx="60" ry="20"/>
+<text class="ts" x="262" y="120">aorta</text><text class="ts" x="262" y="30">esophagus</text><text class="ts" x="110" y="217">stomach</text>
+<path data-r="fan" fill="#D85A30" fill-opacity="0.15" stroke="#D85A30" stroke-width="1"/><circle data-r="tip" class="c-coral" r="6" cx="219" cy="95"/></svg>
+<div class="lbl">منظر من فوق عند منتصف المريء، زي الـ CT</div>
+<svg viewBox="0 0 360 225" role="img"><title>Top view</title>
+<text class="ts" x="180" y="14" text-anchor="middle">anterior</text><text class="ts" x="8" y="115">R</text><text class="ts" x="345" y="115">L</text>
+<ellipse class="c-blue" cx="145" cy="45" rx="38" ry="26"/><text class="th" x="140" y="45" text-anchor="middle" dominant-baseline="central">RV</text>
+<ellipse class="c-red" cx="230" cy="72" rx="42" ry="34"/><text class="th" x="238" y="72" text-anchor="middle" dominant-baseline="central">LV</text>
+<ellipse class="c-teal" cx="110" cy="105" rx="28" ry="24"/><text class="th" x="104" y="107" text-anchor="middle" dominant-baseline="central">RA</text>
+<ellipse class="c-pink" cx="180" cy="128" rx="36" ry="18"/><text class="th" x="180" y="130" text-anchor="middle" dominant-baseline="central">LA</text>
+<circle class="c-amber" cx="216" cy="182" r="14"/><circle class="c-gray" cx="176" cy="208" r="12"/><circle class="c-gray" cx="180" cy="165" r="11"/>
+<text class="ts" x="236" y="190">aorta</text><text class="ts" x="122" y="214">spine</text>
+<path data-r="fan2" fill="#D85A30" fill-opacity="0.15" stroke="#D85A30" stroke-width="1"/><circle data-r="tip2" class="c-coral" r="5" cx="180" cy="165"/></svg>
+<div class="out" data-r="r1"></div><div class="out" data-r="r2"></div><div class="warn" data-r="r3" aria-live="polite"></div>
+<div class="g" dir="ltr"><button type="button" data-a="wd">Withdraw</button><button type="button" data-a="adv">Advance</button><button type="button" data-a="tr">Turn right</button><button type="button" data-a="tl">Turn left</button><button type="button" data-a="ante">Anteflex</button><button type="button" data-a="retro">Retroflex</button><button type="button" data-a="fr">Flex right</button><button type="button" data-a="fl">Flex left</button><button type="button" class="rs" data-a="reset">Reset</button></div>
+<script>
+(function(){
+const root=document.getElementById("tee-sim"),q=k=>root.querySelector('[data-r="'+k+'"]');
+const S={d:1,f:0,t:0,l:0},pos=[[219,35],[219,95],[219,150],[175,212]];
+const lv=["أعلى المريء: ورا القصبة والأوعية الكبيرة","منتصف المريء: ورا الـ LA مباشرة","آخر المريء: عند الـ GEJ والـ Coronary sinus","جوه المعدة: تحت الـ LV"];
+const fx={"-1":"مثني لورا، والمروحة مايلة لتحت","0":"العجلة سايبة","1":"مثني لقدّام، والمروحة مايلة لفوق","2":"مثني لقدّام على الآخر"};
+function fan(x,y,a,len,h){let p="M"+x+" "+y;for(let i=0;i<=8;i++){const g=(a-h+2*h*i/8)*Math.PI/180;p+=" L"+(x+len*Math.cos(g)).toFixed(1)+" "+(y-len*Math.sin(g)).toFixed(1)}return p+" Z"}
+function draw(w){const p=pos[S.d];q("fan").setAttribute("d",fan(p[0],p[1],180-45*S.f,120,22));q("tip").setAttribute("cx",p[0]);q("tip").setAttribute("cy",p[1]);
+const ox=180+10*S.l;q("fan2").setAttribute("d",fan(ox,165,90-30*S.t-15*S.l,110,22));q("tip2").setAttribute("cx",ox);
+q("r1").textContent=lv[S.d]+"، "+fx[S.f];
+let t=S.t===0?"الوش باصص لقدّام":"ملفوف "+Math.abs(30*S.t)+" درجة ناحية "+(S.t>0?"شمال":"يمين")+" المريض";
+if(S.t>=3&&S.t<=5)t+="، باصص لورا ناحية الأورطي";if(S.t<=-4||S.t===6)t+="، ناحية العمود الفقري";
+if(S.l)t+="، وميل جانبي "+(S.l>0?"شمال":"يمين");q("r2").textContent=t;
+q("r3").textContent=w||(S.d===3&&S.f<1?"مفيش تلامس: الشاشة سودا. اعمل Anteflexion.":"")}
+root.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.a;let w="";
+if((a==="adv"||a==="wd")&&S.f!==0)w="سيب العجلة الأول قبل ما تغيّر المستوى.";
+if(a==="adv")S.d=Math.min(3,S.d+1);if(a==="wd")S.d=Math.max(0,S.d-1);
+if(a==="ante")S.f=Math.min(2,S.f+1);if(a==="retro")S.f=Math.max(-1,S.f-1);
+if(a==="tl")S.t=Math.min(6,S.t+1);if(a==="tr")S.t=Math.max(-6,S.t-1);
+if(a==="fl")S.l=Math.min(1,S.l+1);if(a==="fr")S.l=Math.max(-1,S.l-1);
+if(a==="reset"){S.d=1;S.f=0;S.t=0;S.l=0}draw(w)}));
+draw()})();
+</script></div><figcaption>محاكي تفاعلي لحركات الـ probe</figcaption></figure>
+<p><strong>المروحة البرتقالي</strong> هي اللي بتقولك الـ probe شايف إيه دلوقتي. المنظر اللي فوق بيوريك النزول والطلوع والثني، واللي تحت بيوريك اللف.</p>
+<h2>🧱 الحركة الأولى: الـ Advance والـ Withdraw</h2>
+<p>الـ <strong>Advance</strong> يعني تدخّل الـ probe لتحت، والـ <strong>Withdraw</strong> يعني تسحبه لفوق. ودي الحركة الوحيدة اللي بتغيّر <strong>المستوى</strong>.</p>
+<p><strong>ليه بتغيّر الصورة؟</strong> لأن المروحة طالعة أفقي تقريباً من المريء، فلما الطرف ينزل، المروحة بتقطع القلب في مستوى أوطى، زي ما تكون بتقطّع رغيف عيش شرايح من فوق لتحت.</p>
+<p><strong>جرّب:</strong> دوس <strong>Withdraw</strong> مرة، وبعدين <strong>Advance</strong> لحد ما تدخل المعدة. لاحظ إن المروحة في المعدة بتبص على الفاضي.</p>
+<p>🔗 الدكتور في L01 قال إن الحركة دي <strong>شغلانة الإيد اللي عند البق</strong>، وفي L03 هيقولك تسحب سنة صغيرة من الـ 4-chamber فيبان الـ Aortic valve، لأنه أعلى من الميترال.</p>
+<h2>🧱 الحركة التانية: الـ Turn right والـ Turn left</h2>
+<p>الـ <strong>Turn right</strong> يعني تلف جسم الـ probe كله ناحية يمين المريض، وبتتسمى كمان clockwise. والـ <strong>Turn left</strong> ناحية شماله، وبتتسمى counterclockwise.</p>
+<p><strong>ليه بتغيّر الصورة؟</strong> لأن وش الـ transducer في ناحية واحدة بس، فلما تلف الـ probe، الوش ده بيبص ناحية تانية، زي ما تلف راسك يمين وشمال وإنت واقف في مكانك.</p>
+<p><strong>جرّب:</strong></p>
+<ul>
+<li><strong>Turn right</strong> مرتين، فالمروحة تروح ناحية الـ RA، يعني الجنب اليمين من القلب.</li>
+<li><strong>Reset</strong> ثم <strong>Turn left</strong> أربع مرات، فالمروحة تلف لورا وتقابل الأورطي النازل.</li>
+<li><strong>Reset</strong> ثم <strong>Turn right</strong> خمس أو ست مرات، ولاحظ إنك بتعدّي على العمود الفقري قبل ما توصل للأورطي.</li>
+</ul>
+<p>ده سبب نصيحة الدكتور في L04 و L09: <strong>للأورطي النازل لف شمال مش يمين</strong>، لأن الأورطي ورا المريء وعلى شماله، فطريق الشمال أقصر، وطريق اليمين بيعدّي على العمود الفقري.</p>
+<p>🔗 في L02 الدكتور هيقول إن اللف ده <strong>بالرسغ من إيد المقبض</strong>، مش بلوي الـ shaft عند البق، وإنه بيسنتر الصورة يمين وشمال لما تكون الزاوية صفر.</p>
+<h2>🧱 الحركة التالتة: الـ Anteflexion والـ Retroflexion</h2>
+<p>الـ <strong>Anteflexion</strong> يعني تثني طرف الـ probe لقدّام بالعجلة الكبيرة، والـ <strong>Retroflexion</strong> تثنيه لورا.</p>
+<p>⚠️ <strong>هنا فيه نقطة عكس المتوقع.</strong> المتوقع إن الـ Anteflexion تخلّي المروحة تبص لقدّام أكتر. لكن الطرف أصلاً بيبص لقدّام. لما تثنيه لقدّام، الوش بيتقلب ويبص <strong>لفوق</strong>. فالنتيجة إن الـ Anteflexion بتميّل المروحة <strong>لفوق ناحية الراس</strong>، والـ Retroflexion بتميّلها <strong>لتحت ناحية الرجلين</strong>.</p>
+<p><strong>جرّب وإنت عند منتصف المريء:</strong></p>
+<ul>
+<li><strong>Retroflex</strong> مرة، فالمروحة تنزل ناحية الـ LV والـ apex.</li>
+<li><strong>Anteflex</strong> مرة، فالمروحة تطلع لفوق ناحية قاعدة القلب ومخرج الـ LV.</li>
+</ul>
+<p>🔗 ده اللي الدكتور هيعمله في L03: الـ LV طالع <strong>foreshortened</strong> في الـ 4-chamber، والحل مش إنك تنزل، الحل <strong>Retroflexion</strong> عشان المروحة تميل لتحت وتقطع الـ apex.</p>
+<p>وفي المعدة نفس الفكرة بتشتغل لصالحك: الطرف في المعدة والقلب فوقه، فالـ <strong>Anteflexion</strong> بتقلب الوش يبص لفوق على الـ LV. جرّب: انزل للمعدة، هتلاقي رسالة الشاشة السودا، وبعدين اضغط <strong>Anteflex</strong>.</p>
+<p>🔗 ده كلام الدكتور في L04: <strong>الضلمة السودا في المعدة معناها إنك فقدت التلامس، والحل Anteflexion</strong>.</p>
+<p>وجرّب كمان وإنت مثني الطرف تدوس <strong>Advance</strong>، هتطلع لك رسالة تحذير إنك تسيب العجلة الأول.</p>
+<h2>🧱 الحركة الرابعة: الـ Lateral flexion</h2>
+<p>الـ <strong>Right و Left lateral flexion</strong> يعني تثني الطرف يمين أو شمال بالعجلة الصغيرة. النتيجة ميل جانبي بسيط للمروحة، زي ما تشوف في المنظر اللي من فوق لما تدوس <strong>Flex right</strong> أو <strong>Flex left</strong>.</p>
+<p>دي <strong>أقل حركة بتتستخدم</strong> في الفحص العادي، والدكتور تقريباً ما بيذكرهاش في الكورس.</p>
+<h2>🧱 كل حركة بتجاوب على سؤال مختلف</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>السؤال</th>
+<th>الحركة اللي بتجاوبه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أنا في أنهي مستوى من القلب؟</td>
+<td>الـ Advance والـ Withdraw</td>
+</tr>
+<tr>
+<td>الوش باصص على أنهي ناحية؟</td>
+<td>الـ Turn right والـ Turn left</td>
+</tr>
+<tr>
+<td>المروحة مايلة لفوق ولا لتحت؟</td>
+<td>الـ Anteflexion والـ Retroflexion</td>
+</tr>
+<tr>
+<td>المقطع نفسه بيقطع إزاي؟</td>
+<td>زاوية الـ Omniplane</td>
+</tr>
+</tbody>
+</table></div>
+<p>لما تشوف صورة وحشة، بدل ما تحرك كل حاجة مرة واحدة، اسأل نفسك أنهي سؤال من دول إجابته غلط، وحرّك الحركة دي بس، وشوف الصورة اتحسنت ولا لأ.</p>
+<h2>الخلاصة العملية</h2>
+<ul>
+<li><strong>النزول والطلوع بيغيّروا المستوى</strong>، وده شغل الإيد اللي عند البق.</li>
+<li><strong>اللف بيغيّر الناحية اللي الوش باصص عليها</strong>، وده بالرسغ من المقبض.</li>
+<li><strong>الـ Anteflexion بتميّل المروحة لفوق، والـ Retroflexion لتحت</strong>.</li>
+<li><strong>في المعدة الشاشة السودا علاجها Anteflexion</strong>، لأن القلب فوقك.</li>
+<li><strong>غيّر حركة واحدة في المرة</strong>، وخلّي الصورة هي اللي تحكم.</li>
+</ul>
+</section><section id="s5"><h1>التأسيس 4: زاوية الـ Omniplane والمستويات</h1>
+<h2>🧱 زاوية الـ Omniplane</h2>
+<ul>
+<li>الشعاع اللي طالع من الطرف شكله <strong>مروحة رفيعة</strong> اسمها <strong>Sector</strong>. اعتبره <strong>شريحة</strong> بتقطع القلب، والصورة اللي على الشاشة هي سطح الشريحة دي.</li>
+<li>البلّورة جوه الطرف تقدر <strong>تلف حوالين نفسها</strong> بالزرار من 0 لـ 180 درجة، والـ probe نفسه <strong>ثابت مكانه</strong>.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>الزاوية</th>
+<th>المقطع بيبقى إزاي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 درجة</td>
+<td>أفقي، بيقطع القلب بالعرض زي شريحة الـ CT العادية</td>
+</tr>
+<tr>
+<td>90 درجة</td>
+<td>طولي، بيقطع من فوق لتحت، من ناحية راس المريض لرجليه</td>
+</tr>
+<tr>
+<td>180 درجة</td>
+<td>نفس صورة الصفر بس معكوسة زي المراية، اليمين بقى شمال</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>الخلاصة:</strong> بزرار واحد تقدر تشوف نفس الحتة من القلب من زوايا مختلفة من غير ما تحرك الـ probe. وكل View في الكورس هيتوصف بالمستوى والزاوية، زي «ME، 60 درجة».</p>
+<p><strong>تشبيه:</strong> زي ما تلف سكينة جوه رغيف عيش من غير ما تحرك الرغيف.</p>
+<h2>🧱 المستويات</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>المستوى</th>
+<th>اسمه</th>
+<th>بتشوف إيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أعلى المريء</td>
+<td>Upper esophageal UE</td>
+<td>الأوعية الكبيرة</td>
+</tr>
+<tr>
+<td>منتصف المريء</td>
+<td>Mid-esophageal ME</td>
+<td>معظم القلب، وده أهم مستوى</td>
+</tr>
+<tr>
+<td>جوه المعدة</td>
+<td>Transgastric TG</td>
+<td>القلب من تحت</td>
+</tr>
+<tr>
+<td>أعمق جوه المعدة</td>
+<td>Deep transgastric</td>
+<td>القلب من تحت بزاوية قريبة من الـ Apical 5-chamber</td>
+</tr>
+</tbody>
+</table></div>
+<p>ارجع لرسمة مشوار المريء في التأسيس الأول، هتلاقي المستويات دي قدامك بالترتيب من فوق لتحت.</p>
+</section><section id="s6"><h1>الدرس الأول: TEE Probe Manipulation</h1>
+<h2>📘 مين المحاضر وإيه الجهاز</h2>
+<p>الدكتور <strong>هاني محمود السيد</strong> استشاري قلب، وعرّف نفسه في المحاضرة إنه مدير معمل الإيكو في مركز أسوان للقلب التابع لمؤسسة مجدي يعقوب، وفي Cardiac Investigation Center في القاهرة.</p>
+<p>الكورس <strong>عرض عملي حي</strong> خطوة بخطوة: بيبدأ بالتشريح الطبيعي وإزاي تجيب الـ Views الأساسية.</p>
+<p>الجهاز اللي بيشرح عليه اسمه <strong>Mr. TEEmothy</strong>، وده <strong>simulator</strong> يعني جهاز تدريب بيقلّد المريض والمكنة، من شركة Medical Simulation Technologies.</p>
+<p>الميزة اللي الدكتور ركّز عليها: التشريح اللي بتشوفه <strong>مش رسم</strong>، ده مأخوذ من <strong>CT حقيقي لمرضى حقيقيين</strong>، واتعالج بحيث يتعرض كأنه صورة TEE. وجنب الصورة موديل للقلب بيبان عليه تأثير حركتك، وده بيدرّبك تتخيل الـ probe فين والمقطع ماشي إزاي.</p>
+<p><strong>ليه بيبدأ بالمسكة قبل أي View؟</strong> لأن الـ TEE نصه إيد ونصه عين. لو إيدك مش مظبوطة، الصورة بتهرب منك ومش هتعرف ترجعها. وهدف الدرس تلات حاجات:</p>
+<ul>
+<li>تقف وتمسك الـ probe بطريقة <strong>مريحة</strong> تستحمل بيها ساعة وأكتر.</li>
+<li><strong>كل إيد ليها شغلانة محددة</strong> ما تتعداهاش.</li>
+<li>تحرك أدوات التحكم <strong>من غير ما تبص على إيدك</strong>، فعينك تفضل على الشاشة.</li>
+</ul>
+<h2>💡 القاعدة الأولى: ارخي دراعك والحمل على الكتف</h2>
+<p>📘 الدكتور قال: ارخي دراعك، وما تمسكش الـ probe والدراع متني، وإلا الـ biceps هتتعب. <strong>الحمل على الكتف مش على الـ biceps</strong>، لأن الكتف بيستحمل وزن أكتر. وده مهم بالذات في الـ cath lab أثناء الـ structural interventions، لأنها إجراءات طويلة جداً.</p>
+<figure><svg viewBox="0 0 380 295" role="img"><title>Arm posture when holding the TEE probe</title>
+<rect class="c-red" x="50" y="20" width="120" height="28" rx="6"/><text class="th" x="110" y="34" text-anchor="middle" dominant-baseline="central">Wrong</text>
+<rect class="c-green" x="210" y="20" width="120" height="28" rx="6"/><text class="th" x="270" y="34" text-anchor="middle" dominant-baseline="central">Right</text>
+<g fill="none" stroke="#888780" stroke-width="2"><circle cx="100" cy="80" r="14"/><path d="M100 94V180L85 240M100 180L115 240M100 110L88 170M100 110L118 150L148 118"/><circle cx="260" cy="80" r="14"/><path d="M260 94V180L245 240M260 180L275 240M260 110L248 170M260 110L264 158L298 166"/></g>
+<ellipse class="c-red" cx="110" cy="130" rx="6" ry="14" transform="rotate(-24 110 130)"/><rect class="c-gray" x="146" y="96" width="14" height="34" rx="3"/>
+<circle class="c-green" cx="260" cy="110" r="8"/><rect class="c-gray" x="298" y="152" width="14" height="30" rx="3"/>
+<g text-anchor="middle"><text class="ts" x="100" y="262">biceps works nonstop</text><text class="ts" x="100" y="280">fatigue, then tremor</text><text class="ts" x="275" y="262">arm hangs relaxed</text><text class="ts" x="275" y="280">load on the shoulder</text></g></svg><figcaption>وضع الدراع الغلط والصح</figcaption></figure>
+<p>بص على <strong>مكان اللون</strong>: الأحمر على الـ biceps في الوضع الغلط، يعني هي اللي شايلة الوزن، والأخضر على الكتف في الوضع الصح، والكوع نازل جنب الجسم.</p>
+<p>🧱 <strong>ليه ده بيفرق؟</strong></p>
+<ul>
+<li>لما الكوع متني والمقبض مرفوع، الـ biceps بتعمل <strong>انقباض ثابت من غير راحة</strong>، فبتتعب بسرعة.</li>
+<li>العضلة التعبانة <strong>بترتعش</strong>، والرعشة بتنتقل للمقبض.</li>
+<li>أي حركة صغيرة في المقبض بتوصل للطرف، والطرف بيترجمها <strong>لتغيير في المقطع</strong>، فالـ View اللي تعبت عشان تجيبه يهرب منك.</li>
+<li>لما الدراع مرخي ومتدلي، الوزن بيتعلق من <strong>مفصل الكتف وأربطته وعضلاته الكبيرة</strong>، ودول بيستحملوا أكتر بكتير بمجهود أقل.</li>
+</ul>
+<p><strong>تشبيه:</strong> زي شنطة تقيلة. لو شايلها والكوع متني على زاوية قايمة هتتعب في دقايق، ولو سايبها متدلية من إيدك والدراع مفرود تقدر تمشي بيها مسافة طويلة.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>الموقف</th>
+<th>المدة التقريبية</th>
+<th>ليه الوضع بيفرق</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEE تشخيصي عادي</td>
+<td>حوالي 15 لـ 30 دقيقة</td>
+<td>التعب أقل، بس العادة الصح بتتبني من هنا</td>
+</tr>
+<tr>
+<td>TEE أثناء structural intervention زي TEER أو LAA occlusion أو ASD closure</td>
+<td>غالباً ساعة أو أكتر</td>
+<td>إنت ماسك الـ probe ثابت في View معين طول الإجراء، والتعب بيبان رعشة في الصورة</td>
+</tr>
+</tbody>
+</table></div>
+<p>🧱 في الـ cath lab إنت كمان لابس <strong>مريلة الرصاص</strong> طول الوقت، وده بيزوّد الحمل على الكتف والضهر، فالوضع المرتاح بيبقى أهم.</p>
+<h2>💡 القاعدة التانية: ما تعملش لفات في الـ shaft</h2>
+<p>📘 الدكتور قال: <strong>كتر اللفات في الـ shaft بيأخر وصول حركتك لجوه المريض</strong>. خلّي الـ shaft مفرود على قد ما تقدر. أكيد هيبقى فيه انحناءة بسيطة وده عادي، بس ابعد عن اللفات.</p>
+<figure><svg viewBox="0 0 380 275" role="img"><title>Straight versus looped probe shaft</title>
+<text class="th" x="40" y="32">Straight shaft</text>
+<path d="M46 52Q60 42 74 52" fill="none" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#ag)"/><rect class="c-gray" x="40" y="58" width="40" height="24" rx="4"/>
+<line x1="80" y1="70" x2="290" y2="70" stroke="#888780" stroke-width="4"/><rect class="c-coral" x="290" y="61" width="36" height="18" rx="6"/>
+<path d="M296 55Q308 45 320 55" fill="none" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#ag)"/><text class="ts" x="40" y="104">turn the handle and the tip turns at once</text>
+<text class="th" x="40" y="140">Looped shaft</text>
+<path d="M46 186Q60 176 74 186" fill="none" stroke="#1D9E75" stroke-width="1.5" marker-end="url(#ag)"/><rect class="c-gray" x="40" y="192" width="40" height="24" rx="4"/>
+<line x1="80" y1="204" x2="290" y2="204" stroke="#888780" stroke-width="4"/><g fill="none" stroke="#888780" stroke-width="4"><circle cx="140" cy="184" r="20"/><circle cx="210" cy="184" r="20"/></g>
+<rect class="c-coral" x="290" y="195" width="36" height="18" rx="6"/><path d="M296 189Q308 179 320 189" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ao)"/>
+<text class="ts" x="40" y="240">twist is stored in the loops like a spring</text><text class="ts" x="40" y="258">the tip lags, then suddenly jumps</text></svg><figcaption>الـ shaft المفرود والـ shaft الملفوف</figcaption></figure>
+<p>بص على <strong>السهم اللي فوق الطرف</strong>: في الـ shaft المفرود سهم كامل يعني الحركة وصلت، وفي الملفوف سهم متقطّع يعني الحركة وصلت متأخرة ومش مضمونة.</p>
+<p>🧱 <strong>ليه؟</strong> الـ shaft أنبوبة بتنقل <strong>نوعين من الحركة</strong> من إيدك للطرف:</p>
+<ul>
+<li><strong>اللف</strong>: لما تلف المقبض كله، اللفة لازم تمشي في الأنبوبة كلها لحد الطرف.</li>
+<li><strong>الثني</strong>: العجل بتشد أسلاك رفيعة جوه الأنبوبة متوصلة بالطرف، زي سلك فرامل العجلة.</li>
+</ul>
+<p><strong>إيه اللي بيحصل لما يبقى فيه لفات:</strong></p>
+<ul>
+<li>في الأنبوبة المفرودة، اللفة اللي بتعملها بإيدك بتوصل للطرف <strong>فوراً تقريباً</strong>.</li>
+<li>في الأنبوبة الملفوفة، كل لفة <strong>بتخزّن جزء من حركتك جواها زي الزنبرك</strong>، والاحتكاك بيزيد، فالطرف ما يتحركش في الأول.</li>
+<li>إنت تكمّل لف لأنك مش شايف تغيير، وفجأة الزنبرك يفك، فالطرف <strong>ينط حتة كبيرة مرة واحدة</strong>.</li>
+<li>النتيجة إنك فقدت التحكم: شوية ما بيحصلش حاجة، وبعدين الـ View كله يضيع.</li>
+<li>وتفضل تلف رايح جاي عشان ترجعه، والاحتكاك ده بيتعب المريء نفسه.</li>
+<li>ونفس الكلام لأسلاك العجل: اللفات بتزوّد الاحتكاك عليها، فالثني اللي بتعمله بإيدك ما بيوصلش للطرف كامل.</li>
+</ul>
+<p><strong>تشبيه:</strong> خرطوم الجنينة. لو مفرود ولفّيت طرفه، الطرف التاني بيلف معاك. لو ملفوف لفّات، الخرطوم يلتوي في نفسه الأول، والطرف التاني يتحرك متأخر وبشكل مش متوقع.</p>
+<p>🧱 <strong>نصيحة عملية:</strong> لو حسيت إن الطرف <strong>بيتأخر وبعدين بينط</strong>، قبل ما تشك في نفسك أو في المكنة، بص على الـ shaft اللي بين المقبض وبق المريض.</p>
+<h2>💡 القاعدة التالتة: كل إيد ليها شغلانة</h2>
+<p>📘 دي قلب المحاضرة، والدكتور صارم فيها: إيد على المقبض، وإيد عند بق المريض، وما يتلخبطوش في بعض.</p>
+<figure><svg viewBox="0 0 380 425" role="img"><title>توزيع الشغل بين الإيدين</title>
+<rect class="c-purple" x="40" y="20" width="300" height="150" rx="12"/><rect class="c-teal" x="40" y="190" width="300" height="150" rx="12"/><rect class="c-gray" x="40" y="360" width="300" height="44" rx="8"/>
+<g text-anchor="middle" direction="rtl"><text class="th" x="190" y="52">الإيد البعيدة: على المقبض</text><text class="ts" x="190" y="86">زرارين الزاوية بالصباع الكبير</text><text class="ts" x="190" y="112">العجلة الكبيرة بالصوابع</text><text class="ts" x="190" y="138">اللف يمين وشمال بالمقبض كله</text>
+<text class="th" x="190" y="222">الإيد القريبة: عند البق</text><text class="ts" x="190" y="256">تثبيت المجس في مكانه</text><text class="ts" x="190" y="282">تدخيل وسحب لتغيير المستوى</text><text class="ts" x="190" y="308">كيبورد جهاز الإيكو</text>
+<text class="th" x="190" y="387">في المعدة: الإيدين على المقبض</text></g></svg><figcaption>توزيع الشغل بين الإيدين</figcaption></figure>
+<h3>💡 الإيد البعيدة: على المقبض</h3>
+<ul>
+<li>هي <strong>الوحيدة</strong> اللي بتتعامل مع العجل والزراير.</li>
+<li><strong>الصباع الكبير</strong> على زرارين الـ Omniplane: واحد بيزوّد الزاوية وواحد بيقللها. الدكتور ورّاها وهو بيدوس <strong>من غير ما يبص</strong> على الـ probe، وراح من 0 لـ 90 ورجع لـ 0، والموديل بيتغير قدامه.</li>
+<li><strong>باقي الصوابع</strong> قريبة من العجلة الكبيرة، فتقدر تعمل Anteflexion و Retroflexion بنفس الإيد وبالإحساس.</li>
+</ul>
+<p><strong>فيه مسكتين حسب إنت واقف فين من المريض:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>المسكة</th>
+<th>الزراير</th>
+<th>العجلة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الأساسية</td>
+<td>بالصباع الكبير</td>
+<td>بباقي الصوابع</td>
+</tr>
+<tr>
+<td>البديلة، لو واقف في الناحية التانية من المريض</td>
+<td>بصباعين</td>
+<td>بالصباع الكبير مع السبابة</td>
+</tr>
+</tbody>
+</table></div>
+<p>الدكتور قال اختار اللي يريحك، بس <strong>إيد واحدة بس</strong> هي اللي تشتغل على المقبض.</p>
+<p>🔗 الـ Turn right والـ Turn left كمان من الإيد دي، بلف المقبض كله، وده موضوع L02.</p>
+<p>🧱 <strong>ليه إيد واحدة بس؟</strong></p>
+<ul>
+<li>كل View محتاج حركات صغيرة جداً ومتزامنة، زي «زوّد الزاوية خمس درجات واثني سنة». لما إيد واحدة تعمل الاتنين، الحركة الدقيقة بتحصل من غير ما تبص.</li>
+<li>الإيد التانية بتفضل فاضية <strong>تثبّت المستوى</strong>. أي سحب أو تدخيل غير مقصود، ولو سنتيمتر، ممكن يغيّر الـ View كله.</li>
+</ul>
+<h3>💡 الإيد القريبة: عند بق المريض</h3>
+<p>ليها <strong>تلات وظايف بس</strong>:</p>
+<ol>
+<li><strong>تثبّت الـ probe</strong> في مكانه عشان ما يخرجش من بق المريض، خصوصاً لو المريض نايم على جنبه اليمين أو الشمال.</li>
+<li><strong>تعمل Advance و Withdraw</strong>، وده اللي بيغيّر المستوى.</li>
+<li><strong>تشتغل على كيبورد المكنة</strong>.</li>
+</ol>
+<h3>💡 الاستثناء الوحيد: جوه المعدة</h3>
+<p>لما الطرف يبقى في المعدة، في الـ <strong>Transgastric</strong> والـ <strong>Deep transgastric</strong>، ممكن تحتاج <strong>الإيدين على المقبض</strong>: إيد ماسكة العجلة مثنية، والتانية على زراير الزاوية.</p>
+<p>🧱 <strong>ليه؟</strong> لأن القلب فوق المعدة، فلازم تفضل عامل Anteflexion عشان الطرف يلمس الجدار ويبص لفوق. ولو سبت العجلة عشان تدوس الزرار، الطرف هيرجع مفرود والصورة تضيع.</p>
+<p>⚠️ <strong>أمان:</strong> ما تغيّرش المستوى والطرف مثني جامد. سيب العجلة الأول، وبعدين حرّك.</p>
+<h2>الخلاصة العملية للدرس الأول</h2>
+<ul>
+<li><strong>ارخي دراعك</strong>، والكوع جنب جسمك، والحمل على الكتف.</li>
+<li><strong>فكّر في الإجراء الطويل من أوله</strong>، لأن التعب بيظهر في الآخر كرعشة في الصورة.</li>
+<li><strong>خلّي الـ shaft مفرود</strong>، والانحناءة البسيطة مقبولة، لكن مفيش لفات.</li>
+<li><strong>الطرف بيتأخر وبعدين بينط</strong> يبقى أول مشتبه فيه هو لفات الـ shaft.</li>
+<li><strong>الإيد البعيدة:</strong> العجل والزراير واللف يمين وشمال.</li>
+<li><strong>الإيد القريبة:</strong> تثبيت، وتدخيل وسحب، وكيبورد.</li>
+<li><strong>في المعدة بس</strong>، الإيدين على المقبض.</li>
+</ul>
+</section><section id="s7"><h1>💡 خبرة المحاضر في صفحة واحدة</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>اعمل ✅</th>
+<th>ما تعملش ❌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ارخي دراعك وخلّي الحمل على كتفك</td>
+<td>تشيل الـ probe بدراع متني على الـ biceps</td>
+</tr>
+<tr>
+<td>خلّي الـ shaft مفرود على قد ما تقدر</td>
+<td>تسيب لفات في الـ shaft</td>
+</tr>
+<tr>
+<td>إيد واحدة بس على المقبض للعجل والزراير</td>
+<td>توزّع أدوات المقبض على الإيدين</td>
+</tr>
+<tr>
+<td>دوس زراير الزاوية بالإحساس وعينك على الشاشة</td>
+<td>تبص على إيدك كل شوية</td>
+</tr>
+<tr>
+<td>خلّي الإيد القريبة ماسكة الـ probe دايماً، خصوصاً والمريض على جنبه</td>
+<td>تسيب الـ probe سايب عند البق</td>
+</tr>
+<tr>
+<td>استخدم الإيدين على المقبض لما الطرف يبقى في المعدة</td>
+<td>تعمل كده وإنت لسه في المريء</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s8"><h1>مراجعة سريعة</h1>
+<ul>
+<li><strong>المريء لازق في ضهر الـ LA</strong>، فاللي ورا بيبان أوضح، واللي قدام زي الـ LV apex أضعف.</li>
+<li><strong>الأورطي النازل</strong> ورا المريء وعلى شماله، فلف شمال.</li>
+<li><strong>العجلة الكبيرة</strong> للـ Anteflexion والـ Retroflexion، و<strong>الصغيرة</strong> للـ Lateral flexion.</li>
+<li><strong>الـ Anteflexion</strong> تميّل المروحة لفوق، و<strong>الـ Retroflexion</strong> لتحت.</li>
+<li><strong>الـ Omniplane</strong> بيلف المقطع والـ probe ثابت: صفر أفقي، و90 طولي، و180 مراية الصفر.</li>
+<li><strong>الـ Advance والـ Withdraw</strong> هما الوحيدين اللي بيغيّروا المستوى.</li>
+<li><strong>شاشة سودا في المعدة</strong> يعني فقدت التلامس، والحل Anteflexion.</li>
+<li><strong>سيب العجلة قبل ما تغيّر المستوى</strong>.</li>
+<li><strong>إيد للمقبض وإيد للبق</strong>، والاستثناء جوه المعدة.</li>
+</ul>
+</section><section id="s9"><h1>القاموس</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المعنى الثابت بالعربي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEE</td>
+<td>إيكو عن طريق المريء</td>
+</tr>
+<tr>
+<td>TTE</td>
+<td>إيكو عبر جدار الصدر</td>
+</tr>
+<tr>
+<td>Probe</td>
+<td>المجس</td>
+</tr>
+<tr>
+<td>Handle</td>
+<td>المقبض اللي بره المريض وفيه أدوات التحكم</td>
+</tr>
+<tr>
+<td>Shaft</td>
+<td>جسم الـ probe، الأنبوبة اللي بتنزل في المريء</td>
+</tr>
+<tr>
+<td>Tip</td>
+<td>طرف الـ probe اللي جواه الـ transducer</td>
+</tr>
+<tr>
+<td>Transducer</td>
+<td>البلّورة اللي بتطلع وتستقبل الألتراساوند</td>
+</tr>
+<tr>
+<td>Transducer face</td>
+<td>وش الطرف اللي بيبص على القلب</td>
+</tr>
+<tr>
+<td>Big wheel</td>
+<td>العجلة الكبيرة للـ Anteflexion والـ Retroflexion</td>
+</tr>
+<tr>
+<td>Small wheel</td>
+<td>العجلة الصغيرة للـ Lateral flexion</td>
+</tr>
+<tr>
+<td>Lock / Brake</td>
+<td>الفرامل اللي بتثبت العجلة</td>
+</tr>
+<tr>
+<td>Steering wires</td>
+<td>أسلاك الشد جوه الـ shaft اللي العجل بتثني بيها الطرف</td>
+</tr>
+<tr>
+<td>Omniplane buttons</td>
+<td>زرارين لتزويد وتقليل زاوية المقطع</td>
+</tr>
+<tr>
+<td>Omniplane rotation</td>
+<td>تلف مستوى المقطع جوه الطرف من غير ما تحرك الـ probe</td>
+</tr>
+<tr>
+<td>Multiplane probe</td>
+<td>probe قديم بيلف بلّورة واحدة بموتور</td>
+</tr>
+<tr>
+<td>Matrix probe</td>
+<td>probe حديث فيه شبكة عناصر، بيلف المقطع إلكترونياً ويعمل 3D</td>
+</tr>
+<tr>
+<td>Bite block</td>
+<td>قطعة بلاستيك بين السنان والـ probe لحمايتهم</td>
+</tr>
+<tr>
+<td>Advance</td>
+<td>تدخّل الـ probe لتحت</td>
+</tr>
+<tr>
+<td>Withdraw</td>
+<td>تسحب الـ probe لفوق</td>
+</tr>
+<tr>
+<td>Turn right / Clockwise</td>
+<td>تلف جسم الـ probe كله ناحية يمين المريض</td>
+</tr>
+<tr>
+<td>Turn left / Counterclockwise</td>
+<td>تلف جسم الـ probe كله ناحية شمال المريض</td>
+</tr>
+<tr>
+<td>Anteflexion</td>
+<td>تثني طرف الـ probe لقدّام بالعجلة الكبيرة</td>
+</tr>
+<tr>
+<td>Retroflexion</td>
+<td>تثني طرف الـ probe لورا بالعجلة الكبيرة</td>
+</tr>
+<tr>
+<td>Lateral flexion</td>
+<td>تثني الطرف يمين أو شمال بالعجلة الصغيرة</td>
+</tr>
+<tr>
+<td>Neutral</td>
+<td>العجل سايبة والطرف مفرود</td>
+</tr>
+<tr>
+<td>Loss of contact</td>
+<td>الطرف بعيد عن الجدار فمفيش صورة، والشاشة سودا</td>
+</tr>
+<tr>
+<td>Upper esophageal UE</td>
+<td>أعلى المريء</td>
+</tr>
+<tr>
+<td>Mid-esophageal ME</td>
+<td>منتصف المريء ورا الـ LA</td>
+</tr>
+<tr>
+<td>Transgastric TG</td>
+<td>جوه المعدة تحت القلب</td>
+</tr>
+<tr>
+<td>Deep transgastric</td>
+<td>أعمق جوه المعدة</td>
+</tr>
+<tr>
+<td>Gastroesophageal junction GEJ</td>
+<td>مكان دخول المريء للمعدة عند الحجاب الحاجز</td>
+</tr>
+<tr>
+<td>Posterior mediastinum</td>
+<td>الحيز الخلفي من الصدر اللي المريء نازل فيه</td>
+</tr>
+<tr>
+<td>Descending aorta</td>
+<td>الأورطي النازل، ورا المريء وعلى شماله</td>
+</tr>
+<tr>
+<td>Sector</td>
+<td>المروحة اللي بتطلع على الشاشة</td>
+</tr>
+<tr>
+<td>Near field / Far field</td>
+<td>الجزء القريب من الـ probe فوق / البعيد تحت</td>
+</tr>
+<tr>
+<td>Acoustic shadow</td>
+<td>الضل اللي بيعمله جسم صلب لأن الموجة ما بتعديش منه</td>
+</tr>
+<tr>
+<td>Foreshortened</td>
+<td>مقصوص، يعني المقطع ما عدّاش من أطول محور للـ chamber</td>
+</tr>
+<tr>
+<td>Simulator</td>
+<td>جهاز تدريب بيقلّد المريض والمكنة</td>
+</tr>
+<tr>
+<td>Ergonomics</td>
+<td>راحة جسمك أثناء الشغل</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="s10"><h1>مصادر للتدريب</h1>
+<ul>
+<li><strong>موقع Virtual TEE</strong> المجاني من جامعة تورنتو، فيه قلب 3D وتدريب على الـ Views الأساسية: <a href="https://pie.med.utoronto.ca/TEE/">pie.med.utoronto.ca/TEE</a></li>
+<li><strong>فيديو عملي من Western Sono</strong> عن تحريك الـ probe والوصول للـ Views: <a href="https://westernsono.ca/?p=12678">westernsono.ca</a></li>
+<li><strong>مقال مصور من Taming the SRU</strong> عن أدوات التحكم: <a href="https://www.tamingthesru.com/scanning-school/teebasics">TEE Basics</a></li>
+</ul>
+</section><section id="s11"><h1>ملحق: تفريغ المحاضرة بعد التصحيح</h1>
+<details class="tr"><summary>افتح التفريغ الإنجليزي</summary><div dir="ltr" lang="en"><p>Hello everybody, I'm Hani Mahmoud El-Sayed, I'm a consultant cardiologist and director of the echocardiography lab at Aswan Heart Centre, Magdi Yacoub Foundation, and at Cardiac Investigation Center, Cairo, Egypt. This time we're going to explain, in a live demonstration way, how to do transesophageal echocardiography in a step-by-step fashion. So we'll start by the normal anatomy, how to get the basic views in transesophageal echocardiography.</p><p>So, at the beginning, let's see some manipulations of the TEE probe and how this will affect the image, as you can see here. Now I have Mr. TEEmothy, the famous transesophageal echo simulator from Medical Simulation Technologies, that is based on CT datasets. So the anatomy that we are seeing now is a real anatomy for real patients who have done CT, and the CT was manipulated in a way to be analyzed as transesophageal echocardiography.</p><p>So that's the normal anatomy. So, first of all, how to hold a probe. It's much better to relax your arm, don't hold a probe like this, or like this, or like that, otherwise your biceps will get tired.</p><p>Please load on the shoulder rather than your biceps. So relax your arm, feel yourself relaxed like this, because the shoulder can bear more weight compared to your biceps, especially if you are in the cath lab, guiding structural interventions, that's a very lengthy procedure and you don't want to keep bending your arm like this. So please relax your arm.</p><p>Number two, avoid friction of the probe. Too much loops like this will delay the transmission of your motion into the patient. So keep the probe shaft as much as you can unfolded.</p><p>Of course there will be some curve like this, but keep it unfolded as much as you can, avoid doing like this. Next, when you hold a probe, keep one hand dealing with the handle of the probe. One hand is near the mouth of the patient.</p><p>So how to do this? By holding the probe like this, we have the buttons for the angle of rotation, and we have also the wheels, the small wheel and the big wheel. One hand can deal with this part, so you don't need the other hand to do this. We like to put the thumb on the angles, one to increase the angle, as you can see here.</p><p>And just without looking to the probe, I just press the other button, the angle will decrease, and you can see the effect of that on the model. So from zero to ninety, and then back to zero again. Number two, if you need to manipulate the wheel, this is the big wheel that is responsible for anteflexion.</p><p>The anteflexion can be done with the same hand, so just feel the buttons and keep your fingers close to the wheels, and you don't need the other hand to do this. If you are holding the probe like that, you can do this, otherwise if you are standing on the other side of the patient, you can keep the two fingers dealing with the buttons, and then the thumb with the index finger dealing with the wheel. So it's up to you, but please keep one hand only dealing with this.</p><p>So what is the job of the other hand? The job of the other hand is to keep the probe in position, and to do in and out, which is advance and withdraw, that changes the level. Like now, I'm advancing, going deep, and withdrawing the probe, like that, to go to the upper esophageal views, and so on. So the job of this hand is to advance and withdraw, because of course you will not do this by the far hand. So keep this hand just fixing the probe in the same position, to avoid the probe getting out of the mouth of the patient, especially if the patient is on one side, lateral right or lateral left.</p><p>The third job for this hand is to deal with the keyboard of the machine. So this hand has only three jobs. Keep the probe in position, do the advance and withdraw, and deal with the buttons.</p><p>I use this hand only to deal with the wheel, or the buttons of the angular rotation, if the probe tip is in the stomach, transgastric views, or deep transgastric views. In that case, I may need to flex the wheel with one hand, and deal with the buttons with the other hand. Okay?</p></div></details></section></main><a class="back" href="#toc">الفهرس</a></body></html>

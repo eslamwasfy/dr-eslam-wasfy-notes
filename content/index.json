@@ -1,10 +1,46 @@
 {
   "sections": [
-    { "id": "mrcp", "en": "MRCP", "ar": "الـ MRCP", "icon": "thyroid", "chapters": ["endo"] },
-    { "id": "cardio", "en": "Cardiology", "ar": "القلب (Cardiology)", "icon": "heart", "chapters": ["cardio"] }
+    {
+      "id": "mrcp",
+      "en": "MRCP",
+      "ar": "الـ MRCP",
+      "icon": "thyroid",
+      "chapters": [
+        "endo"
+      ]
+    },
+    {
+      "id": "cardio",
+      "en": "Cardiology",
+      "ar": "القلب (Cardiology)",
+      "icon": "heart",
+      "chapters": [
+        "cardio",
+        "echo"
+      ]
+    }
   ],
   "chapters": [
-    { "id": "endo", "file": "content/endo.json", "en": "Endocrinology", "ar": "الغدد الصماء", "icon": "thyroid" },
-    { "id": "cardio", "file": "content/cardio.json", "en": "Cardiology guidelines", "ar": "جايدلاين القلب", "icon": "heart" }
+    {
+      "id": "endo",
+      "file": "content/endo.json",
+      "en": "Endocrinology",
+      "ar": "الغدد الصماء",
+      "icon": "thyroid"
+    },
+    {
+      "id": "cardio",
+      "file": "content/cardio.json",
+      "en": "Cardiology guidelines",
+      "ar": "جايدلاين القلب",
+      "icon": "heart"
+    },
+    {
+      "id": "echo",
+      "file": "content/echo.json",
+      "en": "Echocardiography",
+      "ar": "الإيكو (Echo)",
+      "icon": "echo"
+    }
   ]
 }
