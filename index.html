@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 mark{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 3px}
 b{font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.qnote{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.85}.qnote:first-of-type{border-top:0}.qnote b{flex:none;min-width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--br);display:grid;place-items:center}.qnote span{flex:1}.qnote i{flex:none;font-style:normal;color:var(--mute)}
 </style>
 <script>try{if(!(Date.now()-(+sessionStorage.getItem('ewz-sess')||0)<120000))document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <style>
@@ -232,7 +233,7 @@ th{background:var(--soft);font-weight:700}
 .figc{text-align:center;font-size:.8em;color:var(--mute)}
 .lnk{display:block;padding:10px 14px;margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none}
 .lnk::after{content:' ↗';color:var(--br)}
-.tabs{flex-wrap:wrap}.tabs a{min-width:28%}
+.tabs{flex-wrap:wrap}.tabs a{min-width:40%}
 </style>
 
 <style>
@@ -367,7 +368,7 @@ const T={
   solved:'سؤال اتحل',acc:'نسبة الصح',inMist:'في أخطائي',chapters:'الشباتر',nextCh:'الشابتر الجاي',nextChP:'هيظهر هنا أول ما يخلص',of:' من ',qWord:' سؤال',
   contCh:'استكمال الشابتر',startCh:'ابدأ الشابتر',firstTopic:'من أول موضوع',qsDone:'أسئلة اتحلت',readDone:'شرح اتقرا',topics:'المواضيع',
   expl:'الشرح',expRead:'الشرح اتقرا',qs:'أسئلة',ok:'صح',demo:'تجريبي',demoLong:'محتوى تجريبي لحد ما ملفات الاندوكراين تتشغل',
-  tabE:'الشرح الكامل',tabS:'شرح سريع',contTp:'استكمال الموضوع',tabQ:'الأسئلة',pending:'بيتجهز',qTotal:'سؤال في البنوك',pendingP:'الموضوع ده لسه بيتجهز. لما يخلص هتلاقي هنا الشرح السريع والكامل وكل أسئلته من غير تكرار.',bySrc:'الأسئلة حسب المصدر',part2:'MRCP Part 2',part1:'MRCP Part 1',hot2:'مكرر بكثرة',hot1:'هام جدًا',photos:'صور من النت (بتفتح برا الأبليكيشن)',idea:'الفكرة في سطرين',set:'المجموعة',setShort:'مجموعة',qn:'أسئلة',solvedN:'اتحل',
+  tabE:'الشرح الكامل',tabS:'شرح سريع',contTp:'استكمال الموضوع',tabQ:'الأسئلة',tabN:'نوتس الأسئلة',tabNi:'أهم نقطة في كل سؤال، بالترقيم بتاعه. دوس على أي نقطة تفتح السؤال نفسه.',pending:'بيتجهز',qTotal:'سؤال في البنوك',pendingP:'الموضوع ده لسه بيتجهز. لما يخلص هتلاقي هنا الشرح السريع والكامل وكل أسئلته من غير تكرار.',bySrc:'الأسئلة حسب المصدر',part2:'MRCP Part 2',part1:'MRCP Part 1',hot2:'مكرر بكثرة',hot1:'هام جدًا',photos:'صور من النت (بتفتح برا الأبليكيشن)',idea:'الفكرة في سطرين',set:'المجموعة',setShort:'مجموعة',qn:'أسئلة',solvedN:'اتحل',
   goQ:'خلصت الشرح، يلا على الأسئلة',q:'سؤال',right:'إجابة صح',rightIs:'الإجابة الصح ',watch:'خلي بالك من الكلمات دي',whyA:'ليه الإجابة ',whyW:'ليه الباقي غلط',trap:'الفخ',src:'المصدر: ',
   search:'بحث',searchP:'دوّر على أي حاجة: مرض، دوا، رقم، توصية…',searchHint:'اكتب بالعربي أو بالإنجليزي، حتى لو الإملا مش مظبوطة. مثال: ضعف القلب، ivabradine، NT-proBNP.',recentS:'آخر حاجات دوّرت عليها',noRes:'ملقتش حاجة بالكلمة دي. جرّب كلمة أقصر أو الاسم بالإنجليزي.',meant:'ملقتش الكلمة بالظبط، دي نتايج: ',partRes:'مفيش مكان فيه كل الكلمات مع بعض، دي أقرب نتايج.',more:'هات نتايج أكتر',kAll:'الكل',kT:'المواضيع',kB:'الشرح',kQ:'الأسئلة',resN:'نتيجة',speak:'اتكلم',
   prog:'خلصت',doneAll:'خلصته كله',contAll:'استكمال المذاكرة',startHere:'ابدأ من هنا',contHere:'استكمال',secAt:'واقف عند: ',qLeft:'فاضل أسئلة',expP:'الشرح',qsP:'الأسئلة',allDoneHere:'خلصت كل حاجة هنا، بارك الله فيك',expDone:'خلصت شرح الموضوع',maqam:'المقامات',
@@ -386,7 +387,7 @@ const T={
   solved:'answered',acc:'correct',inMist:'in mistakes',chapters:'Chapters',nextCh:'Next chapter',nextChP:'Appears here when it is ready',of:' of ',qWord:' questions',
   contCh:'Continue this chapter',startCh:'Start the chapter',firstTopic:'From the first topic',qsDone:'answered',readDone:'cards read',topics:'Topics',
   expl:'Card',expRead:'Card read',qs:'Questions',ok:'correct',demo:'sample',demoLong:'Sample content until the Endocrine files are processed',
-  tabE:'Full explanation',tabS:'Quick review',contTp:'Continue this topic',tabQ:'Questions',pending:'in preparation',qTotal:'questions in the banks',pendingP:'This topic is still being prepared. When ready it will have a quick review, the full explanation and all its questions without duplicates.',bySrc:'Questions by source',part2:'MRCP Part 2',part1:'MRCP Part 1',hot2:'Frequently repeated',hot1:'High yield',photos:'Images on the web (open outside the app)',idea:'The idea in brief',set:'Set',setShort:'Set',qn:'questions',solvedN:'answered',
+  tabE:'Full explanation',tabS:'Quick review',contTp:'Continue this topic',tabQ:'Questions',tabN:'Question notes',tabNi:'The key point of every question, by its number. Tap a point to open the question.',pending:'in preparation',qTotal:'questions in the banks',pendingP:'This topic is still being prepared. When ready it will have a quick review, the full explanation and all its questions without duplicates.',bySrc:'Questions by source',part2:'MRCP Part 2',part1:'MRCP Part 1',hot2:'Frequently repeated',hot1:'High yield',photos:'Images on the web (open outside the app)',idea:'The idea in brief',set:'Set',setShort:'Set',qn:'questions',solvedN:'answered',
   goQ:'Done reading: go to the questions',q:'Question',right:'Correct',rightIs:'The answer is ',watch:'Watch these words',whyA:'Why ',whyW:'Why the others are wrong',trap:'Trap',src:'Source: ',
   search:'Search',searchP:'Find anything: a disease, drug, number, recommendation…',searchHint:'Type in Arabic or English; small spelling mistakes are fine.',recentS:'Recent searches',noRes:'Nothing found. Try a shorter word.',meant:'No exact match. Showing: ',partRes:'No place has all these words together. Closest results:',more:'More results',kAll:'All',kT:'Topics',kB:'Explanation',kQ:'Questions',resN:'results',speak:'Speak',
   prog:'Done',doneAll:'Completed',contAll:'Continue studying',startHere:'Start here',contHere:'Continue',secAt:'You stopped at: ',qLeft:'Questions left',expP:'Explanation',qsP:'Questions',allDoneHere:'Everything here is done, well done',expDone:'Explanation finished',maqam:'Maqamat',
@@ -533,7 +534,7 @@ function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tp
 const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:(p.m==='quick'?'tq-':'tp-')+p.c+'-'+p.tp;
 function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):t('tabE')))}
 const firstPos=c=>({c,tp:CH[c].topics[0].id,m:'card'});
-function parentOf(h){const p=h.split('-');if(p[0]==='mq')return MQ.parent(h);if(p[0]==='mx')return'mistakes';if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
+function parentOf(h){const p=h.split('-');if(p[0]==='mq')return MQ.parent(h);if(p[0]==='mx')return'mistakes';if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'||p[0]==='tn'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
 
 /* sections (tabs on the home page) */
 const SECS=()=>IDX.sections&&IDX.sections.length?IDX.sections:[{id:'all',ar:'',en:'',chapters:IDX.chapters.map(c=>c.id)}];
@@ -640,7 +641,13 @@ function topicView(c,tpid,tab){
   const tcont=progCard(g0.p,[`<b>${t('expP')}: ${NUM(g0.seen)} ${t('of2')} ${NUM(g0.secs)} ${LANG==='en'?'sections':'قسم'}</b>`,...(g0.qt?[`<b>${t('qsP')}: ${NUM(g0.qd)} ${t('of2')} ${NUM(g0.qt)}</b>`]:[])],(g0.started||tab==='q'?contBtn([{c,tp}],'tp'):'')+(mw?`<a class="btn alt mxb" href="#mx-${c}-${tpid}">${t('mistTp')} (${NUM(mw)})</a>`:''));
   if(tab==='card')mark({c,tp:tpid,m:'card'});
   if(tab==='quick')mark({c,tp:tpid,m:'quick'});
-  const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${t('tabS')}</a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${t('tabE')}</a><a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${t('tabQ')} (${NUM(ids.length)})</a></nav>`;
+  const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${t('tabS')}</a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${t('tabE')}</a><a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${t('tabQ')} (${NUM(ids.length)})</a>${ids.length?`<a href="#tn-${c}-${tpid}" class="${tab==='notes'?'on':''}">${t('tabN')}</a>`:''}</nav>`;
+  if(tab==='notes'){
+    let n=0;
+    V.innerHTML=head+tcont+tabs+`<p class="muted" style="margin:10px 2px">${t('tabNi')}</p>`+tp.sets.map((set,i)=>{const si=setIds(set);const gh=set.g&&(i===0||tp.sets[i-1].g!==set.g)?`<h3 class="grp">${md(L(set,'g'))}</h3>`:'';
+      return gh+`<div class="card qnotes"><h3 style="margin:6px 0 8px">${Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:md(L(set,'t'))}</h3>${si.map(id=>{n++;const q=(tp.questions||{})[id];if(!q)return'';const a=S.answers[id];return`<a class="qnote" href="#qq-${c}-${tpid}-${n}"><b>${NUM(n)}</b><span>${md(L(q,'trap')||'')}</span><i>${a?(a.ok?'✓':'✗'):''}</i></a>`}).join('')}</div>`}).join('');
+    scrollTo(0,0);return;
+  }
   if(tab==='q'){
     V.innerHTML=head+tcont+tabs+tp.sets.map((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:md(L(set,'t'));
       const gh=set.g&&(i===0||tp.sets[i-1].g!==set.g)?`<h3 class="grp">${md(L(set,'g'))}</h3>`:'';
@@ -832,6 +839,7 @@ function route(){
   else if(p[0]==='tp')topicView(p[1],p.slice(2).join('-'),'card');
   else if(p[0]==='ts')topicView(p[1],p.slice(2).join('-'),'q');
   else if(p[0]==='tq')topicView(p[1],p.slice(2).join('-'),'quick');
+  else if(p[0]==='tn')topicView(p[1],p.slice(2).join('-'),'notes');
   else if(p[0]==='qz')quizSet(p[1],p.slice(2,-1).join('-'),+p[p.length-1]);
   else if(p[0]==='qq'){const c=p[1],tpid=p.slice(2,-1).join('-'),n=+p[p.length-1],tp=topic(c,tpid);if(!tp)return home();let k=n-1,s=1;for(const x of tp.sets){const L2=setIds(x).length;if(k<L2)break;k-=L2;s++}quizSet(c,tpid,s,k)}
   else if(h==='mistakes')mistakesView();
