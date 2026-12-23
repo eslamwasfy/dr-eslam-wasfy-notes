@@ -42,5 +42,83 @@
       "ar": "الإيكو (Echo)",
       "icon": "echo"
     }
+  ],
+  "tree": [
+    {
+      "id": "mrcp",
+      "ar": "الـ MRCP",
+      "en": "MRCP",
+      "icon": "mrcp",
+      "kids": [
+        {
+          "id": "mrcp-endo",
+          "ar": "الغدد الصماء",
+          "en": "Endocrinology",
+          "icon": "thyroid",
+          "src": {
+            "ch": "endo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cardio",
+      "ar": "القلب",
+      "en": "Cardiology",
+      "icon": "heart",
+      "kids": [
+        {
+          "id": "cardio-gl",
+          "ar": "الجايدلاين",
+          "en": "Guidelines",
+          "icon": "book",
+          "src": {
+            "ch": "cardio"
+          }
+        },
+        {
+          "id": "echo",
+          "ar": "الإيكو",
+          "en": "Echocardiography",
+          "icon": "echo",
+          "kids": [
+            {
+              "id": "echo-tte",
+              "ar": "الإيكو عبر الصدر",
+              "en": "TTE",
+              "icon": "tte",
+              "src": {
+                "ch": "echo",
+                "grp": "tte"
+              }
+            },
+            {
+              "id": "echo-tee",
+              "ar": "الإيكو عن طريق المريء",
+              "en": "TEE",
+              "icon": "tee",
+              "src": {
+                "ch": "echo",
+                "grp": "tee"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ecg",
+          "ar": "رسم القلب",
+          "en": "ECG",
+          "icon": "ecg",
+          "kids": []
+        },
+        {
+          "id": "cath",
+          "ar": "القسطرة",
+          "en": "Cath lab",
+          "icon": "cath",
+          "kids": []
+        }
+      ]
+    }
   ]
 }
