@@ -458,6 +458,15 @@
       "href": "#mq",
       "sub": "دروس الشيخ وتسجيلاتي وتطوري",
       "sub_en": "Lessons, my recordings and progress"
+    },
+    {
+      "id": "tot",
+      "ar": "تدريب المدربين (TOT)",
+      "en": "Training of Trainers",
+      "icon": "trainer",
+      "url": "https://claude.ai/artifact/KDhAPYdo3Rmk72CTwQ4wre",
+      "sub": "المتدربين والمواد والمستندات، بيفتح بحسابك في Claude",
+      "sub_en": "Trainees, materials and papers; opens with your Claude account"
     }
   ]
 }

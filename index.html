@@ -380,6 +380,7 @@ const IC=d=>'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-w
 ICONS.mrcp=IC('<path d="M18 8v18a14 14 0 0 0 28 0V8"/><path d="M14 8h8M42 8h8"/><path d="M32 40v6a10 10 0 0 0 20 0v-6"/><circle cx="52" cy="34" r="5"/>');
 ICONS.fin=FIN.icon;
 ICONS.maqam=IC('<path d="M6 32h4M54 32h4M14 26v12M22 18v28M30 10v44M38 20v24M46 26v12"/>');
+ICONS.trainer=IC('<circle cx="22" cy="18" r="8"/><path d="M8 54V44a14 14 0 0 1 28 0v10"/><circle cx="46" cy="26" r="6"/><path d="M42 38a10 10 0 0 1 14 9v7"/>');
 ICONS.book=IC('<path d="M10 12h16a6 6 0 0 1 6 6v34a5 5 0 0 0-5-5H10z"/><path d="M54 12H38a6 6 0 0 0-6 6v34a5 5 0 0 1 5-5h17z"/><path d="M38 22h10M38 30h10"/>');
 ICONS.ecg=IC('<rect x="6" y="12" width="52" height="40" rx="6"/><path d="M10 34h10l4-10 6 20 5-14 3 4h16"/>');
 ICONS.cath=IC('<path d="M8 54c10 0 12-8 18-14s14-6 18-12 2-14 8-18"/><circle cx="52" cy="10" r="4"/><path d="M8 54h6"/>');
@@ -490,7 +491,7 @@ const crumbOf=(c,tpid)=>{const id=nodeOfTopic(c,tpid);return id?crumbIn(id):`<a 
 const cnt=(k,a,b,m)=>k===1?t(a):k===2?t(b):NUM(k)+' '+t(LANG==='ar'&&k>10?m+'1':m);
 function nodeStats(n){let tot=0,done=0,tc=0,rd=0;const go=x=>{for(const tp of nodeTopics(x)){tc++;if(S.read[x.src.ch+'/'+tp.id])rd++;for(const id of topicQs(tp)){tot++;if(S.answers[id])done++}}(x.kids||[]).forEach(go)};go(n);return{tot,done,tc,rd}}
 const nrow=(i,href,icon,title,sub,extra,cls)=>`<a class="nrow ${cls||''}" href="${href}"><span class="nn">${NUM(i)}</span>${icon?`<span class="ni">${icon}</span>`:''}<span class="nt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="nc">${CHEV}</span></a>`;
-function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{if(n.app==='fin')return nrow(i+1,'#fin',ICONS.fin,esc(nm(n)),LANG==='en'?'Private, on this device only':FIN.sub(),'',FIN.hot()?'hot':'');const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):n.href?esc(L(n,'sub')):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
+function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{if(n.app==='fin')return nrow(i+1,'#fin',ICONS.fin,esc(nm(n)),LANG==='en'?'Private, on this device only':FIN.sub(),'',FIN.hot()?'hot':'');if(/^https:\/\//.test(n.url||''))return nrow(i+1,esc(n.url)+'" target="_blank" rel="noopener',ICONS[n.icon]||'',esc(nm(n)),esc(L(n,'sub')||''));const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):n.href?esc(L(n,'sub')):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
   return nrow(i+1,n.href||'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.done?`<span class="nbar"><i style="width:${pct(st.done,st.tot)}%"></i></span>`:'',!k&&!st.tc&&!n.href?'soon':'')}).join('')}</div>`}
 /* big icon tiles, for a node with "grid": true in index.json */
 function nodeGrid(list){return`<div class="ngrid">${list.map(n=>{const st=nodeStats(n),e=!(n.kids||[]).length&&!st.tc;
