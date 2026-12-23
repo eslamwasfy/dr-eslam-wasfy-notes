@@ -120,7 +120,7 @@ function vHome(){
   const now=new Date(),m=ym(now),mo=month(m),lt=late(),day=now.getDate(),pd=day>=25||day<=5,left=mo.filter(x=>!D.paid[x.key]),show=pd?left:left.filter(x=>days(x.date)<=7),r=run(addM(m,12));let nx=null;
   for(let k=m;!nx&&k<=addM(m,14);k=addM(k,1))nx=month(k).find(x=>x.cat==='inst'&&x.dir!=='in'&&!D.paid[x.key]);
   const cl=D.cap-spent(m),l=r.neg;
-  V.innerHTML=`${noteBox()}
+  V.innerHTML=`<div class="box good"><b>ترتيباتي بقت في حسابك على Claude</b><p>انسخ اللي سجلته هنا، وافتح الصفحة الجديدة، ومن إعداداتها اختار «انقل اللي سجلته على الموبايل».</p><div class="row" style="margin-top:8px"><button class="btn s" id="mvb">انسخ بياناتي للنقل</button><a class="btn s o" style="text-decoration:none;display:grid;place-items:center" target="_blank" rel="noopener" href="https://claude.ai/artifact/LLeWHtGjQL19N1VY4651B8">افتح الجديدة</a></div></div>${noteBox()}
   ${lt.length?`<h2>فات ميعادها</h2><div class="box">${lt.map(([x,k])=>line(x,k)).join('')}</div>`:''}
   <h2>${pd?'قائمة القبض: '+MN[+m.slice(5)-1]:'المطلوب الأسبوع ده'}</h2><div class="box">${show.length?show.map(x=>line(x,m)).join(''):'<p class="pos">مفيش حاجة مطلوبة دلوقتي.</p>'}${left.length>show.length?`<p class="mute" style="padding-top:8px">وباقي ${left.length-show.length} في «المدفوعات».</p>`:''}</div>
   <h2>موقفك</h2><div class="two"><div class="box"><p class="mute">في مصر</p><b>${M(D.bal.EGP,'EGP')}</b></div><div class="box"><p class="mute">في السعودية</p><b>${M(D.bal.SAR,'SAR')}</b></div></div>
@@ -129,7 +129,7 @@ function vHome(){
   <div class="box"><p class="mute">فاضل لمصروفك الشخصي في ${MN[+m.slice(5)-1]}</p><p class="big ${cl<0?'neg':''}">${M(cl,'SAR')}</p><div class="bar"><i style="width:${D.cap?Math.min(100,spent(m)/D.cap*100):0}%"></i></div><div class="row" style="margin-top:12px"><button class="btn s o" id="af">أقدر أشتري كذا؟</button>${D.spend.some(s=>s.d.slice(0,7)===m)?'<button class="btn s o" id="sl">مصاريف الشهر</button>':''}</div></div>
   ${l?`<div class="box warn"><b>الخط الأحمر: ${dName(l.d)}</b><p>الفلوس تقصّر عند «${esc(l.n)}». المطلوب تدبيره ${M(D.floor-r.min.t,'EGP')}.</p></div>`:`<div class="box good"><b>السنة الجاية متغطية</b></div>`}
   <a class="btn o" href="./#fin" style="display:grid;place-items:center;text-decoration:none">أولاد الجمعية وصور الإيصالات</a>`;
-  noteWire();$('#b1').onclick=balSheet;$('#af').onclick=()=>buySheet();if($('#sl'))$('#sl').onclick=spendList}
+  noteWire();$('#mvb').onclick=async()=>{const{rec,dues,cap,floor,gold,bal,paid,spend,notes}=D;try{await navigator.clipboard.writeText(JSON.stringify({kind:'tartib-move',rec,dues,cap,floor,gold,bal,paid,spend,notes}));toast('اتنسخت. الزقها في الصفحة الجديدة.')}catch(e){toast('النسخ ما اشتغلش')}};$('#b1').onclick=balSheet;$('#af').onclick=()=>buySheet();if($('#sl'))$('#sl').onclick=spendList}
 function redBox(r){const l=r.neg;let s=l?`<div class="box warn"><b>الخط الأحمر: ${dName(l.d)}</b><p>لو الأمور مشيت زي ما هي، الفلوس تقصّر عند «${esc(l.n)}». المطلوب تدبيره في الـ 12 شهر الجايين ${M(D.floor-r.min.t,'EGP')}.</p></div>`:`<div class="box good"><b>الـ 12 شهر الجايين متغطيين</b><p>أقل رصيد هتوصله ${M(r.min.t,'EGP')} يوم ${dName(r.min.d)}.</p></div>`;
   if(r.eg&&!(l&&l.d<=r.eg.d))s+=`<div class="box"><b>فلوس مصر لوحدها تخلص ${dName(r.eg.d)}</b><p class="mute">عند «${esc(r.eg.n)}». قبلها هتحتاج تحوّل من السعودية.</p></div>`;return s}
 /* ---------- quick note: say or type what happened, check it, save ---------- */
