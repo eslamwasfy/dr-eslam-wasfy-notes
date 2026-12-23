@@ -16,7 +16,8 @@
       "icon": "heart",
       "chapters": [
         "cardio",
-        "echo"
+        "echo",
+        "ecg"
       ]
     }
   ],
@@ -41,6 +42,13 @@
       "en": "Echocardiography",
       "ar": "الإيكو (Echo)",
       "icon": "echo"
+    },
+    {
+      "id": "ecg",
+      "file": "content/ecg.json",
+      "en": "ECG",
+      "ar": "رسم القلب (ECG)",
+      "icon": "ecg"
     }
   ],
   "tree": [
@@ -109,7 +117,38 @@
           "ar": "رسم القلب",
           "en": "ECG",
           "icon": "ecg",
-          "kids": []
+          "kids": [
+            {
+              "id": "ecg-basics",
+              "ar": "الأساسيات",
+              "en": "Basics",
+              "icon": "ecg",
+              "src": {
+                "ch": "ecg",
+                "grp": "basics"
+              }
+            },
+            {
+              "id": "ecg-isch",
+              "ar": "قصور الشرايين والجلطات",
+              "en": "Ischaemia",
+              "icon": "heart",
+              "src": {
+                "ch": "ecg",
+                "grp": "ischemia"
+              }
+            },
+            {
+              "id": "ecg-arr",
+              "ar": "اضطرابات النظم",
+              "en": "Arrhythmia",
+              "icon": "ecg",
+              "src": {
+                "ch": "ecg",
+                "grp": "arrhythmia"
+              }
+            }
+          ]
         },
         {
           "id": "cath",

@@ -20,7 +20,7 @@
 <meta property="og:description" content="ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.">
 <meta property="og:url" content="https://eslamwasfy.github.io/dr-eslam-wasfy-notes/">
 <meta name="twitter:card" content="summary">
-<meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
+<meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology, including an ECG section with slides and drawn tracings that enlarge on tap. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -489,7 +489,7 @@ function block(b){
   if(b.t==='ul')return`<ul class="pts">${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ul>`;
   if(b.t==='btn')return/^(https:\/\/|[a-z0-9\-\/]+\.html)/.test(b.url)?`<p style="margin:12px 0"><a class="btn alt" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${md(L(b,'x'))}${b.sub?`<small>${md(L(b,'sub'))}</small>`:''}</span></a></p>`:'';
   if(b.t==='det')return`<details class="det"><summary>${md(L(b,'x'))}</summary><div dir="${b.dir||'auto'}" lang="${b.lang||'ar'}">${L(b,'items').map(y=>`<p>${esc(y)}</p>`).join('')}</div></details>`;
-  if(b.t==='img')return`<figure><img src="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
+  if(b.t==='img')return`<figure><img ${/\.enc$/.test(b.src)?'data-enc':'src'}="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
   return'';
 }
 function topicView(c,tpid,tab){
@@ -666,5 +666,37 @@ paintHeader();
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<style>
+main figure{margin:14px 0!important}figure img{width:100%;display:block;margin:auto;cursor:zoom-in}figure figcaption{text-align:center;font-size:.82em;line-height:1.8;margin-top:6px}
+figure img[data-enc]:not([src]){display:none}.lockb{width:100%;min-height:120px;border:2px dashed var(--acc);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;padding:12px}
+#zoom{position:fixed;inset:0;z-index:30;background:rgba(10,4,7,.94);overflow:auto;direction:ltr}#zoom[hidden]{display:none}
+#zoom img{display:block;width:max(100%,820px);margin:max(60px,calc(50vh - 200px)) auto 40px}
+#zoom button{position:fixed;top:12px;left:12px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff8ec;color:#6e1b30;font-weight:700}
+#pic{width:100%;min-height:52px;font:700 20px/1.4 Inter,monospace;text-align:center;direction:ltr;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin:8px 0}
+</style>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="الصورة مكبّرة" hidden><button id="zoomx">قفل ✕</button><img id="zoomi" alt=""></div>
+<script>
+{ // tap to enlarge
+const z=document.getElementById('zoom'),x=()=>{z.hidden=true};
+document.addEventListener('click',e=>{const i=e.target.closest('main figure img');if(i&&i.src){const o=document.getElementById('zoomi');o.src=i.src;o.alt=i.alt;z.hidden=false;z.scrollTo(0,0)}});
+document.getElementById('zoomx').onclick=x;z.onclick=e=>{if(e.target===z)x()};addEventListener('keydown',e=>{if(e.key==='Escape')x()});addEventListener('hashchange',x);
+}
+{ // course slides are stored encrypted (*.enc = 12-byte IV + AES-GCM); the code is typed once per device and is never in this repo
+const LK='notes-pic-code',urls={};let key=null;
+const get=()=>{try{return localStorage.getItem(LK)||''}catch(e){return ''}};
+const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const derive=async c=>{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(clean(c)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:t.encode('dr-ewz-notes-ecg-v1'),iterations:300000},k,{name:'AES-GCM',length:256},false,['decrypt'])};
+const open=async(u,k)=>{if(urls[u])return urls[u];const r=await fetch(u);if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}catch(e){throw new Error('code')}return urls[u]=URL.createObjectURL(new Blob([p],{type:'image/jpeg'}))};
+const lock=(i,msg,fn)=>{let b=i.parentNode.querySelector('.lockb');if(!b){b=document.createElement('button');b.className='lockb';i.before(b)}b.textContent=msg;b.onclick=fn};
+const show=async i=>{const u=i.dataset.enc;if(i.src||i.dataset.busy)return;if(!get()){lock(i,'🔒 افتح صور الكورس',()=>ask(u));return}
+  i.dataset.busy=1;try{key=key||derive(get());i.src=await open(u,await key);i.parentNode.querySelector('.lockb')?.remove()}catch(e){delete i.dataset.busy;e.message==='code'?lock(i,'🔒 الكود مش مظبوط، اكتبه تاني',()=>ask(u)):lock(i,'الصورة محتاجة نت. دوس تجرّب تاني',()=>show(i))}delete i.dataset.busy};
+const all=()=>document.querySelectorAll('main img[data-enc]').forEach(show);
+function ask(u){const p=document.getElementById('panel'),s=document.getElementById('sheet');
+  p.innerHTML='<h2>كود صور الكورس</h2><p class="muted">اكتبه مرة واحدة على الجهاز ده وهيفضل محفوظ.</p><input id="pic" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="كود الصور" placeholder="xxxx-xxxx-xxxx"><p id="pice" role="alert" class="muted"></p><div class="gap"><button class="btn" id="pico">افتح الصور</button></div>';
+  s.hidden=false;const f=document.getElementById('pic'),go=async()=>{const er=document.getElementById('pice');er.textContent='ثانية واحدة…';try{const k=await derive(f.value);await open(u,k);key=Promise.resolve(k);try{localStorage.setItem(LK,clean(f.value))}catch(e){}s.hidden=true;all()}catch(e){er.textContent=e.message==='code'?'الكود مش مظبوط، راجعه واكتبه تاني.':'مفيش نت دلوقتي، جرّب تاني.'}};
+  document.getElementById('pico').onclick=go;f.onkeydown=e=>{if(e.key==='Enter')go()};f.focus()}
+new MutationObserver(all).observe(document.getElementById('view'),{childList:true});all();
+}
+</script>
 </body>
 </html>
