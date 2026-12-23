@@ -297,8 +297,8 @@
           "kids": [
             {
               "id": "ecg-basics",
-              "ar": "الأساسيات",
-              "en": "Basics",
+              "ar": "الأساسيات والكهربا",
+              "en": "Basics and electricity",
               "icon": "ecg",
               "src": {
                 "ch": "ecg",
@@ -306,9 +306,19 @@
               }
             },
             {
+              "id": "ecg-cham",
+              "ar": "تكبير الحجرات والـ blocks",
+              "en": "Chambers and bundle blocks",
+              "icon": "heart",
+              "src": {
+                "ch": "ecg",
+                "grp": "chamber"
+              }
+            },
+            {
               "id": "ecg-isch",
               "ar": "قصور الشرايين والجلطات",
-              "en": "Ischaemia",
+              "en": "Ischaemia and infarction",
               "icon": "heart",
               "src": {
                 "ch": "ecg",
@@ -316,14 +326,52 @@
               }
             },
             {
+              "id": "ecg-special",
+              "ar": "الأملاح والحالات الخاصة",
+              "en": "Electrolytes and special patterns",
+              "icon": "book",
+              "src": {
+                "ch": "ecg",
+                "grp": "special"
+              }
+            },
+            {
               "id": "ecg-arr",
               "ar": "اضطرابات النظم",
               "en": "Arrhythmia",
               "icon": "ecg",
-              "src": {
-                "ch": "ecg",
-                "grp": "arrhythmia"
-              }
+              "kids": [
+                {
+                  "id": "ecg-svt",
+                  "ar": "فوق البطين: AF وflutter وSVT",
+                  "en": "Supraventricular rhythms",
+                  "icon": "ecg",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "svt"
+                  }
+                },
+                {
+                  "id": "ecg-avb",
+                  "ar": "الـ AV block",
+                  "en": "AV block",
+                  "icon": "ecg",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "avb"
+                  }
+                },
+                {
+                  "id": "ecg-vent",
+                  "ar": "البطيني والـ wide complex",
+                  "en": "Ventricular and wide complex",
+                  "icon": "ecg",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "vent"
+                  }
+                }
+              ]
             }
           ]
         },
