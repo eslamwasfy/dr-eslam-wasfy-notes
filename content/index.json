@@ -88,9 +88,48 @@
           "ar": "الجايدلاين",
           "en": "Guidelines",
           "icon": "book",
-          "src": {
-            "ch": "cardio"
-          }
+          "kids": [
+            {
+              "id": "gl-map",
+              "ar": "خريطة الجايدلاين والسنين",
+              "en": "Guidelines map",
+              "icon": "book",
+              "src": {
+                "ch": "cardio",
+                "grp": "map"
+              }
+            },
+            {
+              "id": "gl-hf",
+              "ar": "ضعف القلب 2026",
+              "en": "Heart failure (ESC)",
+              "icon": "heart",
+              "src": {
+                "ch": "cardio",
+                "grp": "hf"
+              }
+            },
+            {
+              "id": "gl-arr",
+              "ar": "اضطرابات النظم",
+              "en": "Arrhythmias",
+              "icon": "ecg",
+              "src": {
+                "ch": "cardio",
+                "grp": "arrhythmia"
+              }
+            },
+            {
+              "id": "gl-pulm",
+              "ar": "الدورة الدموية الرئوية",
+              "en": "Pulmonary circulation",
+              "icon": "lungs",
+              "src": {
+                "ch": "cardio",
+                "grp": "pulm"
+              }
+            }
+          ]
         },
         {
           "id": "echo",
