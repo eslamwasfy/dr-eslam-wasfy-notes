@@ -1,10 +1,174 @@
 {
-  "sections": [
-    { "id": "mrcp", "en": "MRCP", "ar": "الـ MRCP", "icon": "thyroid", "chapters": ["endo"] },
-    { "id": "cardio", "en": "Cardiology", "ar": "القلب (Cardiology)", "icon": "heart", "chapters": ["cardio"] }
-  ],
-  "chapters": [
-    { "id": "endo", "file": "content/endo.json", "en": "Endocrinology", "ar": "الغدد الصماء", "icon": "thyroid" },
-    { "id": "cardio", "file": "content/cardio.json", "en": "Cardiology guidelines", "ar": "جايدلاين القلب", "icon": "heart" }
-  ]
+ "sections": [
+  {
+   "id": "mrcp",
+   "en": "MRCP",
+   "ar": "الـ MRCP",
+   "icon": "mrcp",
+   "chapters": [
+    "mcardio",
+    "chest",
+    "gastro",
+    "renal",
+    "neuro",
+    "haem",
+    "onc",
+    "rheum",
+    "id",
+    "derm",
+    "psych",
+    "pharm",
+    "genetics",
+    "immuno",
+    "stats",
+    "endo",
+    "ophth",
+    "cellbio"
+   ]
+  },
+  {
+   "id": "cardio",
+   "en": "Cardiology",
+   "ar": "القلب (Cardiology)",
+   "icon": "guide",
+   "chapters": [
+    "cardio"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "mcardio",
+   "en": "Cardiology",
+   "ar": "القلب",
+   "icon": "heart",
+   "soon": true
+  },
+  {
+   "id": "chest",
+   "en": "Respiratory medicine",
+   "ar": "الصدر",
+   "icon": "chest",
+   "soon": true
+  },
+  {
+   "id": "gastro",
+   "en": "Gastroenterology and hepatology",
+   "ar": "الجهاز الهضمي والكبد",
+   "icon": "gastro",
+   "soon": true
+  },
+  {
+   "id": "renal",
+   "en": "Nephrology",
+   "ar": "الكلى",
+   "icon": "renal",
+   "soon": true
+  },
+  {
+   "id": "neuro",
+   "en": "Neurology",
+   "ar": "المخ والأعصاب",
+   "icon": "neuro",
+   "soon": true
+  },
+  {
+   "id": "haem",
+   "en": "Haematology",
+   "ar": "أمراض الدم",
+   "icon": "haem",
+   "soon": true
+  },
+  {
+   "id": "onc",
+   "en": "Oncology",
+   "ar": "الأورام",
+   "icon": "onc",
+   "soon": true
+  },
+  {
+   "id": "rheum",
+   "en": "Rheumatology",
+   "ar": "الروماتيزم والمفاصل",
+   "icon": "rheum",
+   "soon": true
+  },
+  {
+   "id": "id",
+   "en": "Infectious diseases",
+   "ar": "الأمراض المعدية",
+   "icon": "id",
+   "soon": true
+  },
+  {
+   "id": "derm",
+   "en": "Dermatology",
+   "ar": "الجلدية",
+   "icon": "derm",
+   "soon": true
+  },
+  {
+   "id": "psych",
+   "en": "Psychiatry",
+   "ar": "الطب النفسي",
+   "icon": "psych",
+   "soon": true
+  },
+  {
+   "id": "pharm",
+   "en": "Clinical pharmacology",
+   "ar": "علم الأدوية",
+   "icon": "pharm",
+   "soon": true
+  },
+  {
+   "id": "genetics",
+   "en": "Genetics",
+   "ar": "الوراثة",
+   "icon": "genetics",
+   "soon": true
+  },
+  {
+   "id": "immuno",
+   "en": "Immunology",
+   "ar": "المناعة",
+   "icon": "immuno",
+   "soon": true
+  },
+  {
+   "id": "stats",
+   "en": "Statistics and evidence",
+   "ar": "الإحصاء",
+   "icon": "stats",
+   "soon": true
+  },
+  {
+   "id": "endo",
+   "file": "content/endo.json",
+   "en": "Endocrinology",
+   "ar": "الغدد الصماء",
+   "icon": "thyroid"
+  },
+  {
+   "id": "ophth",
+   "en": "Ophthalmology",
+   "ar": "العيون",
+   "icon": "ophth",
+   "soon": true
+  },
+  {
+   "id": "cellbio",
+   "en": "Cell biology",
+   "ar": "بيولوجيا الخلية",
+   "icon": "cellbio",
+   "soon": true
+  },
+  {
+   "id": "cardio",
+   "file": "content/cardio.json",
+   "en": "Cardiology guidelines",
+   "ar": "جايدلاين القلب",
+   "icon": "heart"
+  }
+ ]
 }

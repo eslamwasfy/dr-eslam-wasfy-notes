@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dr Eslam Wasfy Notes</title>
 <meta name="description" content="مذاكرة د. إسلام وصفي: MRCP والقلب، شرح بالمصري وأسئلة زي الامتحان.">
-<meta name="theme-color" content="#7d1d3f">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,13 +26,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script>try{const r=document.documentElement,g=k=>localStorage.getItem(k);let t=g('mrcp-theme');if(t==='dark')t='green';if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='green';r.dataset.theme=t||'light';r.dataset.font=g('mrcp-font')||'amiri';r.dataset.size=g('mrcp-size')||'m';if(g('mrcp-lang')==='en'){r.lang='en';r.dir='ltr'}}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{const r=document.documentElement,g=k=>localStorage.getItem(k);let t=g('mrcp-theme');if(t==='dark'||t==='green'||t==='black')t='night';if(['light','paper','night'].indexOf(t)<0)t='light';r.dataset.theme=t;r.dataset.font=g('mrcp-font')||'sch';r.dataset.size=g('mrcp-size')||'m';if(g('mrcp-lang')==='en'){r.lang='en';r.dir='ltr'}}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
-:root,[data-theme=light]{color-scheme:light;--bg:#fbf9fa;--card:#fff;--ink:#1c1518;--mute:#6c6267;--line:#ecdfe4;--br:#7d1d3f;--brink:#fff;--soft:#f6eaef;--acc:#b8860b;--hl:#ffe27a;--hlink:#1c1518;--ok:#14704a;--okbg:#e4f3eb;--bad:#ad2a22;--badbg:#fbe9e6;--top:#7d1d3f;--topink:#fff}
-[data-theme=green]{color-scheme:dark;--bg:#0c231c;--card:#12302a;--ink:#f3ecd9;--mute:#b4c2b6;--line:#21473d;--br:#d8b45f;--brink:#10261f;--soft:#183b33;--acc:#d8b45f;--hl:#8a6d1d;--hlink:#fff6dd;--ok:#7fdcae;--okbg:#13392b;--bad:#ffa59b;--badbg:#3a1f1c;--top:#081a15;--topink:#f3ecd9}
-[data-theme=black]{color-scheme:dark;--bg:#0f0e10;--card:#1a181c;--ink:#f1ebee;--mute:#aaa1a6;--line:#2f2a30;--br:#e7a4bb;--brink:#1a0d13;--soft:#26212a;--acc:#e7a4bb;--hl:#6f5c12;--hlink:#fff6dd;--ok:#7fdcae;--okbg:#132a20;--bad:#ff9d93;--badbg:#341816;--top:#000;--topink:#f1ebee}
+
+:root,[data-theme=light]{color-scheme:light;--bg:#f6f4f1;--card:#fff;--ink:#231a1d;--mute:#6a6165;--line:#e7dfe1;--br:#9b1c33;--brd:#6e1324;--brink:#fff;--soft:#f5ecee;--acc:#9a7432;--hl:#f7e6b2;--hlink:#231a1d;--ok:#2d7a59;--okbg:#e7f3ed;--bad:#b0372c;--badbg:#fcedeb;--top:#fff;--topink:#231a1d}
+[data-theme=paper]{color-scheme:light;--bg:#f3ebde;--card:#fbf7ef;--ink:#2b2219;--mute:#73675a;--line:#e2d5c1;--br:#8c2c2c;--brd:#5f1d1d;--brink:#fff;--soft:#efe4d2;--acc:#93702f;--hl:#efdaa0;--hlink:#2b2219;--ok:#3b7350;--okbg:#e5efe2;--bad:#a83a2e;--badbg:#f7e6df;--top:#fbf7ef;--topink:#2b2219}
+[data-theme=night]{color-scheme:dark;--bg:#151b25;--card:#1d2532;--ink:#ebe7e2;--mute:#a5abb5;--line:#2d3849;--br:#e7909d;--brd:#a85967;--brink:#1a1216;--soft:#253144;--acc:#d6b56f;--hl:#5d4b1e;--hlink:#fff4d8;--ok:#82d3ab;--okbg:#18342a;--bad:#ff9e94;--badbg:#3a2121;--top:#1d2532;--topink:#ebe7e2}
 [data-font=amiri]{--af:"Amiri"}[data-font=amiriq]{--af:"Amiri Quran","Amiri"}[data-font=sch]{--af:"Scheherazade New"}[data-font=naskh]{--af:"Noto Naskh Arabic"}[data-font=cairo]{--af:"Cairo"}
-[data-size=s]{--fs:17px}[data-size=m]{--fs:19px}[data-size=l]{--fs:21.5px}
+[data-size=s]{--fs:18px}[data-size=m]{--fs:20px}[data-size=l]{--fs:22.5px}[data-size=xl]{--fs:25px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs,19px)/2 "Inter",var(--af,"Amiri"),serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 [data-font=cairo] body,[data-font=naskh] body{line-height:1.85}
@@ -59,9 +60,9 @@ b{font-weight:700}
 <header class="top"><div>
 <button class="tb back" id="bk" hidden aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span id="bkt">رجوع</span></button>
 <a class="tb" id="hm" href="#home" hidden aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
-<a class="ttl" href="#home">Dr Eslam Wasfy Notes</a>
-<button class="tb" id="lg">English</button>
-<button class="tb" id="mk"><span id="mkt">أخطائي</span><span class="n" id="mkn" hidden></span></button>
+<a class="ttl" href="#home"><img src="logo-heart.png" alt="" width="36" height="31"><span>Dr Eslam Wasfy Notes</span></a>
+<button class="tb" id="lg" title="English"><span id="lgt">EN</span></button>
+<button class="tb" id="mk" aria-label="أخطائي" title="أخطائي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="m10 8 4 4M14 8l-4 4"/></svg><span id="mkt" class="vh">أخطائي</span><span class="n" id="mkn" hidden></span></button>
 <button class="tb" id="st" aria-label="الإعدادات" title="الإعدادات"><svg class="gear" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </div></header>
 
@@ -163,9 +164,9 @@ html details.acc .an{background:var(--brink);color:var(--br)}
 html details.acc .at small{color:var(--brink);opacity:.8}
 html details.acc .chev{border-color:var(--brink)}
 html details.acc>summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-:root,[data-theme=light]{--box:#f8eef2;--boxline:#dcc3cd;--thbg:#ecd6df;--zebra:#fcf7f9;--info:#1f5fa8;--lnk:#6b3fa0}
-[data-theme=green]{--box:#1f4d42;--boxline:#36695c;--thbg:#2b5c4f;--zebra:#183f36;--info:#8cc4ff;--lnk:#cdb0ff}
-[data-theme=black]{--box:#28232c;--boxline:#443b48;--thbg:#382d3e;--zebra:#211d24;--info:#8cc4ff;--lnk:#cdb0ff}
+:root,[data-theme=light]{--box:#faf5f6;--boxline:#e6d6db;--thbg:#f1e3e7;--zebra:#fcf9fa;--info:#2b62a8;--lnk:#6b47a3;--ask:#2b62a8;--askbg:#eef4fb;--askln:#cddcf0;--tw:#9c5f0e;--twbg:#fcf5e8;--twln:#eed9b3;--tp:#b0342a;--tpbg:#fcf0ee;--tpln:#efcdc8;--ikink:#fff}
+[data-theme=paper]{--box:#f7efe2;--boxline:#e0d0b8;--thbg:#ecdfc9;--zebra:#f9f3e9;--info:#2f5f96;--lnk:#664a96;--ask:#2f5f96;--askbg:#edf0f2;--askln:#cfd8e0;--tw:#96600f;--twbg:#f8eed9;--twln:#e8d3a9;--tp:#a8352b;--tpbg:#f8e8e2;--tpln:#e8c9bf;--ikink:#fff}
+[data-theme=night]{--box:#212b3a;--boxline:#344257;--thbg:#2a3648;--zebra:#1f2836;--info:#8cbaf2;--lnk:#c4aef0;--ask:#86b4ef;--askbg:#1c2a3f;--askln:#2f4567;--tw:#e3b265;--twbg:#30291b;--twln:#54442a;--tp:#ff998e;--tpbg:#382122;--tpln:#5b3333;--ikink:#151b25}
 html .note{background:var(--box);border:1px solid var(--boxline);border-inline-start:6px solid var(--br);box-shadow:0 2px 6px rgba(0,0,0,.12)}
 html .note.star{border-inline-start-color:var(--acc)}html .note.trap,html .note.warn{border-inline-start-color:var(--bad)}
 html .note.new{border-inline-start-color:var(--ok)}html .note.add{border-inline-start-color:var(--info)}html .note.add .lb2{background:var(--info);color:var(--brink)}
@@ -229,6 +230,117 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 .seg button.on{border-color:var(--br);background:var(--soft);font-weight:700}
 .sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:1px solid var(--line)}
 </style>
+<style>
+/* ===== v2 look: calm colours, raised buttons, one icon style ===== */
+:root{--r:18px;--sh:0 1px 2px rgba(40,20,28,.06),0 6px 16px -8px rgba(40,20,28,.22)}
+[data-theme=night]{--sh:0 1px 2px rgba(0,0,0,.35),0 8px 18px -10px rgba(0,0,0,.7)}
+body{line-height:1.95}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.top{box-shadow:0 1px 0 var(--line),0 6px 14px -10px rgba(0,0,0,.3)}
+.top div{gap:8px;padding:8px 10px}
+.top .ttl{display:flex;align-items:center;gap:9px;color:var(--br);font:700 17px/1.2 "Inter",var(--af);padding:6px 2px}
+.top .ttl img{width:38px;height:auto;flex:none;background:#fff;border-radius:11px;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.top .ttl span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.top.sub .ttl span{display:none}}
+.tb{background:var(--card);color:var(--br);border:1.5px solid var(--line);box-shadow:0 3px 0 var(--line);border-radius:13px;min-width:46px;height:46px;transition:transform .08s,box-shadow .08s}
+.tb:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+.tb svg{width:22px;height:22px;stroke-width:2}
+.tb .n{position:absolute;top:-7px;inset-inline-end:-7px;background:var(--bad);color:#fff;box-shadow:0 0 0 2px var(--top)}
+#mk svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#lgt{font:700 15px/1 "Inter",var(--af)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:760px){#mkt{position:static;width:auto;height:auto;clip:auto}}
+.btn{border-radius:16px;box-shadow:0 4px 0 var(--brd),0 10px 18px -12px rgba(0,0,0,.5);transition:transform .08s,box-shadow .08s;margin-bottom:4px}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--brd)}
+.btn.alt{background:var(--card);color:var(--br);border:1.5px solid var(--line);box-shadow:0 4px 0 var(--line),0 10px 18px -14px rgba(0,0,0,.4)}
+.btn.alt:active{box-shadow:0 0 0 var(--line)}
+.btn .i{width:26px;height:26px;flex:none;stroke-width:1.9}
+.btn span{text-align:center}
+.ico{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--soft);color:var(--br);box-shadow:inset 0 0 0 1px var(--line)}
+.ico .i{width:31px;height:31px}
+.hero{padding:12px 0 4px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.logo{width:96px;height:auto;flex:none;background:#fff;border-radius:26px;padding:10px;box-shadow:var(--sh)}
+.hero h1{font-size:clamp(24px,6.4vw,36px);line-height:1.3}
+.hero p{margin:6px 0 0;line-height:1.8}
+.inst{margin-top:12px}
+.stat{box-shadow:var(--sh);border-radius:var(--r);padding:12px 8px}
+.sectabs{gap:10px;margin:22px 0 6px;padding:2px 2px 6px}
+.stab{padding:11px 18px;border:1.5px solid var(--line);box-shadow:0 3px 0 var(--line);font-size:1.02em;color:var(--br)}
+.stab .i{width:24px;height:24px}
+.stab.on{box-shadow:0 3px 0 var(--brd)}
+.stab:active{transform:translateY(3px);box-shadow:none}
+h2.sec{font-size:1.25em;display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+h2.sec .ico{width:46px;height:46px;border-radius:15px}h2.sec .ico .i{width:27px;height:27px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cnt{font:600 .74em/1.9 "Inter",var(--af);color:var(--mute);background:var(--soft);border-radius:9px;padding:0 10px;white-space:nowrap}
+.chs{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}
+.ch{position:relative;display:grid;gap:6px;align-content:start;text-align:start;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-bottom-width:4px;border-radius:20px;padding:14px;box-shadow:var(--sh);transition:transform .08s}
+.ch:active{transform:translateY(3px)}
+.ch .ico{margin-bottom:2px}
+.ch h3{font-size:1em;line-height:1.5}
+.ch .muted.en{font-size:.74em;line-height:1.5}
+.ch .bar{margin-top:4px}
+.ch.soon{opacity:1;cursor:pointer;background:transparent;border-style:dashed;border-bottom-width:1.5px;box-shadow:none}
+.ch.soon .ico{background:transparent;color:var(--mute)}
+.ch.soon h3{color:var(--mute)}
+.ch .sbdg{position:absolute;top:10px;inset-inline-end:10px;display:flex;align-items:center;gap:4px;font:700 11.5px/1.9 "Inter",var(--af);border-radius:9px;padding:0 8px;background:var(--soft);color:var(--mute)}
+.ch .sbdg .i{width:14px;height:14px;stroke-width:2.2}
+.ch .rdy{background:var(--okbg);color:var(--ok)}
+.crumb{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.chh{display:flex;align-items:center;gap:14px;margin:4px 0 6px}
+.row{box-shadow:var(--sh);border:1.5px solid var(--line);border-bottom-width:4px;border-radius:18px;transition:transform .08s}
+.row:active{transform:translateY(3px)}
+.row::after{content:"";flex:none;width:10px;height:10px;border-inline-end:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);margin-inline-start:4px}
+[dir=ltr] .row::after{transform:rotate(-45deg)}
+.row .n{background:var(--br);color:var(--brink)}
+.row.pend .n{background:var(--soft);color:var(--br)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:11px 10px;border-radius:15px;background:var(--card);color:var(--br);border:1.5px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.tabs a .i{width:23px;height:23px;flex:none}
+.tabs a.on{background:var(--br);color:var(--brink);border-color:var(--br);box-shadow:0 4px 0 var(--brd)}
+.tabs a:active{transform:translateY(4px);box-shadow:none}
+.card,.blk,.stem,details.acc{box-shadow:var(--sh)}
+.opt,.qc,.seg button{box-shadow:0 3px 0 var(--line)}
+.opt:not([disabled]):active,.qc:active,.seg button:active{transform:translateY(3px);box-shadow:none}
+.acctl{gap:12px}
+/* question ideas */
+.ifl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.if{min-height:42px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 15px;font:700 .9em/1.6 "Inter",var(--af);box-shadow:0 3px 0 var(--line)}
+.if b{font-weight:700;opacity:.7;margin-inline-start:4px}
+.if:active{transform:translateY(3px);box-shadow:none}
+.if.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.if.ask{color:var(--ask)}.if.twist{color:var(--tw)}.if.trap{color:var(--tp)}
+.if.ask.on{background:var(--ask);border-color:var(--ask);color:var(--ikink)}
+.if.twist.on{background:var(--tw);border-color:var(--tw);color:var(--ikink)}
+.if.trap.on{background:var(--tp);border-color:var(--tp);color:var(--ikink)}
+.idl{border:1px solid;border-inline-start-width:6px;border-radius:15px;padding:10px 14px;margin:10px 0;box-shadow:0 2px 6px -3px rgba(0,0,0,.18)}
+.idl.ask{background:var(--askbg);border-color:var(--askln);border-inline-start-color:var(--ask)}
+.idl.twist{background:var(--twbg);border-color:var(--twln);border-inline-start-color:var(--tw)}
+.idl.trap{background:var(--tpbg);border-color:var(--tpln);border-inline-start-color:var(--tp)}
+.ik{display:inline-flex;align-items:center;gap:5px;font:700 .78em/1.9 "Inter",var(--af);border-radius:9px;padding:0 10px;color:var(--ikink)}
+.ik .i{width:15px;height:15px;stroke-width:2.2}
+.ask .ik{background:var(--ask)}.twist .ik{background:var(--tw)}.trap .ik{background:var(--tp)}
+.ix{margin:4px 0 0;line-height:2}
+.iq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.iq a{font:600 .8em/2 "Inter",var(--af);padding:0 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 2px 0 var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.84em;color:var(--mute);margin:6px 0}
+/* sources */
+.s-lec{--sc:#7a4bb0}.s-pm{--sc:#2b62a8}.s-pt{--sc:#1d7670}.s-oe{--sc:#3b7a2e}.s-rc{--sc:#9c5f0e}.s-ot{--sc:#6a6165}
+[data-theme=night] .s-lec{--sc:#b89be6}[data-theme=night] .s-pm{--sc:#86b4ef}[data-theme=night] .s-pt{--sc:#72cfc6}[data-theme=night] .s-oe{--sc:#9bd38a}[data-theme=night] .s-rc{--sc:#e3b265}[data-theme=night] .s-ot{--sc:#a5abb5}
+.sb{display:inline-block;font:600 12px/1.9 "Inter",var(--af);border-radius:8px;padding:0 9px;margin:4px 0 0;margin-inline-end:6px;background:var(--soft);color:var(--ink);border-inline-start:4px solid var(--sc,var(--mute))}
+.sfl .if[class*=s-]{color:var(--sc)}
+.sfl .if.on[class*=s-]{background:var(--sc);border-color:var(--sc);color:var(--ikink)}
+/* sheets */
+.panel{border-radius:26px 26px 0 0;padding-top:22px}
+.panel h2{display:flex;align-items:center;gap:8px}
+.ist{background:var(--soft);border-radius:16px;padding:8px 14px 4px;margin:12px 0}
+.ist h3{display:flex;align-items:center;gap:8px;margin:6px 0 2px;color:var(--br)}
+.ist h3 .i{width:22px;height:22px}
+.ist ol{margin:4px 0 8px;padding-inline-start:24px}.ist li{margin:6px 0;line-height:1.85}
+.gap .btn{margin-bottom:0}
+
+</style>
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>
 
@@ -281,10 +393,67 @@ const T={
   OK:['Well done, doctor','Excellent','Correct, keep going','Spot on','That is how a strong doctor answers','Great, you are on track'],
   BAD:['No problem: this one is saved in your mistakes','Better to miss it here than in the exam','Read the explanation and it will stick','Now this trap will not catch you again']}
 };
+Object.assign(T.ar,{tLight:'نهاري، أبيض هادي',tPaper:'ورقي، لون الكتاب',tNight:'ليلي هادي',fSch:'شهرزاد، أقرب حاجة للـ Traditional Arabic',sXL:'كبير جدًا',
+  install:'ثبّت البرنامج على جهازك',installS:'يفتح زي أي أبليكيشن، ومن غير نت بعد أول مرة',instT:'تثبيت البرنامج',oneTap:'ثبّت بضغطة واحدة',
+  manualHint:'لو زرار التثبيت مش ظاهر، ثبّته بإيدك بالخطوات دي حسب جهازك:',already:'البرنامج متثبت ومفتوح كأبليكيشن دلوقتي.',installed:'البرنامج اتثبت، هتلاقي أيقونة القلب على جهازك',
+  andT:'أندرويد (Chrome)',andS:['افتح الموقع في Chrome.','دوس على النقط التلاتة ⋮ اللي فوق.','اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','دوس «تثبيت»، وهتلاقي أيقونة القلب على الشاشة.'],
+  iosT:'آيفون وآيباد (Safari)',iosS:['افتح الموقع في Safari نفسه، مش من جوه أبليكيشن تاني.','دوس على زرار المشاركة (المربع اللي طالع منه سهم).','انزل واختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).','دوس «إضافة» فوق.'],
+  winT:'ويندوز (Edge أو Chrome)',winS:['افتح الموقع في Edge أو Chrome.','دوس على أيقونة التثبيت في آخر شريط العنوان، أو من القايمة ⋯ اختار «التطبيقات» وبعدين «تثبيت الموقع كتطبيق».','دوس «تثبيت».','البرنامج هيظهر في قايمة Start (ابدأ) زي أي برنامج، وتقدر تثبّته في الـ taskbar.'],
+  soon:'قريبًا',ready:'جاهز',soonT:'الفرع ده لسه بيتجهز، هيظهر هنا أول ما يخلص',branches:'فرع',readyN:'جاهز',
+  tabI:'أفكار الأسئلة',kAsk:'بيتسأل كده',kTwist:'ساعات يغيّر',kTrap:'الفخ',all:'الكل',
+  ideasP:'كل فكرة بيسأل فيها الامتحان في الموضوع ده، في سطور قصيرة ملوّنة. اقراها قبل الأسئلة أو بدالها لو وقتك ضيق، ودوس على رقم السؤال تروحله على طول.',
+  goQs:'يلا على الأسئلة',readIdeas:'اقرا أفكار الأسئلة الأول',lec:'المحاضرة',bySrcH:'مجموعات الأسئلة',bySrcF:'اختار المصدر'});
+Object.assign(T.en,{tLight:'Day, soft white',tPaper:'Paper, book colour',tNight:'Night, calm',fSch:'Scheherazade (closest to Traditional Arabic)',sXL:'Largest',
+  install:'Install the app on your device',installS:'Opens like any app, and works offline after the first visit',instT:'Install the app',oneTap:'Install with one tap',
+  manualHint:'If the install button does not show, install it by hand with these steps for your device:',already:'The app is installed and open as an app now.',installed:'Installed: look for the heart icon on your device',
+  andT:'Android (Chrome)',andS:['Open the site in Chrome.','Tap the three dots ⋮ at the top.','Choose "Install app" or "Add to Home screen".','Tap "Install": the heart icon appears on your home screen.'],
+  iosT:'iPhone and iPad (Safari)',iosS:['Open the site in Safari itself, not inside another app.','Tap the Share button (the square with an arrow).','Scroll down and choose "Add to Home Screen".','Tap "Add" at the top.'],
+  winT:'Windows (Edge or Chrome)',winS:['Open the site in Edge or Chrome.','Click the install icon at the end of the address bar, or open the ⋯ menu, then Apps, then "Install this site as an app".','Click "Install".','The app appears in the Start menu like any program, and you can pin it to the taskbar.'],
+  soon:'Coming soon',ready:'Ready',soonT:'This branch is still being prepared. It will appear here when ready.',branches:'branches',readyN:'ready',
+  tabI:'Question ideas',kAsk:'How it is asked',kTwist:'The twist',kTrap:'The trap',all:'All',
+  ideasP:'Every idea the exam tests in this topic, in short coloured lines. Read them before the questions, or instead of them when time is short, and tap a question number to jump to it.',
+  goQs:'Go to the questions',readIdeas:'Read the question ideas first',lec:'Lecture',bySrcH:'Question sets',bySrcF:'Choose a source'});
+
 const t=k=>T[LANG][k];
 const L=(o,f)=>LANG==='en'&&o[f+'_en']!=null?o[f+'_en']:o[f];
-const ICONS={thyroid:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 8v14"/><path d="M32 30c-4-10-20-14-22 2-1 9 5 18 13 18 6 0 9-5 9-11 0 6 3 11 9 11 8 0 14-9 13-18-2-16-18-12-22-2z"/><path d="M26 22h12"/></svg>'};
-ICONS.heart='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54S8 40 8 23c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 17-24 31-24 31z"/><path d="M14 31h10l4-8 6 16 4-8h12"/></svg>';
+const SV=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const ICONS={
+ heart:SV('<path d="M12 20s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/><path d="M6.3 12.5h2.9l1.4-2.4 2 4.8 1.5-2.4h3.6"/>'),
+ chest:SV('<path d="M12 3.5V11"/><path d="M12 9.5c-.8 1.1-1.8 1.8-3 2.1M12 9.5c.8 1.1 1.8 1.8 3 2.1"/><path d="M9.6 7.2C6.9 7.6 4.5 11.4 4.5 16c0 2.2 1 3.5 2.6 3.5 2.1 0 3.4-1.7 3.4-4.1V8.4c0-.7-.4-1.3-.9-1.2z"/><path d="M14.4 7.2c2.7.4 5.1 4.2 5.1 8.8 0 2.2-1 3.5-2.6 3.5-2.1 0-3.4-1.7-3.4-4.1V8.4c0-.7.4-1.3.9-1.2z"/>'),
+ gastro:SV('<path d="M9 3v3.2A2.8 2.8 0 0 0 11.8 9h1.4a5.3 5.3 0 0 1 5.3 5.3v.4a5.3 5.3 0 0 1-5.3 5.3H9.6A4.6 4.6 0 0 1 5 15.4v-.2a2.6 2.6 0 0 1 4.6-1.7"/><path d="M15 3v2"/>'),
+ renal:SV('<path d="M15.3 4C11.9 4 9 6.9 9 10.2c0 .9.6 1.5 1.4 1.7a2 2 0 0 1 0 3.9c-.8.2-1.4.8-1.4 1.6 0 1.5 1.7 2.6 4.1 2.6 3.9 0 6.4-3.9 6.4-8.4C19.5 7.4 17.9 4 15.3 4z"/><path d="M9.6 13.9H7a2 2 0 0 0-2 2V20.5"/>'),
+ neuro:SV('<path d="M9.5 4.5A2.5 2.5 0 0 0 7 7a3 3 0 0 0-2.5 3c0 .9.4 1.7 1 2.3A3 3 0 0 0 7 17.5a2.5 2.5 0 0 0 5 0V6.5a2 2 0 0 0-2.5-2z"/><path d="M14.5 4.5A2.5 2.5 0 0 1 17 7a3 3 0 0 1 2.5 3c0 .9-.4 1.7-1 2.3a3 3 0 0 1-1.5 5.2 2.5 2.5 0 0 1-5 0V6.5a2 2 0 0 1 2.5-2z"/><path d="M8.5 10.5h1.5M14 13.5h1.5"/>'),
+ haem:SV('<path d="M12 3.5s-6 6.4-6 10.6a6 6 0 0 0 12 0c0-4.2-6-10.6-6-10.6z"/><path d="M9.3 14.5a2.7 2.7 0 0 0 2.7 2.7"/>'),
+ onc:SV('<path d="M12 3a3.3 3.3 0 0 0-3.3 3.3c0 2.4 2.3 5.3 3.3 6.8 1-1.5 3.3-4.4 3.3-6.8A3.3 3.3 0 0 0 12 3z"/><path d="M10.2 11 6.5 19.5l2.7-.7 1.6 2.2 2.6-5.6"/><path d="M13.8 11l3.7 8.5-2.7-.7-1.6 2.2-2.4-5.3"/>'),
+ rheum:SV('<path d="M17 10c.7-.7 1.7 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .8.7 1.8 0 2.5l-7 7c-.7.7-1.7 0-2.5 0a2.5 2.5 0 0 0 0 5c.3 0 .5.2.5.5a2.5 2.5 0 1 0 5 0c0-.8-.7-1.8 0-2.5z"/>'),
+ id:SV('<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/><circle cx="10.4" cy="11" r=".6"/><circle cx="13.6" cy="13.2" r=".6"/>'),
+ derm:SV('<path d="M3 9c3 0 3-1.6 6-1.6S12 9 15 9s3-1.6 6-1.6"/><path d="M3 14h18M3 19h18"/><path d="M9 7.4 8.2 3M15 9l.9-4.5"/><circle cx="12" cy="16.5" r="1"/>'),
+ psych:SV('<path d="M14.5 20.5V17h2a2 2 0 0 0 2-2v-2l1.6-.7-1.7-3A7 7 0 1 0 7.5 15.8v4.7"/><path d="M10.3 8.8a1.9 1.9 0 1 1 2.7 1.7c-.7.3-1 .9-1 1.5"/><path d="M12 14.2v.1"/>'),
+ pharm:SV('<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/>'),
+ genetics:SV('<path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9"/><path d="M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9"/><path d="M8.6 6h6.8M8.6 18h6.8M10 9.6h4M10 14.4h4"/>'),
+ immuno:SV('<path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M12 16.5V12M12 12 9.5 8.8M12 12l2.5-3.2"/>'),
+ stats:SV('<path d="M4 20h16"/><rect x="5.5" y="11" width="3.2" height="7" rx="1"/><rect x="10.4" y="6" width="3.2" height="12" rx="1"/><rect x="15.3" y="13" width="3.2" height="5" rx="1"/>'),
+ thyroid:SV('<path d="M12 4.5V8"/><path d="M12 10c-1.5-3.5-7.2-4.6-7.2 1 0 3.6 2.1 7.2 4.6 7.2 1.6 0 2.6-1.4 2.6-3.6 0 2.2 1 3.6 2.6 3.6 2.5 0 4.6-3.6 4.6-7.2 0-5.6-5.7-4.5-7.2-1z"/><path d="M9.8 8.8h4.4"/>'),
+ ophth:SV('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 10.5a1.5 1.5 0 0 1 1.5 1.5"/>'),
+ cellbio:SV('<circle cx="12" cy="12" r="8.5"/><circle cx="11" cy="11" r="3"/><circle cx="16.2" cy="15.2" r="1"/><circle cx="7.6" cy="15.6" r=".8"/><path d="M14.8 7.2c1 .3 1.8 1.1 2.1 2.1"/>'),
+ mrcp:SV('<path d="M5.5 3.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M4 3.5h3M13 3.5h3"/><path d="M10 13v1.5a5 5 0 0 0 10 0V12.5"/><circle cx="20" cy="10.5" r="2"/>'),
+ guide:SV('<path d="M7 3.5h8l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M15 3.5v4h4"/><path d="M12 17.5s-3.5-2.1-3.5-4.7a1.8 1.8 0 0 1 3.5-.6 1.8 1.8 0 0 1 3.5.6c0 2.6-3.5 4.7-3.5 4.7z"/>'),
+ quick:SV('<path d="M13 3 5 13.5h6L10 21l9-11h-6z"/>'),
+ book:SV('<path d="M12 7v13.5"/><path d="M3 17.5V4.5A1 1 0 0 1 4 3.5h4.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 3.5-3.5H20a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-5.5A2.5 2.5 0 0 0 12 21a2.5 2.5 0 0 0-2.5-2.5H4a1 1 0 0 1-1-1z"/>'),
+ idea:SV('<path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>'),
+ qs:SV('<path d="M10.5 6H20M10.5 12H20M10.5 18H20"/><path d="m3.5 6 1.5 1.5L7.7 4.8M3.5 12l1.5 1.5 2.7-2.7M3.5 18l1.5 1.5 2.7-2.7"/>'),
+ install:SV('<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>'),
+ phone:SV('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'),
+ desktop:SV('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/>'),
+ soon:SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+ check:SV('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+ ask:SV('<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .9-1 1.5v.6M12 16.6v.1"/>'),
+ twist:SV('<path d="M4 9h12.5l-3-3M20 15H7.5l3 3"/>'),
+ trap:SV('<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.1"/>')
+};
+ICONS.cardio=ICONS.heart;ICONS.endo=ICONS.thyroid;
+const ico=k=>`<span class="ico">${ICONS[k]||ICONS.book}</span>`;
+
 const BACKSVG='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 
 let IDX=null, CH={}, Q={};
@@ -321,27 +490,44 @@ async function initDB(){
 
 /* header */
 function paintHeader(){
-  $('#lg').textContent=t('lang');$('#mkt').textContent=t('mist');$('#bkt').textContent=t('back');$('#bk').setAttribute('aria-label',t('back'));$('#st').setAttribute('aria-label',t('settings'));
+  $('#lgt').textContent=LANG==='en'?'ع':'EN';$('#lg').title=t('lang');$('#mkt').textContent=t('mist');$('#mk').setAttribute('aria-label',t('mist'));$('#mk').title=t('mist');$('#hm').title=t('home');$('#bkt').textContent=t('back');$('#bk').setAttribute('aria-label',t('back'));$('#st').setAttribute('aria-label',t('settings'));
 }
-let depth=0;
-$('#bk').onclick=()=>{if(depth>0){depth-=2;history.back()}else location.hash=parentOf(location.hash.slice(1))};
+const NAV=[location.hash||'#home'];
+$('#bk').onclick=()=>{if(NAV.length>1)history.back();else{const h='#'+parentOf(location.hash.slice(1));NAV[0]=h;location.replace(h)}};
+function showSheet(html){$('#panel').innerHTML=html;if($('#sheet').hidden){$('#sheet').hidden=false;try{history.pushState({sheet:1},'')}catch(e){}}}
+function closeSheet(nav){if($('#sheet').hidden)return;$('#sheet').hidden=true;if(!nav&&history.state&&history.state.sheet)history.back()}
+addEventListener('popstate',()=>{$('#sheet').hidden=true});
 $('#mk').onclick=()=>{location.hash='mistakes'};
 $('#lg').onclick=()=>{LANG=LANG==='en'?'ar':'en';try{localStorage.setItem('mrcp-lang',LANG)}catch(e){};R.lang=LANG;R.dir=LANG==='en'?'ltr':'rtl';paintHeader();QZ?qRender():route()};
 function setPref(k,v){R.dataset[k]=v;try{localStorage.setItem('mrcp-'+k,v)}catch(e){};openSettings()}
 function openSettings(){
   const seg=(k,opts)=>`<div class="seg">${opts.map(([v,lab,st])=>`<button data-k="${k}" data-v="${v}" class="${R.dataset[k]===v?'on':''}" ${st?`style="${st}"`:''}>${lab}</button>`).join('')}</div>`;
-  $('#panel').innerHTML=`<h2>${t('settings')}</h2>
-  <h3>${t('theme')}</h3>${seg('theme',[['light',`<span class="sw" style="background:#fff"></span>${t('tLight')}`],['green',`<span class="sw" style="background:#12302a"></span>${t('tGreen')}`],['black',`<span class="sw" style="background:#000"></span>${t('tBlack')}`]])}
-  <h3>${t('font')}</h3>${seg('font',[['amiri',t('fAmiri')+'<br>الفكرة في سطرين','font-family:Amiri'],['amiriq',t('fAmiriq')+'<br>الفكرة في سطرين','font-family:"Amiri Quran"'],['sch',t('fSch')+'<br>الفكرة في سطرين','font-family:"Scheherazade New"'],['naskh',t('fNaskh')+'<br>الفكرة في سطرين','font-family:"Noto Naskh Arabic"'],['cairo',t('fCairo')+'<br>الفكرة في سطرين','font-family:Cairo']])}
-  <h3>${t('size')}</h3>${seg('size',[['s',t('sS')],['m',t('sM')],['l',t('sL')]])}
-  <div class="gap"><button class="btn" id="cl">${t('close')}</button></div>`;
+  showSheet(`<h2>${t('settings')}</h2>
+  <h3>${t('theme')}</h3>${seg('theme',[['light',`<span class="sw" style="background:#fff"></span>${t('tLight')}`],['paper',`<span class="sw" style="background:#f3ebde"></span>${t('tPaper')}`],['night',`<span class="sw" style="background:#1d2532"></span>${t('tNight')}`]])}
+  <h3>${t('font')}</h3>${seg('font',[['sch',t('fSch')+'<br>الفكرة في سطرين','font-family:"Scheherazade New"'],['amiri',t('fAmiri')+'<br>الفكرة في سطرين','font-family:Amiri'],['amiriq',t('fAmiriq')+'<br>الفكرة في سطرين','font-family:"Amiri Quran"'],['naskh',t('fNaskh')+'<br>الفكرة في سطرين','font-family:"Noto Naskh Arabic"'],['cairo',t('fCairo')+'<br>الفكرة في سطرين','font-family:Cairo']])}
+  <h3>${t('size')}</h3>${seg('size',[['s',t('sS')],['m',t('sM')],['l',t('sL')],['xl',t('sXL')]])}
+  <div class="gap"><button class="btn alt" id="ins">${ICONS.install}<span>${t('install')}</span></button><button class="btn" id="cl">${t('close')}</button></div>`);
   $('#panel').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPref(b.dataset.k,b.dataset.v));
-  $('#cl').onclick=()=>{$('#sheet').hidden=true};
-  $('#sheet').hidden=false;
+  $('#cl').onclick=()=>closeSheet();
+  $('#ins').onclick=openInstall;
+}
+let DP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;const b=$('#inb1');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{DP=null;toast(t('installed'))});
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function openInstall(){
+  const st=(h,ic,list)=>`<div class="ist"><h3>${ICONS[ic]}<span>${t(h)}</span></h3><ol>${t(list).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  showSheet(`<h2>${t('instT')}</h2>${standalone()?`<p class="ban ok">${t('already')}</p>`:''}
+  <button class="btn" id="inb1" ${DP?'':'hidden'}>${ICONS.install}<span>${t('oneTap')}</span></button>
+  <p class="muted">${t('manualHint')}</p>
+  ${st('andT','phone','andS')}${st('iosT','phone','iosS')}${st('winT','desktop','winS')}
+  <div class="gap"><button class="btn alt" id="cl">${t('close')}</button></div>`);
+  $('#inb1').onclick=async()=>{if(!DP)return;DP.prompt();try{const r=await DP.userChoice;if(r&&r.outcome==='accepted')closeSheet()}catch(e){}DP=null;$('#inb1').hidden=true};
+  $('#cl').onclick=()=>closeSheet();
 }
 $('#st').onclick=openSettings;
-$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('show');clearTimeout(x._h);x._h=setTimeout(()=>x.classList.remove('show'),2600)}
 
@@ -358,10 +544,10 @@ function paintMk(){const n=mistakes().length,b=$('#mkn');b.hidden=!n;b.textConte
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const PC=()=>LANG==='en'?'%':'٪';
 function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tpLast||{};S.tpLast[pos.c+'/'+pos.tp]=pos;save()}
-const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:(p.m==='quick'?'tq-':'tp-')+p.c+'-'+p.tp;
-function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):t('tabE')))}
+const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:({quick:'tq-',ideas:'ti-'}[p.m]||'tp-')+p.c+'-'+p.tp;
+function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):p.m==='ideas'?t('tabI'):t('tabE')))}
 const firstPos=c=>({c,tp:CH[c].topics[0].id,m:'card'});
-function parentOf(h){const p=h.split('-');if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq')return'ch-'+p[1];if(p[0]==='ch'&&IDX)return'sec-'+secOf(p[1]);return'home'}
+function parentOf(h){const p=h.split('-');if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'||p[0]==='ti')return'ch-'+p[1];if(p[0]==='ch'&&IDX)return'sec-'+secOf(p[1]);return'home'}
 
 /* sections (tabs on the home page) */
 const SECS=()=>IDX.sections&&IDX.sections.length?IDX.sections:[{id:'all',ar:'',en:'',chapters:IDX.chapters.map(c=>c.id)}];
@@ -371,14 +557,21 @@ let SEC=null;try{SEC=localStorage.getItem('notes-sec')}catch(e){}
 function home(sid){
   const jump=sid&&SECS().some(s=>s.id===sid)?sid:null;
   const st=allStats(), p=S.last;
-  const cont=p&&topic(p.c,p.tp)?`<a class="btn" href="#${posHash(p)}"><span>${t('cont')}<small>${esc(posLabel(p))}</small></span></a>`
-    :(IDX.chapters[0]?`<a class="btn" href="#${posHash(firstPos(IDX.chapters[0].id))}"><span>${t('start')}<small>${t('fromFirst')}${esc(nm(IDX.chapters[0]))}</small></span></a>`:'');
-  V.innerHTML=`<section class="hero"><h1>${t('heroT')}</h1><p>${t('heroP')}</p>${cont}</section>
+  const cont=p&&topic(p.c,p.tp)?`<a class="btn" href="#${posHash(p)}">${ICONS.book}<span>${t('cont')}<small>${esc(posLabel(p))}</small></span></a>`
+    :(IDX.chapters.find(c=>CH[c.id])?`<a class="btn" href="#${posHash(firstPos(IDX.chapters.find(c=>CH[c.id]).id))}">${ICONS.book}<span>${t('start')}<small>${t('fromFirst')}${esc(nm(IDX.chapters.find(c=>CH[c.id])))}</small></span></a>`:'');
+  const inst=standalone()?'':`<button class="btn alt inst" id="inb">${ICONS.install}<span>${t('install')}<small>${t('installS')}</small></span></button>`;
+  V.innerHTML=`<section class="hero"><div class="brand"><img class="logo" src="logo-heart.png" alt="" width="96" height="84"><div><h1>${t('heroT')}</h1><p>${t('heroP')}</p></div></div>${cont}${inst}</section>
   <div class="stats"><div class="stat"><b>${NUM(st.done)}</b><span>${t('solved')}</span></div><div class="stat"><b>${NUM(pct(st.ok,st.done))}${PC()}</b><span>${t('acc')}</span></div><a class="stat" href="#mistakes"><b>${NUM(mistakes().length)}</b><span>${t('inMist')}</span></a></div>
   ${SECS().length>1?`<div class="sectabs">${SECS().map(s=>`<a class="stab ${s.id===jump?'on':''}" href="#sec-${s.id}">${ICONS[s.icon]||''}<span>${esc(nm(s))}</span></a>`).join('')}</div>`:''}
-  ${SECS().map(sec=>{const chl=IDX.chapters.filter(c=>sec.id==='all'||secOf(c.id)===sec.id);return `<section class="hsec" id="s-${sec.id}"><h2 class="sec">${sec.id==='all'?t('chapters'):(ICONS[sec.icon]||'')+esc(nm(sec))}</h2><div class="chs">${chl.map(ch=>{const s=CH[ch.id]?chStats(ch.id):{tot:0,done:0};
-    return`<a class="ch" href="#ch-${ch.id}">${ICONS[ch.icon]||''}<h3>${esc(nm(ch))}</h3>${nm2(ch)?`<span class="muted en">${esc(nm2(ch))}</span>`:''}<div class="bar"><i style="width:${pct(s.done,s.tot)}%"></i></div><span class="muted">${NUM(s.done)}${t('of')}${NUM(s.tot)}${t('qWord')}</span></a>`}).join('')}
-    <div class="ch soon"><h3>${t('nextCh')}</h3><span class="muted">${t('nextChP')}</span></div></div></section>`}).join('')}`;
+  ${SECS().map(sec=>{const all=IDX.chapters.filter(c=>sec.id==='all'||secOf(c.id)===sec.id),ready=all.filter(c=>CH[c.id]),soon=all.filter(c=>!CH[c.id]);
+    const tiles=ready.map(ch=>{const s=chStats(ch.id);
+      return`<a class="ch" href="#ch-${ch.id}">${ico(ch.icon)}<h3>${esc(nm(ch))}</h3>${nm2(ch)?`<span class="muted en">${esc(nm2(ch))}</span>`:''}<div class="bar"><i style="width:${pct(s.done,s.tot)}%"></i></div><span class="muted">${NUM(s.done)}${t('of')}${NUM(s.tot)}${t('qWord')}</span></a>`}).join('')
+      +soon.map(ch=>`<button class="ch soon" data-soon="1">${ico(ch.icon)}<span class="sbdg">${ICONS.soon}${t('soon')}</span><h3>${esc(nm(ch))}</h3>${nm2(ch)?`<span class="muted en">${esc(nm2(ch))}</span>`:''}</button>`).join('')
+      +(soon.length?'':`<div class="ch soon">${ico('soon')}<h3>${t('nextCh')}</h3><span class="muted">${t('nextChP')}</span></div>`);
+    const cnt=soon.length?`<span class="cnt">${NUM(ready.length)} ${t('readyN')}${t('of')}${NUM(all.length)} ${t('branches')}</span>`:'';
+    return `<section class="hsec" id="s-${sec.id}"><div class="sech"><h2 class="sec">${sec.id==='all'?t('chapters'):ico(sec.icon)+esc(nm(sec))}</h2>${cnt}</div><div class="chs">${tiles}</div></section>`}).join('')}`;
+  V.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast(t('soonT')));
+  const ib=$('#inb');if(ib)ib.onclick=openInstall;
   if(jump){const el=document.getElementById('s-'+jump);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}
 }
 function chapter(c){
@@ -387,7 +580,7 @@ function chapter(c){
   const cont=p&&topic(c,p.tp)?`<a class="btn" href="#${posHash(p)}"><span>${t('contCh')}<small>${esc(posLabel(p))}</small></span></a>`
     :`<a class="btn" href="#${posHash(firstPos(c))}"><span>${t('startCh')}<small>${t('firstTopic')}</small></span></a>`;
   V.innerHTML=`<div class="crumb"><a href="#sec-${secOf(c)}">${t('home')}</a></div>
-  <div class="thead"><h1>${esc(nm(ch))}</h1>${nm2(ch)?`<div class="sub en">${esc(nm2(ch))}</div>`:''}</div>
+  <div class="thead chh">${ico((IDX.chapters.find(x=>x.id===c)||{}).icon)}<div><h1>${esc(nm(ch))}</h1>${nm2(ch)?`<div class="sub en">${esc(nm2(ch))}</div>`:''}</div></div>
   <div class="stats"><div class="stat"><b>${NUM(s.done)}/${NUM(s.tot)}</b><span>${t('qsDone')}</span></div><div class="stat"><b>${NUM(pct(s.ok,s.done))}${PC()}</b><span>${t('acc')}</span></div><div class="stat"><b>${NUM(ch.topics.filter(x=>S.read[c+'/'+x.id]).length)}/${NUM(ch.topics.length)}</b><span>${t('readDone')}</span></div></div>
   ${cont}<h2 class="sec">${t('topics')}</h2>
   ${(ch.groups||[{id:null}]).map(g=>{const list=ch.topics.filter(tp=>!g.id||tp.grp===g.id);return (g.id?`<h3 class="grp">${esc(nm(g))}</h3>`:'')+list.map(tp=>{const i=ch.topics.indexOf(tp),ids=topicQs(tp),d=ids.filter(id=>S.answers[id]).length,o=ids.filter(id=>S.answers[id]&&S.answers[id].ok).length,rd=S.read[c+'/'+tp.id];
@@ -417,16 +610,45 @@ function topicView(c,tpid,tab){
   const info=tp.info?`<div class="card" style="padding:10px 18px"><h3 style="margin:8px 0 4px">${t('bySrc')}</h3>${Object.entries(tp.info.by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${esc(k)}: ${NUM(v)}</span>`).join('')}<p class="muted" style="margin:6px 0 0">${NUM(tp.info.total)} ${t('qTotal')} · ${t('part2')}: ${NUM(tp.info.part2)}</p></div>`:'';
   if(tp.pending){V.innerHTML=head+`<div class="card"><p>${t('pendingP')}</p></div>`+info;scrollTo(0,0);return}
   const tl=(S.tpLast||{})[c+'/'+tpid];
-  const tcont=tl&&tl.m==='q'&&tab!=='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${t('setShort')} ${NUM(tl.s)}</small></span></a>`:(tl&&tab==='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${tl.m==='q'?t('setShort')+' '+NUM(tl.s):(tl.m==='quick'?t('tabS'):t('tabE'))}</small></span></a>`:'');
+  const tcont=tl&&tl.m==='q'&&tab!=='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${t('setShort')} ${NUM(tl.s)}</small></span></a>`:(tl&&tab==='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${tl.m==='q'?t('setShort')+' '+NUM(tl.s):(tl.m==='quick'?t('tabS'):tl.m==='ideas'?t('tabI'):t('tabE'))}</small></span></a>`:'');
   if(tab==='card')mark({c,tp:tpid,m:'card'});
   if(tab==='quick')mark({c,tp:tpid,m:'quick'});
-  const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${t('tabS')}</a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${t('tabE')}</a><a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${t('tabQ')} (${NUM(ids.length)})</a></nav>`;
-  if(tab==='q'){
-    V.innerHTML=head+tcont+tabs+tp.sets.map((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:esc(L(set,'t'));
+  if(tab==='ideas')mark({c,tp:tpid,m:'ideas'});
+  const hasI=tp.ideas&&tp.ideas.length;
+  const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${ICONS.quick}<span>${t('tabS')}</span></a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${ICONS.book}<span>${t('tabE')}</span></a>${hasI?`<a href="#ti-${c}-${tpid}" class="${tab==='ideas'?'on':''}">${ICONS.idea}<span>${t('tabI')}</span></a>`:''}<a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${ICONS.qs}<span>${t('tabQ')} (${NUM(ids.length)})</span></a></nav>`;
+  if(tab==='ideas'&&!hasI)tab='card';
+  if(tab==='ideas'){
+    const qn={};ids.forEach((id,j)=>qn[id]=j+1);
+    const K={ask:t('kAsk'),twist:t('kTwist'),trap:t('kTrap')};
+    const its=tp.ideas.filter(x=>K[x.k]);
+    const cnt=k=>its.filter(x=>x.k===k).length;
+    const fl=[['all',t('all'),its.length],...Object.keys(K).map(k=>[k,K[k],cnt(k)])].filter(x=>x[2]);
+    V.innerHTML=head+tcont+tabs+`<p class="muted">${t('ideasP')}</p>
+    <div class="ifl" role="group">${fl.map(([k,l,n])=>`<button class="if ${k}${k==='all'?' on':''}" data-k="${k}" aria-pressed="${k==='all'}">${l}<b>${NUM(n)}</b></button>`).join('')}</div>
+    <div class="ideas">${its.map(it=>{const qs=(it.q||[]).filter(id=>qn[id]);
+      return`<div class="idl ${it.k}" data-k="${it.k}"><span class="ik">${ICONS[it.k]}${K[it.k]}</span><div class="ix">${md(L(it,'x'))}</div>${qs.length?`<div class="iq">${qs.map(id=>`<a href="#qq-${c}-${tpid}-${qn[id]}">${t('q')} ${NUM(qn[id])}</a>`).join('')}</div>`:''}</div>`}).join('')}</div>
+    <div class="gap"><a class="btn" href="#ts-${c}-${tpid}">${ICONS.qs}<span>${t('goQs')}</span></a></div>`;
+    V.querySelectorAll('.if').forEach(b=>b.onclick=()=>{const k=b.dataset.k;V.querySelectorAll('.if').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});V.querySelectorAll('.idl').forEach(d=>d.hidden=k!=='all'&&d.dataset.k!==k)});
+  }else if(tab==='q'){
+    const qsrc=id=>{if(/-lec-\d/.test(id))return t('lec');const q=Q[id]||{};let s=DEC(L(q,'src')||'').split('·')[0].trim();if(!s||/اتحل في المحاضرة|solved in the lecture/i.test(s))s=t('lec');return s};
+    const scls=s=>s===t('lec')?'s-lec':/passmed/i.test(s)?'s-pm':/pastest/i.test(s)?'s-pt':/onexam/i.test(s)?'s-oe':/recall|ريكول/i.test(s)?'s-rc':'s-ot';
+    const all={};ids.forEach(id=>{const s=qsrc(id);all[s]=(all[s]||0)+1});
+    const srcs=Object.keys(all);
+    let html='',open=false;
+    tp.sets.forEach((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:esc(L(set,'t'));
       const gh=set.g&&(i===0||tp.sets[i-1].g!==set.g)?`<h3 class="grp">${esc(L(set,'g'))}</h3>`:'';
+      if(gh||!open){if(open)html+='</div>';html+=`<div class="sgrp">${gh}`;open=true}
       const base=tp.sets.slice(0,i).reduce((a,x)=>a+setIds(x).length,0);
+      const ss=[...new Set(si.map(qsrc))];
       const chips=`<div class="qchips">${si.map((id,j)=>{const a=S.answers[id];return`<a class="qc ${a?(a.ok?'ok':'bad'):''}" href="#qq-${c}-${tpid}-${base+j+1}">${NUM(base+j+1)}</a>`}).join('')}</div>`;
-      return gh+`<div class="setbox"><a class="row" href="#qz-${c}-${tpid}-${i+1}"><span class="n">${NUM(i+1)}</span><span class="t"><b>${ttl}</b><span class="muted">${NUM(si.length)} ${t('qn')} · ${t('solvedN')} ${NUM(d)}${d?' · '+t('ok')+' '+NUM(o):''}</span></span></a>${chips}</div>`}).join('')+info;
+      html+=`<div class="setbox" data-src="${esc('|'+ss.join('|')+'|')}"><a class="row" href="#qz-${c}-${tpid}-${i+1}"><span class="n">${NUM(i+1)}</span><span class="t"><b>${ttl}</b><span class="muted">${NUM(si.length)} ${t('qn')} · ${t('solvedN')} ${NUM(d)}${d?' · '+t('ok')+' '+NUM(o):''}</span>${srcs.length>1?`<span style="display:block">${ss.map(s=>`<span class="sb ${scls(s)}">${esc(s)}</span>`).join('')}</span>`:''}</span></a>${chips}</div>`});
+    if(open)html+='</div>';
+    const fbar=srcs.length>1?`<div class="ifl sfl" role="group" aria-label="${t('bySrcF')}"><button class="if on" data-s="" aria-pressed="true">${t('all')}<b>${NUM(ids.length)}</b></button>${srcs.map(s=>`<button class="if ${scls(s)}" data-s="${esc(s)}" aria-pressed="false">${esc(s)}<b>${NUM(all[s])}</b></button>`).join('')}</div>`:'';
+    const ib=hasI?`<a class="btn alt" href="#ti-${c}-${tpid}">${ICONS.idea}<span>${t('readIdeas')}</span></a>`:'';
+    V.innerHTML=head+tcont+tabs+ib+fbar+html+info;
+    V.querySelectorAll('.sfl .if').forEach(b=>b.onclick=()=>{const s=b.dataset.s;V.querySelectorAll('.sfl .if').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+      V.querySelectorAll('.setbox').forEach(x=>x.hidden=!!s&&!x.dataset.src.includes('|'+s+'|'));
+      V.querySelectorAll('.sgrp').forEach(g=>g.hidden=![...g.querySelectorAll('.setbox')].some(x=>!x.hidden))});
   }else{
     const blocks=tab==='quick'?tp.quick:tp.card;
     const idea=blocks.filter(b=>b.t==='idea'), rest=blocks.filter(b=>b.t!=='idea');
@@ -553,24 +775,26 @@ function route(){
   if(!IDX)return;
   QZ=null; paintMk(); paintHeader();
   const h=(location.hash||'#home').slice(1), p=h.split('-');
-  const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('#hm').hidden=isHome;$('.ttl').style.visibility=isHome?'visible':'hidden';
+  const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('#hm').hidden=isHome;$('.top').classList.toggle('sub',!isHome);
   if(p[0]==='sec')home(p.slice(1).join('-'));
   else if(p[0]==='ch')chapter(p[1]);
   else if(p[0]==='tp')topicView(p[1],p.slice(2).join('-'),'card');
   else if(p[0]==='ts')topicView(p[1],p.slice(2).join('-'),'q');
   else if(p[0]==='tq')topicView(p[1],p.slice(2).join('-'),'quick');
+  else if(p[0]==='ti')topicView(p[1],p.slice(2).join('-'),'ideas');
   else if(p[0]==='qz')quizSet(p[1],p.slice(2,-1).join('-'),+p[p.length-1]);
   else if(p[0]==='qq'){const c=p[1],tpid=p.slice(2,-1).join('-'),n=+p[p.length-1],tp=topic(c,tpid);if(!tp)return home();let k=n-1,s=1;for(const x of tp.sets){const L2=setIds(x).length;if(k<L2)break;k-=L2;s++}quizSet(c,tpid,s,k)}
   else if(h==='mistakes')mistakesView();
   else home();
 }
-addEventListener('hashchange',()=>{depth++;$('#sheet').hidden=true;route()});
+addEventListener('hashchange',()=>{const h=location.hash||'#home',n=NAV.length;if(h!==NAV[n-1]){if(n>1&&NAV[n-2]===h)NAV.pop();else NAV.push(h)}closeSheet(true);route()});
 paintHeader();
 
 (async()=>{
   try{
     IDX=await (await fetch('content/index.json')).json();
     for(const ch of IDX.chapters){
+      if(!ch.file)continue;
       const d=await (await fetch(ch.file)).json(); CH[ch.id]=d;
       for(const tp of d.topics)for(const[id,q]of Object.entries(tp.questions||{})){q._c=ch.id;q._t=tp.id;Q[id]=q}
     }

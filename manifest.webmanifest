@@ -7,8 +7,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#fbf9fa",
- "theme_color": "#7d1d3f",
+ "background_color": "#f6f4f1",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",
@@ -26,5 +26,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "id": "./"
 }
