@@ -352,7 +352,7 @@
               "kids": [
                 {
                   "id": "ecg-q0",
-                  "ar": "1. القلب والورقة",
+                  "ar": "القلب والورقة",
                   "en": "Heart and paper",
                   "icon": "ecg",
                   "src": {
@@ -362,7 +362,7 @@
                 },
                 {
                   "id": "ecg-q1",
-                  "ar": "2. الرسم ده سليم؟",
+                  "ar": "الرسم ده سليم؟",
                   "en": "Is the tracing valid?",
                   "icon": "book",
                   "src": {
@@ -372,7 +372,7 @@
                 },
                 {
                   "id": "ecg-q2",
-                  "ar": "3. كل موجة لوحدها",
+                  "ar": "كل موجة لوحدها",
                   "en": "One wave at a time",
                   "icon": "ecg",
                   "src": {
@@ -382,7 +382,7 @@
                 },
                 {
                   "id": "ecg-q3",
-                  "ar": "4. اقرا رسم كامل",
+                  "ar": "اقرا رسم كامل",
                   "en": "Read a full ECG",
                   "icon": "heart",
                   "src": {
@@ -392,7 +392,7 @@
                 },
                 {
                   "id": "ecg-q4",
-                  "ar": "5. ليه بيحصل كده؟",
+                  "ar": "ليه بيحصل كده؟",
                   "en": "Why it happens",
                   "icon": "book",
                   "src": {
