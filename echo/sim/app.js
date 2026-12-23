@@ -114,7 +114,7 @@ document.querySelectorAll('.k button').forEach(b=>{let h,n;const k=b.dataset.k,s
   b.addEventListener('pointerdown',e=>{e.preventDefault();stopAnim();n=0;go()});for(const x of['pointerup','pointerleave','pointercancel'])b.addEventListener(x,end);b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopAnim();nudge(k,st*2)}})});
 $('#bCol').onclick=e=>{color=!color;e.currentTarget.setAttribute('aria-pressed',color);paint()};$('#bLab').onclick=e=>{names=!names;e.currentTarget.setAttribute('aria-pressed',names);paint()};
-$('#bCut').onclick=e=>{cut=!cut;e.currentTarget.setAttribute('aria-pressed',cut);place()};document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>goCam(b.dataset.c));
+$('#bCut').onclick=e=>{cut=!cut;e.currentTarget.setAttribute('aria-pressed',cut);R&&place()};document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>goCam(b.dataset.c));
 const level=c=>c<27.5?'فوق في المريء · UE':c<38.6?'نص المريء · ME':c<=40.2?'مدخل المعدة · GEJ':c<46?'جوه المعدة · TG':'أعمق المعدة · Deep TG';
 function render(){paint();if(R)place();for(const[k,,,,f]of K)$('#v-'+k).textContent=f(S[k]);$('#where').textContent=level(S.cm);onMove()}
 /* ---------- moves ---------- */
@@ -166,6 +166,6 @@ function quiz(){const q=store.get('q')||{r:0,n:0};const s=STATIONS[Math.random()
     M.innerHTML=`<div class="card"><h2>إيه اسم الـ view ده؟</h2><p>بص على الزاوية وعلى مكان الـ probe. ولو عايزه أصعب، اقفل الألوان.</p><div class="list" id="op">${o.map((x,i)=>`<button data-o="${i}"><span>${x.ar} <bdi>${x.en}</bdi></span></button>`).join('')}</div><div id="ans"></div>${score}</div>`;
     M.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=o[b.dataset.o]===s;M.querySelectorAll('[data-o]').forEach((x,i)=>{x.disabled=true;if(o[i]===s)x.style.borderColor='#1f6b45'});end(ok,(ok?'صح. ':'لأ، ده '+s.ar+'. ')+s.look[0])})}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.m));
-try{const[v,m]=await Promise.all([gz('sim/heart.vol.gz'),gz('sim/heart.mesh.gz')]);VOL=new Uint8Array(v);try{init3(m)}catch(e){R=null;box.innerHTML='<p style="padding:20px">المتصفح ده مش بيدعم الـ 3D، بس شاشة الإيكو شغالة.</p>';init3=null}
+try{const[v,m]=await Promise.all([gz('sim/heart.vol.gz'),gz('sim/heart.mesh.gz')]);VOL=new Uint8Array(v);try{init3(m)}catch(e){R=null;box.insertAdjacentHTML('afterbegin','<p style="padding:36px 20px 0;margin:0">المتصفح ده مش بيدعم الـ 3D، بس شاشة الإيكو شغالة.</p>')}
   $('#load').remove();const at=store.get('at');if(at&&at[0]!=='quiz'&&({base:BASE,tour:STATIONS})[at[0]]?.[at[1]])go(at[0],at[1]);else go('base',0)}catch(e){$('#load').innerHTML='<p>المحاكي ما اتحملش. اتأكد من النت وافتح الصفحة تاني.</p>';console.error(e)}
 window.SIM={S,set,go,cnt,tally,STATIONS,BASE,near,plan,render,run,goCam,contact};
