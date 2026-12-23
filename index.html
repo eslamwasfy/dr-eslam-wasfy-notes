@@ -101,6 +101,7 @@ if(((h[0]<<8|h[1])>>4)===3684){try{localStorage.setItem('ewz-open','1')}catch(y)
 <a class="tb" id="hm" href="#home" hidden aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
 <a class="ttl" href="#home">Dr EWZ Notes</a>
 <button class="tb" id="ins" aria-label="تثبيت البرنامج" title="تثبيت البرنامج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></button>
+<a class="tb" id="fnd" href="#find" aria-label="بحث" title="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a>
 <button class="tb" id="lg">English</button>
 <button class="tb" id="mk"><span id="mkt">أخطائي</span><span class="n" id="mkn" hidden></span></button>
 <button class="tb" id="st" aria-label="الإعدادات" title="الإعدادات"><svg class="gear" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -336,6 +337,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 #ferr,.er{color:var(--bad);font-weight:700;margin:0;font-size:.9em}#ferr:empty,.er:empty{display:none}.rc img{max-height:70vh;object-fit:contain;border-radius:12px}
 .ft td,.ft th{white-space:nowrap;padding:8px}.ft .tt td{font-weight:700;background:var(--thbg)!important}.nrow.hot{border-color:var(--bad)}.nrow.hot small{color:var(--bad);font-weight:700}
 </style>
+<script src="party.js?v=20261223142319"></script><script src="search.js?v=20261223142319"></script>
 <script src="finance.js?v=20261223104756"></script>
 
 <link rel="stylesheet" href="maqamat.css?v=20261223105244">
@@ -348,7 +350,9 @@ const esc0=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const esc=s=>esc0(DEC(s));
 const LAT=/[A-Za-z0-9(][A-Za-z0-9'’\-\/\.\+%²³⁺⁻αβγμµ×^=&#;:,() ]*[A-Za-z0-9)%²³⁺⁻;’]|[A-Za-z]/g;
 const isoT=g=>{const r=DEC(g);let o='',k=0;r.replace(LAT,(m,at)=>{o+=esc0(r.slice(k,at))+((m.split('(').length!==m.split(')').length)?esc0(m):`<span class="en${m.length<=26?' nw':''}" dir="ltr">${esc0(m)}</span>`);k=at+m.length;return m});return o+esc0(r.slice(k))};
-const iso=h=>LANG==='en'?h:h.split(/(<[^>]+>)/).map(g=>g[0]==='<'?g:isoT(g)).join('');
+const SEG="[A-Za-z0-9(](?:[A-Za-z0-9'’\\-/.+%²³⁺⁻₂αβγμµ×^=&#;:,() ]*[A-Za-z0-9)%²³⁺⁻;])?",TG='(?:<(?:b|mark)>)',TE='(?:</(?:b|mark)>)',RUN=new RegExp(`${TG}?${SEG}${TE}?(?:[ \\-/:,]*${TG}?${SEG}${TE}?)+`,'g');
+const whole=h=>{const K=[];const o=h.replace(RUN,m=>{const x=m.replace(/<[^>]+>/g,'');if(!m.includes('<')||!/[A-Za-z]/.test(x)||(m.match(/<[bm]/g)||[]).length!==(m.match(/<\//g)||[]).length||x.split('(').length!==x.split(')').length)return m;const s=/^<(b|mark)>[^<]*<\/\1>$/.test(m);if(s)return m;K.push(`<span class="en${x.length<=26?' nw':''}" dir="ltr">${m}</span>`);return String.fromCharCode(0xE000+K.length-1)});return[o,K]};
+const iso=h=>{if(LANG==='en')return h;const[o,K]=whole(h);return o.split(/(<[^>]+>)/).map(g=>g[0]==='<'?g:isoT(g)).join('').replace(/[\uE000-\uEFFF]/g,c=>K[c.charCodeAt(0)-0xE000]||'')};
 const md=s=>iso(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>'));
 const SPL=x=>LANG==='en'?[x]:String(x).split(/(?<=[.؟!])\s+(?=[\u0600-\u06FF])/).filter(Boolean);
 const pts=x=>{const a=SPL(x);return a.length<2?`<p>${md(x)}</p>`:`<ul class="pts">${a.map(y=>`<li>${md(y)}</li>`).join('')}</ul>`};
@@ -365,6 +369,10 @@ const T={
   expl:'الشرح',expRead:'الشرح اتقرا',qs:'أسئلة',ok:'صح',demo:'تجريبي',demoLong:'محتوى تجريبي لحد ما ملفات الاندوكراين تتشغل',
   tabE:'الشرح الكامل',tabS:'شرح سريع',contTp:'استكمال الموضوع',tabQ:'الأسئلة',pending:'بيتجهز',qTotal:'سؤال في البنوك',pendingP:'الموضوع ده لسه بيتجهز. لما يخلص هتلاقي هنا الشرح السريع والكامل وكل أسئلته من غير تكرار.',bySrc:'الأسئلة حسب المصدر',part2:'MRCP Part 2',part1:'MRCP Part 1',hot2:'مكرر بكثرة',hot1:'هام جدًا',photos:'صور من النت (بتفتح برا الأبليكيشن)',idea:'الفكرة في سطرين',set:'المجموعة',setShort:'مجموعة',qn:'أسئلة',solvedN:'اتحل',
   goQ:'خلصت الشرح، يلا على الأسئلة',q:'سؤال',right:'إجابة صح',rightIs:'الإجابة الصح ',watch:'خلي بالك من الكلمات دي',whyA:'ليه الإجابة ',whyW:'ليه الباقي غلط',trap:'الفخ',src:'المصدر: ',
+  search:'بحث',searchP:'دوّر على أي حاجة: مرض، دوا، رقم، توصية…',searchHint:'اكتب بالعربي أو بالإنجليزي، حتى لو الإملا مش مظبوطة. مثال: ضعف القلب، ivabradine، NT-proBNP.',recentS:'آخر حاجات دوّرت عليها',noRes:'ملقتش حاجة بالكلمة دي. جرّب كلمة أقصر أو الاسم بالإنجليزي.',meant:'ملقتش الكلمة بالظبط، دي نتايج: ',partRes:'مفيش مكان فيه كل الكلمات مع بعض، دي أقرب نتايج.',more:'هات نتايج أكتر',kAll:'الكل',kT:'المواضيع',kB:'الشرح',kQ:'الأسئلة',resN:'نتيجة',speak:'اتكلم',
+  prog:'خلصت',doneAll:'خلصته كله',contAll:'استكمال المذاكرة',startHere:'ابدأ من هنا',contHere:'استكمال',secAt:'واقف عند: ',qLeft:'فاضل أسئلة',expP:'الشرح',qsP:'الأسئلة',allDoneHere:'خلصت كل حاجة هنا، بارك الله فيك',expDone:'خلصت شرح الموضوع',maqam:'المقامات',
+  revW:'راجع أخطائي بس',revAgain:'راجع اللي لسه غلط',wrongL:'اللي غلطت فيه في المجموعة دي',notAns:'أسئلة لسه ماتجاوبتش',mistTp:'أخطائي في الموضوع ده',clean:'مسحت كل أخطائك',bravo:['برافو','الله عليك','ممتاز','عاش يا دكتور','يا سلام عليك'],bravoFull:'كله صح من غير ولا غلطة',bravoGood:'مجموعة قوية، كمّل كده',streak:' صح ورا بعض',voice:'برافو يا دكتور إسلام',
+  recT:'التوصية',sayT:'لو اتسألت، قولها كده',sound:'صوت الاحتفال',on:'شغال',off:'مقفول',
   prev:'السؤال اللي فات',next:'السؤال اللي بعده',result:'شوف نتيجة المجموعة',nextSet:'المجموعة اللي بعدها',nextTopic:'الموضوع اللي بعده: ',retry:'أعد المجموعة دي',allSets:'كل مجموعات الموضوع',
   s80:'مجموعة ممتازة، ربنا يكرمك',s50:'كويس، راجع اللي غلطت فيه وكمّل',s0:'ولا يهمك، ارجع للشرح مرة كمان وبعدين جرّب تاني',
   mistP:'كل سؤال غلطت فيه آخر مرة بيفضل هنا، ولما تحله صح بيخرج لوحده.',solveMist:'حل أخطائي',noMist:'مفيش أخطاء دلوقتي. كمّل كده.',backMist:'رجوع لأخطائي',
@@ -380,6 +388,10 @@ const T={
   expl:'Card',expRead:'Card read',qs:'Questions',ok:'correct',demo:'sample',demoLong:'Sample content until the Endocrine files are processed',
   tabE:'Full explanation',tabS:'Quick review',contTp:'Continue this topic',tabQ:'Questions',pending:'in preparation',qTotal:'questions in the banks',pendingP:'This topic is still being prepared. When ready it will have a quick review, the full explanation and all its questions without duplicates.',bySrc:'Questions by source',part2:'MRCP Part 2',part1:'MRCP Part 1',hot2:'Frequently repeated',hot1:'High yield',photos:'Images on the web (open outside the app)',idea:'The idea in brief',set:'Set',setShort:'Set',qn:'questions',solvedN:'answered',
   goQ:'Done reading: go to the questions',q:'Question',right:'Correct',rightIs:'The answer is ',watch:'Watch these words',whyA:'Why ',whyW:'Why the others are wrong',trap:'Trap',src:'Source: ',
+  search:'Search',searchP:'Find anything: a disease, drug, number, recommendation…',searchHint:'Type in Arabic or English; small spelling mistakes are fine.',recentS:'Recent searches',noRes:'Nothing found. Try a shorter word.',meant:'No exact match. Showing: ',partRes:'No place has all these words together. Closest results:',more:'More results',kAll:'All',kT:'Topics',kB:'Explanation',kQ:'Questions',resN:'results',speak:'Speak',
+  prog:'Done',doneAll:'Completed',contAll:'Continue studying',startHere:'Start here',contHere:'Continue',secAt:'You stopped at: ',qLeft:'Questions left',expP:'Explanation',qsP:'Questions',allDoneHere:'Everything here is done, well done',expDone:'Explanation finished',maqam:'Maqamat',
+  revW:'Review only my mistakes',revAgain:'Review what is still wrong',wrongL:'What you missed in this set',notAns:'questions not answered yet',mistTp:'My mistakes in this topic',clean:'All mistakes cleared',bravo:['Bravo','Excellent','Brilliant'],bravoFull:'Every answer correct',bravoGood:'Strong set, keep going',streak:' correct in a row',voice:'',
+  recT:'Recommendation',sayT:'If asked, say it like this',sound:'Celebration sound',on:'On',off:'Off',
   prev:'Previous question',next:'Next question',result:'See the set result',nextSet:'Next set',nextTopic:'Next topic: ',retry:'Redo this set',allSets:'All sets of this topic',
   s80:'Excellent set, well done',s50:'Good: review what you missed and carry on',s0:'No problem: reread the card, then try again',
   mistP:'Every question you got wrong last time stays here until you answer it correctly.',solveMist:'Solve my mistakes',noMist:'No mistakes right now. Keep going.',backMist:'Back to mistakes',
@@ -432,7 +444,7 @@ function save(){
 function merge(o){
   if(!o)return;
   for(const[k,v]of Object.entries(o.answers||{}))if(!S.answers[k]||(v.t||0)>(S.answers[k].t||0))S.answers[k]=v;
-  Object.assign(S.read,o.read||{});
+  Object.assign(S.read,o.read||{});S.sec=S.sec||{};for(const[k,v]of Object.entries(o.sec||{}))S.sec[k]=Object.assign({},v,S.sec[k]);
   if(o.last&&(!S.last||(o.last.t||0)>(S.last.t||0)))S.last=o.last;
   for(const[k,v]of Object.entries(o.chLast||{}))if(!S.chLast[k]||(v.t||0)>(S.chLast[k].t||0))S.chLast[k]=v;
   S.tpLast=S.tpLast||{};for(const[k,v]of Object.entries(o.tpLast||{}))if(!S.tpLast[k]||(v.t||0)>(S.tpLast[k].t||0))S.tpLast[k]=v;
@@ -452,7 +464,7 @@ async function initDB(){
 
 /* header */
 function paintHeader(){
-  $('#lg').textContent=t('lang');$('#mkt').textContent=t('mist');$('#bkt').textContent=t('back');$('#bk').setAttribute('aria-label',t('back'));$('#ins').setAttribute('aria-label',t('instB'));$('#ins').title=t('instB');$('#st').setAttribute('aria-label',t('settings'));
+  $('#lg').textContent=LANG==='en'?'ع':'EN';$('#lg').title=t('lang');$('#lg').setAttribute('aria-label',t('lang'));$('#fnd').setAttribute('aria-label',t('search'));$('#fnd').title=t('search');$('#mkt').textContent=t('mist');$('#bkt').textContent=t('back');$('#bk').setAttribute('aria-label',t('back'));$('#ins').setAttribute('aria-label',t('instB'));$('#ins').title=t('instB');$('#st').setAttribute('aria-label',t('settings'));
 }
 let depth=0;
 $('#bk').onclick=()=>{if(/^#(fin|n-fin)$/.test(location.hash))location.href='tartib.html';else if(depth>0){depth-=2;history.back()}else location.hash=parentOf(location.hash.slice(1))};
@@ -465,10 +477,11 @@ function openSettings(){
   <h3>${t('theme')}</h3>${seg('theme',[['light',`<span class="sw" style="background:#fff"></span>${t('tLight')}`],['wine',`<span class="sw" style="background:#4a1526"></span>${t('tGreen')}`],['black',`<span class="sw" style="background:#000"></span>${t('tBlack')}`]])}
   <h3>${t('font')}</h3>${seg('font',[['sheikh',t('fSheikh')+'<br>الفكرة في سطرين','font-family:SheikhText'],['amiri',t('fAmiri')+'<br>الفكرة في سطرين','font-family:Amiri'],['amiriq',t('fAmiriq')+'<br>الفكرة في سطرين','font-family:"Amiri Quran"'],['sch',t('fSch')+'<br>الفكرة في سطرين','font-family:"Scheherazade New"'],['naskh',t('fNaskh')+'<br>الفكرة في سطرين','font-family:"Noto Naskh Arabic"'],['cairo',t('fCairo')+'<br>الفكرة في سطرين','font-family:Cairo']])}
   <h3>${t('size')}</h3>${seg('size',[['s',t('sS')],['m',t('sM')],['l',t('sL')]])}
+  <h3>${t('sound')}</h3><div class="seg" id="snd"><button class="${PARTY.on()?'on':''}">${t('on')}</button><button class="${PARTY.on()?'':'on'}">${t('off')}</button></div>
   <div id="biobox"></div>
   <div class="gap"><button class="btn" id="cl">${t('close')}</button></div>`;
   (async()=>{const on=EWZBIO.on();if(!on&&!await EWZBIO.can())return;const x=$('#biobox');if(!x)return;const en=LANG==='en';x.innerHTML=`<h3>${en?'Lock':'القفل'}</h3><div class="seg"><button class="${on?'on':''}">${en?'Fingerprint or face':'بصمة أو وش'}</button><button class="${on?'':'on'}">${en?'Password':'باسورد'}</button></div>`;const b=x.querySelectorAll('button');b[0].onclick=async()=>{if(!EWZBIO.on())toast(await EWZBIO.enable()?(en?'Fingerprint is on':'البصمة اتفعّلت'):(en?'It did not turn on. ':'')+EWZBIO.err);openSettings()};b[1].onclick=()=>{EWZBIO.off();openSettings()}})();
-  $('#panel').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPref(b.dataset.k,b.dataset.v));
+  $('#panel').querySelectorAll('.seg button[data-k]').forEach(b=>b.onclick=()=>setPref(b.dataset.k,b.dataset.v));$('#snd').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{try{localStorage.setItem('mrcp-sound',i?'off':'on')}catch(e){}openSettings();if(!i)PARTY.go(1,'')});
   $('#cl').onclick=()=>{$('#sheet').hidden=true};
   $('#sheet').hidden=false;
 }
@@ -490,12 +503,37 @@ function allStats(){let tot=0,done=0,ok=0;for(const c in CH){const s=chStats(c);
 const mistakes=()=>Object.keys(Q).filter(id=>S.answers[id]&&!S.answers[id].ok);
 function paintMk(){const n=mistakes().length,b=$('#mkn');b.hidden=!n;b.textContent=NUM(n)}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+/* progress: half for the explanation (sections read to their end), half for the questions answered */
+const secsOf=tp=>{if(tp._s)return tp._s;const m={},rest=(tp.card||[]).filter(b=>b.t!=='idea');let cur=null;rest.forEach((b,i)=>{const k=b.t==='traps'?'traps':(b.t==='h'?(cur=b.cat||'spec'):(cur||'phys'));(m[k]=m[k]||[]).push({b,i})});
+  Object.defineProperty(tp,'_s',{value:(tp.cats||CATS).filter(x=>m[x[0]]).map(x=>({k:x[0],ar:x[1],en:x[2],get n(){return LANG==='en'?this.en:this.ar},b:m[x[0]]}))});return tp._s};
+const secName=(tp,k)=>{const s=secsOf(tp).find(x=>x.k===k);return s?s.n:''};
+function tpProg(c,tp){const k=c+'/'+tp.id,ss=secsOf(tp),ids=topicQs(tp),sn=(S.sec||{})[k]||{},seen=ss.filter(s=>sn[s.k]).length,qd=ids.filter(id=>S.answers[id]).length;
+  const e=!ss.length||S.read[k]?1:seen/ss.length,q=ids.length?qd/ids.length:1,p=ids.length?(e+q)/2:e;return{p,e,q,seen:S.read[k]?ss.length:seen,secs:ss.length,qd,qt:ids.length,started:!!(S.read[k]||seen||qd||(S.tpLast||{})[k])}}
+const p100=p=>p>=1?100:p>0?Math.min(99,Math.max(1,Math.round(p*100))):0;
+const PCT=n=>LANG==='en'?NUM(n)+'%':NUM(n)+'٪';
+const allOf=n=>{const a=[],go=x=>{for(const tp of nodeTopics(x))if(!tp.pending)a.push({c:x.src.ch,tp});(x.kids||[]).forEach(go)};(Array.isArray(n)?n:[n]).forEach(go);return a};
+const progOf=l=>l.length?l.reduce((a,x)=>a+tpProg(x.c,x.tp).p,0)/l.length:0;
+const pbar=p=>{const n=p100(p);return`<span class="pgl${n===100?' full':''}"><span class="nbar"><i style="width:${n}%"></i></span><b>${n===100?'✓ '+t('doneAll'):PCT(n)}</b></span>`};
+const ring=p=>{const n=p100(p);return`<span class="ring${n===100?' full':''}" style="--p:${n}" role="img" aria-label="${t('prog')} ${n}%"><b>${PCT(n)}</b></span>`};
+const openSet=tp=>tp.sets.findIndex(s=>setIds(s).some(id=>!S.answers[id]));
+/* where to go on in one topic; null when it is finished */
+function resumeTp(c,tp){const l=(S.tpLast||{})[c+'/'+tp.id],g=tpProg(c,tp),os=openSet(tp),q=s=>({c,tp:tp.id,m:'q',s:s+1});if(g.p>=1)return null;
+  if(l&&l.m==='q'){const st=tp.sets[l.s-1];if(st&&setIds(st).some(id=>!S.answers[id]))return q(l.s-1);if(os>=0)return q(os)}
+  if(g.e<1)return{c,tp:tp.id,m:l&&l.m==='quick'?'quick':'card',sec:l&&l.sec};return os>=0?q(os):null}
+function contOf(list){let b=null,bt=0;list.forEach((x,i)=>{const l=(S.tpLast||{})[x.c+'/'+x.tp.id];if(l&&(l.t||0)>bt){bt=l.t;b=i}});
+  if(b===null){const x=list.find(x=>resumeTp(x.c,x.tp));return x?{pos:resumeTp(x.c,x.tp),fresh:!list.some(y=>tpProg(y.c,y.tp).started),t:0}:null}
+  for(let k=0;k<list.length;k++){const x=list[(b+k)%list.length],p=resumeTp(x.c,x.tp);if(p)return{pos:p,fresh:false,t:bt}}return null}
+function contBtn(list,deep){const r=contOf(list);if(!r)return list.length?`<p class="alldone">✓ ${t('allDoneHere')}</p>`:'';const p=r.pos,tp=topic(p.c,p.tp),lab=p.m==='q'?`${t('qsP')}: ${t('setShort')} ${NUM(p.s)}`:p.m==='quick'?t('tabS'):p.sec?t('secAt')+secName(tp,p.sec):t('tabE');
+  return`<a class="cont" data-res="1" href="#${posHash(p)}"><span class="ci">${CHEV}</span><span class="ct"><b>${r.fresh?t('startHere'):deep==='home'?t('contAll'):t('contHere')}</b><small>${deep==='tp'?'':md(nm(tp))+' ‹ '}${md(lab)}</small></span></a>`}
+const progCard=(p,lines,btn)=>`<section class="pcard"><div class="pcr">${ring(p)}<div>${lines.map(x=>`<p>${x}</p>`).join('')}</div></div>${btn}</section>`;
+function nodeProgCard(l,deep){let rd=0,qd=0,qt=0,dn=0;for(const x of l){const g=tpProg(x.c,x.tp);if(g.e>=1)rd++;if(g.p>=1)dn++;qd+=g.qd;qt+=g.qt}
+  return progCard(progOf(l),[`<b>${t('prog')} ${NUM(dn)} ${t('of2')} ${NUM(l.length)}</b>`,`${t('readN')} ${NUM(rd)} · ${t('qs')} ${NUM(qd)}/${NUM(qt)}`],contBtn(l,deep))}
 const PC=()=>LANG==='en'?'%':'٪';
-function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tpLast||{};S.tpLast[pos.c+'/'+pos.tp]=pos;save()}
+function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tpLast||{};const o=S.tpLast[pos.c+'/'+pos.tp];if(o&&o.sec&&!pos.sec)pos.sec=o.sec;S.tpLast[pos.c+'/'+pos.tp]=pos;save()}
 const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:(p.m==='quick'?'tq-':'tp-')+p.c+'-'+p.tp;
 function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):t('tabE')))}
 const firstPos=c=>({c,tp:CH[c].topics[0].id,m:'card'});
-function parentOf(h){const p=h.split('-');if(p[0]==='mq')return MQ.parent(h);if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
+function parentOf(h){const p=h.split('-');if(p[0]==='mq')return MQ.parent(h);if(p[0]==='mx')return'mistakes';if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
 
 /* sections (tabs on the home page) */
 const SECS=()=>IDX.sections&&IDX.sections.length?IDX.sections:[{id:'all',ar:'',en:'',chapters:IDX.chapters.map(c=>c.id)}];
@@ -508,16 +546,16 @@ function indexTree(){NODES={};PAR={};const w=(a,p)=>a.forEach(n=>{NODES[n.id]=n;
 const nodeTopics=n=>n.src&&CH[n.src.ch]?CH[n.src.ch].topics.filter(tp=>!n.src.grp||tp.grp===n.src.grp):[];
 function nodeOfTopic(c,tpid){const tp=topic(c,tpid);for(const id in NODES){const n=NODES[id];if(n.src&&n.src.ch===c&&(!n.src.grp||(tp&&tp.grp===n.src.grp)))return id}return null}
 const pathTo=id=>{const a=[];while(id&&NODES[id]){a.unshift(NODES[id]);id=PAR[id]}return a};
-const crumbIn=(id,extra)=>`<a href="#home">${t('home')}</a>${pathTo(id).map(n=>` ‹ <a href="#n-${n.id}">${esc(nm(n))}</a>`).join('')}${extra?' ‹ '+extra:''}`;
+const crumbIn=(id,extra)=>`<a href="#home">${t('home')}</a>${pathTo(id).map(n=>` ‹ <a href="#n-${n.id}">${md(nm(n))}</a>`).join('')}${extra?' ‹ '+extra:''}`;
 const crumbOf=(c,tpid)=>{const id=nodeOfTopic(c,tpid);return id?crumbIn(id):`<a href="#home">${t('home')}</a> ‹ <a href="#ch-${c}">${esc(nm(CH[c]))}</a>`};
 const cnt=(k,a,b,m)=>k===1?t(a):k===2?t(b):NUM(k)+' '+t(LANG==='ar'&&k>10?m+'1':m);
 function nodeStats(n){let tot=0,done=0,tc=0,rd=0;const go=x=>{for(const tp of nodeTopics(x)){tc++;if(S.read[x.src.ch+'/'+tp.id])rd++;for(const id of topicQs(tp)){tot++;if(S.answers[id])done++}}(x.kids||[]).forEach(go)};go(n);return{tot,done,tc,rd}}
 const nrow=(i,href,icon,title,sub,extra,cls)=>`<a class="nrow ${cls||''}" href="${href}"><span class="nn">${NUM(i)}</span>${icon?`<span class="ni">${icon}</span>`:''}<span class="nt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="nc">${CHEV}</span></a>`;
 function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{if(n.app==='fin')return nrow(i+1,'tartib.html',TICON,LANG==='en'?'My plans':'ترتيباتي','');if(/^https:\/\//.test(n.url||''))return nrow(i+1,esc(n.url)+'" target="_blank" rel="noopener',ICONS[n.icon]||'',esc(nm(n)),esc(L(n,'sub')||''));const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):n.href?esc(L(n,'sub')):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
-  return nrow(i+1,n.href||'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.done?`<span class="nbar"><i style="width:${pct(st.done,st.tot)}%"></i></span>`:'',!k&&!st.tc&&!n.href?'soon':'')}).join('')}</div>`}
+  return nrow(i+1,n.href||'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.tc?pbar(progOf(allOf(n))):'',!k&&!st.tc&&!n.href?'soon':'')}).join('')}</div>`}
 /* big icon tiles, for a node with "grid": true in index.json */
 function nodeGrid(list){return`<div class="ngrid">${list.map(n=>{const st=nodeStats(n),e=!(n.kids||[]).length&&!st.tc;
-  return`<a class="ntile ${e?'soon':''}" href="#n-${n.id}"><span class="nti">${ICONS[n.icon]||''}</span><b>${md(nm(n))}</b><small>${st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')}</small></a>`}).join('')}</div>`}
+  return`<a class="ntile ${e?'soon':''}" href="#n-${n.id}"><span class="nti">${ICONS[n.icon]||''}</span><b>${md(nm(n))}</b><small>${st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')}</small>${st.tc?pbar(progOf(allOf(n))):''}</a>`}).join('')}</div>`}
 function nodeView(id){
   const n=NODES[id];if(!n)return home();
   let body;const tps=nodeTopics(n);
@@ -525,16 +563,15 @@ function nodeView(id){
   else if(!tps.length)body=`<div class="empty">${ICONS[n.icon]||''}<p>${t('emptyP')}</p></div>`;
   else{const c=n.src.ch,gs=(CH[c].groups||[]).filter(g=>!n.src.grp&&tps.some(tp=>tp.grp===g.id));let i=0;
     const one=tp=>{const ids=topicQs(tp),d=ids.filter(x=>S.answers[x]).length,o=ids.filter(x=>S.answers[x]&&S.answers[x].ok).length,rd=S.read[c+'/'+tp.id];i++;
-      return nrow(i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),'',`<span class="nchips">${tp.pending?`<span class="chip">${t('pending')}</span>`:`<span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d&&d===ids.length?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>`}${tp.stars?`<span class="stars">${'★'.repeat(tp.stars)}</span>`:''}</span>`,tp.pending?'soon':(rd?'rd':''))};
-    const nr=tps.filter(tp=>S.read[c+'/'+tp.id]).length;
-    body=`<p class="rdsum">${t('readN')} ${NUM(nr)} ${t('of2')} ${NUM(tps.length)}</p>`+(gs.length>1?gs.map(g=>`<h3 class="grp">${esc(nm(g))}</h3><div class="nlist">${tps.filter(tp=>tp.grp===g.id).map(one).join('')}</div>`).join(''):`<div class="nlist">${tps.map(one).join('')}</div>`)}
-  V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+body;
+      return nrow(i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),'',`<span class="nchips">${tp.pending?`<span class="chip">${t('pending')}</span>`:`<span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d&&d===ids.length?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>`}${tp.stars?`<span class="stars">${'★'.repeat(tp.stars)}</span>`:''}</span>${tp.pending?'':pbar(tpProg(c,tp).p)}`,tp.pending?'soon':(rd?'rd':''))};
+    body=(gs.length>1?gs.map(g=>`<h3 class="grp">${md(nm(g))}</h3><div class="nlist">${tps.filter(tp=>tp.grp===g.id).map(one).join('')}</div>`).join(''):`<div class="nlist">${tps.map(one).join('')}</div>`)}
+  V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+(l=>l.length?nodeProgCard(l):'')(allOf(n))+body;
   scrollTo(0,0);
 }
 /* views */
 function home(){
-  const p=S.last;
-  const cont=p&&topic(p.c,p.tp)?`<a class="cont" href="#${posHash(p)}"><span class="ci">${CHEV}</span><span><b>${t('cont')}</b><small>${esc(posLabel(p))}</small></span></a>`:'';
+  const l=allOf(TREE()),r0=contOf(l),mq=S.mq&&/^mq/.test(S.mq.h||'')?`<a class="cont" href="#${esc(S.mq.h)}"><span class="ci">${CHEV}</span><span class="ct"><b>${t('contHere')}: ${t('maqam')}</b><small>${esc(S.mq.n)}</small></span></a>`:'';
+  const c0=nodeProgCard(l,'home'),cont=`<a class="sbar" href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>${t('searchP')}</span></a>`+(mq&&S.mq.t>((r0&&r0.t)||0)?mq+c0:c0+mq);
   V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
   scrollTo(0,0);
 }
@@ -557,7 +594,7 @@ function chapter(c){
   const cont=p&&topic(c,p.tp)?`<a class="btn" href="#${posHash(p)}"><span>${t('contCh')}<small>${esc(posLabel(p))}</small></span></a>`
     :`<a class="btn" href="#${posHash(firstPos(c))}"><span>${t('startCh')}<small>${t('firstTopic')}</small></span></a>`;
   V.innerHTML=`<div class="crumb"><a href="#sec-${secOf(c)}">${t('home')}</a></div>
-  <div class="thead"><h1>${esc(nm(ch))}</h1>${nm2(ch)?`<div class="sub en">${esc(nm2(ch))}</div>`:''}</div>
+  <div class="thead"><h1>${md(nm(ch))}</h1>${nm2(ch)?`<div class="sub en">${esc(nm2(ch))}</div>`:''}</div>
   <div class="stats"><div class="stat"><b>${NUM(s.done)}/${NUM(s.tot)}</b><span>${t('qsDone')}</span></div><div class="stat"><b>${NUM(pct(s.ok,s.done))}${PC()}</b><span>${t('acc')}</span></div><div class="stat"><b>${NUM(ch.topics.filter(x=>S.read[c+'/'+x.id]).length)}/${NUM(ch.topics.length)}</b><span>${t('readDone')}</span></div></div>
   ${cont}<h2 class="sec">${t('topics')}</h2>
   ${(ch.groups||[{id:null}]).map(g=>{const list=ch.topics.filter(tp=>!g.id||tp.grp===g.id);return (g.id?`<h3 class="grp">${esc(nm(g))}</h3>`:'')+list.map(tp=>{const i=ch.topics.indexOf(tp),ids=topicQs(tp),d=ids.filter(id=>S.answers[id]).length,o=ids.filter(id=>S.answers[id]&&S.answers[id].ok).length,rd=S.read[c+'/'+tp.id];
@@ -566,13 +603,15 @@ function chapter(c){
     return`<a class="row" href="#tp-${c}-${tp.id}"><span class="n">${NUM(i+1)}</span><span class="t"><b>${esc(nm(tp))}${tp.demo?`<span class="demo">${t('demo')}</span>`:''}</b>${nm2(tp)?`<span class="muted en" style="display:block">${esc(nm2(tp))}</span>`:''}
     <span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d===ids.length&&d?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>${tot}</span><span class="stars">${'★'.repeat(tp.stars||0)}</span></a>`}).join('')}).join('')}`;
 }
+const CLS=(c,l)=>`<span class="cls c${c}" dir="ltr">${LANG==='en'?'Class ':''}${c}${l?` <i>${l}</i>`:''}</span>`;
+const badge=x=>{const m=String(x).match(/^\*{0,2}(III|IIa|IIb|I)(?:\s([ABC][12]?))?\*{0,2}(\s*[:(].*)?$/);return m?CLS(m[1],m[2])+(m[3]?' '+md(m[3].replace(/^\s*:\s*/,'')):''):null};
 function block(b){
   if(b.t==='idea')return`<div class="idea"><span class="lb">${t('idea')}</span>${pts(L(b,'x'))}</div>`;
   if(b.t==='en')return`<div class="stem" lang="en" style="margin:10px 0;font-size:16px">${esc(b.x)}</div>`;
   if(b.t==='h')return`<h3>${md(L(b,'x'))}</h3>`;
   if(b.t==='p')return pts(L(b,'x'));
   if(b.t==='steps')return`<ol>${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ol>`;
-  if(b.t==='table')return`<div class="tw"><table><thead><tr>${L(b,'head').map(h=>`<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${L(b,'rows').map(r=>`<tr>${r.map(x=>`<td>${md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(b.t==='table'){const hd=L(b,'head'),rc=hd.map(x=>/درج|class|esc 20|التوصية/i.test(x));return`<div class="tw"><table><thead><tr>${L(b,'head').map(h=>`<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${L(b,'rows').map(r=>`<tr>${r.map((x,j)=>`<td>${rc[j]&&badge(x)||md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
   if(b.t==='note')return`<div class="note ${b.k}"><span class="lb2">${t('lbl')[b.k]||''}</span>${pts(L(b,'x'))}</div>`;
   if(b.t==='traps')return`<div class="traps"><span class="lb2">${t('traps')}</span><ul>${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`;
   if(b.t==='svg')return`<figure style="margin:8px 0">${b.svg}${b.cap?`<figcaption class="figc">${md(L(b,'cap'))}</figcaption>`:''}</figure>`;
@@ -586,23 +625,25 @@ function block(b){
 }
 /* filter kinds for the explanation blocks */
 const KIND=b=>b.t==='note'?({star:'star',trap:'trap',warn:'trap',new:'new'}[b.k]||''):b.t==='traps'?'trap':b.t==='table'?'tbl':(b.t==='svg'||b.t==='img')?'fig':'';
-const bk=b=>`<div class="bk"${KIND(b)?` data-k="${KIND(b)}"`:''}${b.t==='h'?' data-h="1"':''}>${block(b)}</div>`;
-let SPOS=null;
+const bk=(b,i)=>`<div class="bk" data-i="${i}"${KIND(b)?` data-k="${KIND(b)}"`:''}${b.t==='h'?' data-h="1"':''}>${block(b)}</div>`;
+let SPOS=null,JUMP=null,RES=false;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-res]');if(a)RES=true},true);
 function topicView(c,tpid,tab){
   const ch=CH[c],tp=topic(c,tpid); if(!tp)return chapter(c);
   const ids=topicQs(tp);
   const head=`<div class="crumb">${crumbOf(c,tpid)}</div>
-  <div class="thead"><h1>${esc(nm(tp))}</h1>${nm2(tp)?`<div class="sub en">${esc(nm2(tp))}</div>`:''}<span class="stars">${'★'.repeat(tp.stars||0)}</span>${tp.demo?`<span class="demo">${t('demoLong')}</span>`:''}</div>`;
+  <div class="thead"><h1>${md(nm(tp))}</h1>${nm2(tp)?`<div class="sub en">${esc(nm2(tp))}</div>`:''}<span class="stars">${'★'.repeat(tp.stars||0)}</span>${tp.demo?`<span class="demo">${t('demoLong')}</span>`:''}</div>`;
   const info=tp.info?`<div class="card" style="padding:10px 18px"><h3 style="margin:8px 0 4px">${t('bySrc')}</h3>${Object.entries(tp.info.by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${esc(k)}: ${NUM(v)}</span>`).join('')}<p class="muted" style="margin:6px 0 0">${NUM(tp.info.total)} ${t('qTotal')} · ${t('part2')}: ${NUM(tp.info.part2)}</p></div>`:'';
   if(tp.pending){V.innerHTML=head+`<div class="card"><p>${t('pendingP')}</p></div>`+info;scrollTo(0,0);return}
   const tl=(S.tpLast||{})[c+'/'+tpid];
-  const tcont=tl&&tl.m==='q'&&tab!=='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${t('setShort')} ${NUM(tl.s)}</small></span></a>`:(tl&&tab==='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${tl.m==='q'?t('setShort')+' '+NUM(tl.s):(tl.m==='quick'?t('tabS'):t('tabE'))}</small></span></a>`:'');
+  const g0=tpProg(c,tp),mw=ids.filter(id=>S.answers[id]&&!S.answers[id].ok).length,jmp=JUMP&&JUMP.c===c&&JUMP.tp===tpid?JUMP:null,want=jmp?jmp.sec:RES&&tl?tl.sec:null;JUMP=null;RES=false;
+  const tcont=progCard(g0.p,[`<b>${t('expP')}: ${NUM(g0.seen)} ${t('of2')} ${NUM(g0.secs)} ${LANG==='en'?'sections':'قسم'}</b>`,...(g0.qt?[`<b>${t('qsP')}: ${NUM(g0.qd)} ${t('of2')} ${NUM(g0.qt)}</b>`]:[])],(g0.started||tab==='q'?contBtn([{c,tp}],'tp'):'')+(mw?`<a class="btn alt mxb" href="#mx-${c}-${tpid}">${t('mistTp')} (${NUM(mw)})</a>`:''));
   if(tab==='card')mark({c,tp:tpid,m:'card'});
   if(tab==='quick')mark({c,tp:tpid,m:'quick'});
   const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${t('tabS')}</a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${t('tabE')}</a><a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${t('tabQ')} (${NUM(ids.length)})</a></nav>`;
   if(tab==='q'){
-    V.innerHTML=head+tcont+tabs+tp.sets.map((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:esc(L(set,'t'));
-      const gh=set.g&&(i===0||tp.sets[i-1].g!==set.g)?`<h3 class="grp">${esc(L(set,'g'))}</h3>`:'';
+    V.innerHTML=head+tcont+tabs+tp.sets.map((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:md(L(set,'t'));
+      const gh=set.g&&(i===0||tp.sets[i-1].g!==set.g)?`<h3 class="grp">${md(L(set,'g'))}</h3>`:'';
       const base=tp.sets.slice(0,i).reduce((a,x)=>a+setIds(x).length,0);
       const chips=`<div class="qchips">${si.map((id,j)=>{const a=S.answers[id];return`<a class="qc ${a?(a.ok?'ok':'bad'):''}" href="#qq-${c}-${tpid}-${base+j+1}">${NUM(base+j+1)}</a>`}).join('')}</div>`;
       return gh+`<div class="setbox"><a class="row" href="#qz-${c}-${tpid}-${i+1}"><span class="n">${NUM(i+1)}</span><span class="t"><b>${ttl}</b><span class="muted">${NUM(si.length)} ${t('qn')} · ${t('solvedN')} ${NUM(d)}${d?' · '+t('ok')+' '+NUM(o):''}</span></span></a>${chips}</div>`}).join('')+info;
@@ -619,12 +660,12 @@ function topicView(c,tpid,tab){
       const FK=[['all',t('fAll')],['star',t('fStar')],['trap',t('fTrap')],['tbl',t('fTbl')],['fig',t('fFig')],['new',t('fNew')]];
       const fil=Object.keys(cn).length?`<div class="tfil" role="group" aria-label="${t('fLabel')}">${FK.filter(([k])=>k==='all'||cn[k]).map(([k,lab])=>`<button class="fchip" data-f="${k}" aria-pressed="${k==='all'}">${lab}${k==='all'?'':` <span class="cn">${NUM(cn[k])}</span>`}</button>`).join('')}</div>`:'';
       body=fil+`<div class="acctl"><div class="sttl"><b>${md(nm(tp).replace(/\s*\([^)]*\)\s*$/,''))}</b><span id="spos"></span></div><button class="btn sm accb out" id="oa"><span aria-hidden="true">▾</span>${LANG==='en'?'Open all':'افتح الكل'}</button><button class="btn sm accb out" id="ca"><span aria-hidden="true">▴</span>${LANG==='en'?'Close all':'اقفل الكل'}</button></div>`+
-      list.map((x,i)=>{const sc=secs[x[0]],solo=sc.h.length===1&&sc.h[0]===x[1],hs=solo?(LANG==='en'||x[2]===x[1]?[]:[x[2]]):sc.h;return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${hs.length?`<small>${hs.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.filter(b=>!(solo&&b.t==='h')).map(bk).join('')}</div></details>`}).join('');
+      list.map((x,i)=>{const sc=secs[x[0]],solo=sc.h.length===1&&sc.h[0]===x[1],hs=solo?(LANG==='en'||x[2]===x[1]?[]:[x[2]]):sc.h;return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${hs.length?`<small>${hs.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.filter(b=>!(solo&&b.t==='h')).map(b=>bk(b,rest.indexOf(b))).join('')}<i class="send"></i></div></details>`}).join('');
     }else body=`<article class="card">${rest.map(block).join('')}</article>`;
     const rd0=!!S.read[c+'/'+tpid];
     V.innerHTML=head+tcont+tabs+idea.map(block).join('')+body+`
     <div class="gap"><button class="btn alt rdone${rd0?' on':''}" id="rdn" aria-pressed="${rd0}">${rd0?t('markedRead'):t('markRead')}</button><button class="btn" id="go">${t('goQ')}</button></div>`;
-    $('#rdn').onclick=()=>{const k=c+'/'+tpid,v=!S.read[k];if(v)S.read[k]=true;else delete S.read[k];save();const b=$('#rdn');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.textContent=v?t('markedRead'):t('markRead');if(v)toast(t('readToast'))};
+    $('#rdn').onclick=()=>{const k=c+'/'+tpid,v=!S.read[k];if(v)S.read[k]=true;else delete S.read[k];save();const b=$('#rdn');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.textContent=v?t('markedRead'):t('markRead');if(v)PARTY.go(1,pick(t('bravo')),t('expDone'));else if(S.sec)delete S.sec[k],save()};
     if(tab==='card'){
       try{document.documentElement.style.setProperty('--toph',($('.top')?$('.top').offsetHeight:56)+'px')}catch(e){}
       const OK='mrcp-open-'+c+'/'+tpid, ds=[...V.querySelectorAll('details.acc')];
@@ -636,11 +677,16 @@ function topicView(c,tpid,tab){
       $('#oa').onclick=()=>{ds.forEach(d=>d.open=true);sv()};$('#ca').onclick=()=>{ds.forEach(d=>d.open=false);sv()};
       const sp=$('#spos'),bar=V.querySelector('.acctl');
       const upd=()=>{const L=ds.filter(d=>!d.hidden);if(!L.length){sp.textContent='';return}const lim=bar.getBoundingClientRect().bottom+8;let k=0;L.forEach((d,j)=>{if(d.getBoundingClientRect().top<=lim)k=j});sp.textContent=`${t('secWord')} ${NUM(k+1)} ${t('of2')} ${NUM(L.length)}`};
-      if(SPOS)removeEventListener('scroll',SPOS);SPOS=()=>{if(!document.body.contains(sp)){removeEventListener('scroll',SPOS);SPOS=null;return}upd()};addEventListener('scroll',SPOS,{passive:true});upd();
+      const key=c+'/'+tpid,tick=()=>{const m=(S.sec||{})[key]||{};ds.forEach(d=>d.classList.toggle('seen',!!(S.read[key]||m[d.dataset.k])))};tick();let trk=0;
+      const track=()=>{if(!document.body.contains(sp)||V.classList.contains('filt'))return;const lim=bar.getBoundingClientRect().bottom+8,vh=innerHeight;let cur=null,ch=false;S.sec=S.sec||{};const m=S.sec[key]=S.sec[key]||{};
+        for(const d of ds){const b=d.getBoundingClientRect();if(!d.open||d.hidden)continue;if(b.top<=lim+vh*.35&&b.bottom>lim)cur=cur||d.dataset.k;const e=d.querySelector('.send').getBoundingClientRect();if(e.top<vh&&e.top>lim-vh*.5&&!m[d.dataset.k]){m[d.dataset.k]=1;ch=true}}
+        const l=S.tpLast&&S.tpLast[key];if(cur&&l&&l.sec!==cur){l.sec=cur;ch=true}if(ch){tick();if(!S.read[key]&&ds.every(d=>m[d.dataset.k])){S.read[key]=true;const x=$('#rdn');if(x){x.classList.add('on');x.setAttribute('aria-pressed',true);x.textContent=t('markedRead')}PARTY.go(1,pick(t('bravo')),t('expDone'))}save()}};
+      if(SPOS)removeEventListener('scroll',SPOS);SPOS=()=>{if(!document.body.contains(sp)){removeEventListener('scroll',SPOS);SPOS=null;return}upd();clearTimeout(trk);trk=setTimeout(track,500)};addEventListener('scroll',SPOS,{passive:true});upd();
       const fb=[...V.querySelectorAll('.fchip')];
       fb.forEach(b=>b.onclick=()=>{const f=b.dataset.f;fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
         ds.forEach(d=>{let any=false;d.querySelectorAll('.bk').forEach(e=>{const ok=f==='all'||e.dataset.k===f;e.hidden=!ok;if(ok&&!e.dataset.h)any=true});d.hidden=f!=='all'&&!any;if(f!=='all'&&any)d.open=true});
         V.classList.toggle('filt',f!=='all');lit();upd()});
+      if(want){const d=ds.find(x=>x.dataset.k===want);if(d){d.open=true;setTimeout(()=>{const k=jmp&&d.querySelector(`.bk[data-i="${jmp.i}"]`),e=k&&k.firstElementChild||d;scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-bar.offsetHeight-$('.top').offsetHeight-14));if(jmp&&e!==d){e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),2600)}},60)}}
     }
     $('#go').onclick=()=>{S.read[c+'/'+tpid]=true;save();location.hash='qz-'+c+'-'+tpid+'-1'};
   }
@@ -684,11 +730,12 @@ function navButtons(answered){
 }
 function answer(j){
   const id=QZ.ids[QZ.i], q=Q[id], ok=j===q.a, prev=S.answers[id];
-  QZ.picks[id]=j;
+  QZ.picks[id]=j;QZ.fresh=true;
   S.answers[id]={ok,n:(prev?prev.n:0)+1,t:Date.now(),p:j};
   if(QZ.meta.pos)mark(QZ.meta.pos);else save();
   paintMk();
-  showFeedback(j,true);
+  QZ.str=ok?(QZ.str||0)+1:0;
+  showFeedback(j,true);if(ok&&QZ.str&&QZ.str%5===0)PARTY.go(1,NUM(QZ.str)+t('streak'),pick(t('OK')));
 }
 function showFeedback(j,fresh){
   const id=QZ.ids[QZ.i], q=Q[id], ok=j===q.a;
@@ -701,6 +748,8 @@ function showFeedback(j,fresh){
   <div class="ban ${ok?'ok':'bad'}">${ok?t('right'):t('rightIs')+LET[q.a]}${msg?`<small>${esc(msg)}</small>`:''}</div>
   ${q.keys&&q.keys.length?`<div class="blk"><h3>${t('watch')}</h3><ul>${q.keys.map(k=>`<li><span class="kw" lang="en">${esc(k.k)}</span> ${md(L(k,'n'))}</li>`).join('')}</ul></div>`:''}
   <div class="blk"><h3>${t('whyA')}${LET[q.a]}</h3><p style="margin:0">${md(L(q,'why'))}</p></div>
+  ${q.rec&&q.rec.length?`<div class="recs"><h3>${t('recT')}</h3>${q.rec.map(x=>`<div class="rec">${CLS(x.c,x.l)}<p>${md(x.x)}</p></div>`).join('')}</div>`:''}
+  ${q.say?`<div class="say"><span class="lb2">${t('sayT')}</span><p>${md(q.say)}</p></div>`:''}
   ${wrong.length?`<div class="blk"><h3>${t('whyW')}</h3><ul>${wrong.map(([k,x])=>`<li><span class="lt">${LET[k]}</span>${md(x)}</li>`).join('')}</ul></div>`:''}
   ${q.trap?`<div class="traps"><span class="lb2">${t('trap')}</span>${md(L(q,'trap'))}</div>`:''}
   ${q.links?block({t:'links',items:q.links}):''}
@@ -711,12 +760,16 @@ function summary(){
   const {ids,meta}=QZ;
   const ok=ids.filter(id=>{const p=pickOf(id);return p!=null&&p===Q[id].a}).length;
   const p=pct(ok,ids.length);
-  const m=p>=80?t('s80'):p>=50?t('s50'):t('s0');
+  const m=p>=80?t('s80'):p>=50?t('s50'):t('s0'),wr=ids.filter(id=>{const p=pickOf(id);return p!=null&&p!==Q[id].a}),na=ids.filter(id=>pickOf(id)==null).length;
   const nx=meta.next&&meta.next();
-  V.innerHTML=`<div class="crumb">${meta.crumb()}</div><section class="sum"><b>${NUM(ok)}${t('of')}${NUM(ids.length)}</b><h2>${m}</h2></section>
+  V.innerHTML=`<div class="crumb">${meta.crumb()}</div><section class="sum"><b>${NUM(ok)}${t('of')}${NUM(ids.length)}</b><h2>${wr.length||na?m:t('bravoFull')}</h2>${na?`<p class="muted">${NUM(na)} ${t('notAns')}</p>`:''}</section>
+  ${wr.length?`<button class="btn rev" id="rw">${meta.rev?t('revAgain'):t('revW')} (${NUM(wr.length)})</button><h3 class="grp">${t('wrongL')}</h3><div class="wl">${wr.map(id=>`<button class="qli" data-w="${ids.indexOf(id)}"><b>${NUM((meta.base||0)+ids.indexOf(id)+1)}</b><span lang="en" dir="ltr">${esc0(DEC(Q[id].stem.replace(/\[\[|\]\]/g,'')).slice(0,110))}…</span><i>✗</i></button>`).join('')}</div>`:''}
   <div class="gap">${nx?`<a class="btn" href="#${nx[0]}">${esc(nx[1])}</a>`:''}
   <button class="btn alt" id="rt">${t('retry')}</button>${meta.back?`<a class="btn alt" href="#${meta.back}">${esc(meta.backLabel())}</a>`:''}</div>`;
-  $('#rt').onclick=()=>startQuiz(ids,meta,true);
+  $('#rt').onclick=()=>{PARTY.stop();startQuiz(ids,meta,true)};
+  if($('#rw'))$('#rw').onclick=()=>startQuiz(wr,{...meta,rev:true,base:0,pos:null},true);
+  V.querySelectorAll('.wl .qli').forEach(b=>b.onclick=()=>{QZ.done=false;QZ.i=+b.dataset.w;qRender()});
+  if(QZ.fresh&&!na){QZ.fresh=false;const w=pick(t('bravo'));if(!wr.length)PARTY.go(3,meta.rev?t('clean'):w,meta.rev?w:t('bravoFull'),t('voice'));else if(p>=80)PARTY.go(2,w,t('bravoGood'),t('voice'))}
   scrollTo(0,0);
 }
 function quizSet(c,tpid,s,at){
@@ -725,7 +778,7 @@ function quizSet(c,tpid,s,at){
   const ti=ch.topics.indexOf(tp), nt=ch.topics[ti+1];
   const base=tp.sets.slice(0,s-1).reduce((a,x)=>a+setIds(x).length,0);
   startQuiz(set,{pos:{c,tp:tpid,m:'q',s},base,
-    crumb:()=>`${crumbOf(c,tpid)} ‹ <a href="#tp-${c}-${tpid}">${esc(nm(tp))}</a> ‹ ${Array.isArray(set0)?t('setShort')+' '+NUM(s):esc(L(set0,'t'))}`,
+    crumb:()=>`${crumbOf(c,tpid)} ‹ <a href="#tp-${c}-${tpid}">${md(nm(tp))}</a> ‹ ${Array.isArray(set0)?t('setShort')+' '+NUM(s):md(L(set0,'t'))}`,
     next:()=>tp.sets[s]?[`qz-${c}-${tpid}-${s+1}`,t('nextSet')]:nt?[`tp-${c}-${nt.id}`,t('nextTopic')+nm(nt)]:null,
     back:`ts-${c}-${tpid}`,backLabel:()=>t('allSets')},false,at);
   mark({c,tp:tpid,m:'q',s});
@@ -736,16 +789,40 @@ function mistakesView(){
   V.innerHTML=`<div class="crumb"><a href="#home">${t('home')}</a></div><div class="thead"><h1>${t('mist')}</h1></div>
   <p class="muted">${t('mistP')}</p>
   ${ids.length?`<button class="btn" id="go">${t('solveMist')} (${NUM(ids.length)})</button>`+Object.entries(groups).map(([k,v])=>{const[c,tpid]=k.split('/');const tp=topic(c,tpid);
-    return`<a class="row" href="#tp-${c}-${tpid}"><span class="t"><b>${esc(nm(tp))}</b><span class="muted">${esc(nm(CH[c]))} · ${NUM(v.length)} ${t('qn')}</span></span></a>`}).join('')
+    return`<a class="row" href="#mx-${c}-${tpid}"><span class="t"><b>${md(nm(tp))}</b><span class="muted">${esc(nm(CH[c]))} · ${NUM(v.length)} ${t('qn')}</span></span></a>`}).join('')
   :`<div class="card"><p>${t('noMist')}</p></div>`}`;
-  if(ids.length)$('#go').onclick=()=>{startQuiz(ids,{crumb:()=>`<a href="#mistakes">${t('mist')}</a>`,back:'mistakes',backLabel:()=>t('backMist')},true)};
+  if(ids.length)$('#go').onclick=()=>{startQuiz(ids,{crumb:()=>`<a href="#mistakes">${t('mist')}</a>`,rev:true,back:'mistakes',backLabel:()=>t('backMist')},true)};
+}
+function mistTopic(c,tpid){const tp=topic(c,tpid);if(!tp)return mistakesView();const ids=topicQs(tp).filter(id=>S.answers[id]&&!S.answers[id].ok);if(!ids.length)return mistakesView();
+  startQuiz(ids,{rev:true,crumb:()=>`<a href="#mistakes">${t('mist')}</a> ‹ <a href="#tp-${c}-${tpid}">${md(nm(tp))}</a>`,back:`ts-${c}-${tpid}`,backLabel:()=>t('allSets')},true)}
+/* search page */
+let FQ={q:'',k:'all',n:30,y:0};
+function findView(){
+  FIND.build(CH,secsOf,topicQs);
+  const rec=()=>{try{return JSON.parse(localStorage.getItem('ewz-find')||'[]')}catch(e){return[]}},SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  V.innerHTML=`<div class="crumb"><a href="#home">${t('home')}</a></div><div class="thead"><h1>${t('search')}</h1></div>
+  <form class="sform" id="sf" role="search"><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${t('searchP')}" aria-label="${t('search')}" dir="auto" value="${esc(FQ.q)}">${SR?`<button type="button" class="btn mic" id="sm" aria-label="${t('speak')}" title="${t('speak')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:''}</form><div id="sr" aria-live="polite"></div>`;
+  const inp=$('#sq'),out=$('#sr');
+  const keep=()=>{const q=FQ.q.trim();if(q.length<2)return;try{localStorage.setItem('ewz-find',JSON.stringify([q,...rec().filter(x=>x!==q)].slice(0,8)))}catch(e){}};
+  const draw=()=>{const q=FQ.q.trim();
+    if(q.length<2){const r=rec();out.innerHTML=`<p class="muted">${t('searchHint')}</p>${r.length?`<h3 class="grp">${t('recentS')}</h3><div class="tfil">${r.map(x=>`<button class="fchip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`;out.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{FQ.q=inp.value=b.dataset.q;FQ.k='all';FQ.n=30;draw()});return}
+    const f=FIND.find(q),by={all:f.r,t:f.r.filter(x=>x.e.k==='t'),b:f.r.filter(x=>x.e.k==='b'),q:f.r.filter(x=>x.e.k==='q')},list=by[FQ.k]||f.r;
+    out.innerHTML=(f.r.length?`${f.fix?`<p class="fixp">${t('meant')}<b>${esc(f.fix)}</b></p>`:f.part?`<p class="fixp">${t('partRes')}</p>`:''}<div class="tfil">${[['all','kAll'],['t','kT'],['b','kB'],['q','kQ']].filter(([k])=>by[k].length).map(([k,l])=>`<button class="fchip" data-f2="${k}" aria-pressed="${FQ.k===k}">${t(l)} <span class="cn">${NUM(by[k].length)}</span></button>`).join('')}</div>`:`<div class="empty"><p>${t('noRes')}</p></div>`)
+     +list.slice(0,FQ.n).map((x,i)=>{const e=x.e,tp=topic(e.c,e.tp),tag=e.k==='t'?t('kT'):e.k==='q'?`${t('q')} ${NUM(e.q)}`:LANG==='en'?t('kB'):e.sn,s=iso(esc0(FIND.snip(DEC(e.x),f.T)).replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>'));
+       return`<button class="sres" data-i="${i}"><span class="sh"><b>${md(nm(tp).replace(/\s*\([^)]*\)\s*$/,''))}</b><span class="chip k${e.k}">${md(tag)}</span></span>${e.k==='t'?'':`<span class="sx"${e.k==='q'?' dir="auto"':''}>${s}</span>`}</button>`}).join('')+(list.length>FQ.n?`<button class="btn alt" id="smo">${t('more')}</button>`:'');
+    out.querySelectorAll('[data-f2]').forEach(b=>b.onclick=()=>{FQ.k=b.dataset.f2;FQ.n=30;draw()});if($('#smo'))$('#smo').onclick=()=>{FQ.n+=40;draw()};
+    out.querySelectorAll('.sres').forEach(b=>b.onclick=()=>{const e=list[+b.dataset.i].e;keep();FQ.y=scrollY;if(e.k==='q')location.hash=`qq-${e.c}-${e.tp}-${e.q}`;else{if(e.k==='b')JUMP={c:e.c,tp:e.tp,sec:e.s,i:e.i};location.hash=`tp-${e.c}-${e.tp}`}})};
+  let h=0;inp.oninput=()=>{clearTimeout(h);h=setTimeout(()=>{FQ.q=inp.value;FQ.k='all';FQ.n=30;draw()},160)};
+  $('#sf').onsubmit=e=>{e.preventDefault();clearTimeout(h);FQ.q=inp.value;keep();draw();inp.blur()};
+  if($('#sm'))$('#sm').onclick=()=>{try{const r=new SR();r.lang=LANG==='en'?'en-US':'ar-EG';r.onresult=e=>{FQ.q=inp.value=e.results[0][0].transcript;FQ.k='all';FQ.n=30;draw()};const b=$('#sm');b.classList.add('rec');r.onend=()=>b.classList.remove('rec');r.start()}catch(e){}};
+  draw();if(FQ.q)scrollTo(0,FQ.y);else{scrollTo(0,0);inp.focus()}
 }
 
 function route(){
   if(!IDX)return;
-  QZ=null; paintMk(); paintHeader();
+  QZ=null; V.classList.remove('filt'); paintMk(); paintHeader();
   const h=(location.hash||'#home').slice(1), p=h.split('-');
-  const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('#hm').hidden=isHome;$('.ttl').style.visibility='hidden';
+  const isHome=(h==='home'||h===''||p[0]==='sec');$('#bk').hidden=isHome;$('#hm').hidden=isHome;$('#ins').hidden=!isHome||STANDALONE();$('.ttl').style.visibility='hidden';
   indexTree();
   if(p[0]==='sec'){const id=p.slice(1).join('-');NODES[id]?nodeView(id):home()}
   else if(p[0]==='fin'||h==='n-fin'){let k=0;try{k=+sessionStorage.getItem('ewz-t1-ok')||0}catch(e){}if(Date.now()-k>6e5)return location.replace('tartib.html');sessionStorage.setItem('ewz-t1-ok',Date.now());FIN.view(V,p[0]==='fin'?p.slice(1):[])}
@@ -758,11 +835,13 @@ function route(){
   else if(p[0]==='qz')quizSet(p[1],p.slice(2,-1).join('-'),+p[p.length-1]);
   else if(p[0]==='qq'){const c=p[1],tpid=p.slice(2,-1).join('-'),n=+p[p.length-1],tp=topic(c,tpid);if(!tp)return home();let k=n-1,s=1;for(const x of tp.sets){const L2=setIds(x).length;if(k<L2)break;k-=L2;s++}quizSet(c,tpid,s,k)}
   else if(h==='mistakes')mistakesView();
-  else if(p[0]==='mq')MQ.show();
+  else if(p[0]==='mq'){MQ.show();if(p[1]==='u')setTimeout(()=>{const x=V.querySelector('h1');if(x&&location.hash.slice(1)===h){S.mq={h,n:x.textContent.slice(0,80),t:Date.now()};save()}},900)}
+  else if(h==='find')findView();
+  else if(p[0]==='mx')mistTopic(p[1],p.slice(2).join('-'));
   else home();
 }
 window.EWZ={esc,md,block,toast,ICONS};
-addEventListener('hashchange',()=>{depth++;$('#sheet').hidden=true;route()});
+addEventListener('hashchange',()=>{depth++;PARTY.stop();$('#sheet').hidden=true;route()});
 paintHeader();
 
 (async()=>{
@@ -794,6 +873,37 @@ document.addEventListener('click',e=>{const i=e.target.closest('main figure img,
 document.getElementById('zoomx').onclick=x;z.onclick=e=>{if(e.target===z||e.target===b)x()};addEventListener('keydown',e=>{if(e.key==='Escape')x()});addEventListener('hashchange',x);
 }
 </script>
+<style id="study2">
+/* headings that read as headings */
+h1,h2,h3,.nt b,.at b,.fchip,.btn,.tabs a,.row .t b{-webkit-text-stroke:.35px currentColor}
+main .card h3,main .ab h3{font-size:1.2em;font-weight:800;line-height:1.6;color:var(--br);margin:26px 0 10px;padding:7px 14px;background:color-mix(in srgb,var(--br) 9%,transparent);border-inline-start:7px solid var(--br);border-radius:10px}
+main .ab .bk:first-child h3{margin-top:10px}main .thead h1{line-height:1.6}main h3.grp{font-size:1.14em;font-weight:800;border-bottom:3px solid var(--acc);padding-bottom:5px;margin:26px 0 8px}
+html details.acc .at b{font-size:1.14em;line-height:1.6}html details.acc>summary{min-height:64px}
+html[dir=rtl] .sub.en,html[dir=rtl] .muted.en{text-align:right}main h1,main h2,main h3,main li,main p,main td,main th{text-align:start}main .sum h2,main .sum p,main .empty p,main .priv{text-align:center}
+.tabs a{border:2px solid var(--line);border-bottom-width:4px}.tabs a.on{border-color:var(--br)}
+.btn.alt{border:2px solid color-mix(in srgb,var(--br) 45%,var(--line));color:var(--br);font-weight:800}.btn{box-shadow:0 3px 0 color-mix(in srgb,var(--br) 55%,#000)}.btn.alt,.btn.accb.out{box-shadow:0 3px 0 var(--line)}.btn:active{transform:translateY(2px);box-shadow:none}
+html details.acc.seen .an{position:relative}html details.acc.seen .an::after{content:'✓';position:absolute;bottom:-5px;inset-inline-end:-6px;width:18px;height:18px;border-radius:50%;background:var(--ok);color:var(--card);font:800 11px/18px Inter;text-align:center}
+.send{display:block;height:1px}.flash{border-radius:12px;animation:fl 2.4s}@keyframes fl{0%,60%{background:var(--hl);box-shadow:0 0 0 8px var(--hl)}100%{background:transparent;box-shadow:none}}
+/* progress and continue */
+.pgl{display:flex;align-items:center;gap:8px;margin-top:5px;max-width:260px;width:100%}.pgl .nbar{flex:1;margin:0;height:7px;max-width:none}.pgl b{flex:none;font:700 13px/1.5 Inter,var(--af)!important;color:var(--mute);-webkit-text-stroke:0}.pgl.full .nbar i{background:var(--ok)}.pgl.full b{color:var(--ok)}.ntile .pgl{justify-content:center}
+.pcard{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:14px;margin:12px 0 16px;display:grid;gap:12px}.pcr{display:flex;align-items:center;gap:14px}.pcr p{margin:0;line-height:1.7;font-size:.92em}.pcr p+p{color:var(--mute)}
+.ring{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 76%,transparent 78%),conic-gradient(var(--br) calc(var(--p)*1%),var(--soft) 0)}.ring.full{background:radial-gradient(closest-side,var(--card) 76%,transparent 78%),conic-gradient(var(--ok) 100%,var(--ok) 0)}.ring b{font:800 18px/1 Inter,var(--af);color:var(--br)}.ring.full b{color:var(--ok)}
+main .cont{margin:0;background:var(--br);color:var(--brink);border-color:var(--br);min-height:60px;box-shadow:0 3px 0 color-mix(in srgb,var(--br) 55%,#000)}main .cont small{color:inherit;opacity:.88;font-size:.8em}main .cont .ci{background:var(--brink);color:var(--br)}main .cont+.pcard,main .pcard+.cont{margin-top:12px}main .cont:focus-visible,.sbar:focus-visible,.sres:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.alldone{margin:0;font-weight:800;color:var(--ok)}.mxb{min-height:48px;padding:8px 14px;color:var(--bad)!important;border-color:var(--bad)!important}
+/* search */
+.sbar{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 16px;margin:8px 0 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--mute);text-decoration:none;font-size:.9em;line-height:1.5}.sbar svg,.mic svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--br);stroke-width:2.4;stroke-linecap:round}.mic svg{stroke:currentColor}
+.sform{display:flex;gap:8px;margin:12px 0;position:sticky;top:calc(var(--toph,56px) + 6px);z-index:4}.sform input{flex:1;min-height:56px;padding:8px 16px;border:2.5px solid var(--br);border-radius:16px;background:var(--card);color:var(--ink);font:600 18px/1.5 Inter,var(--af)}.sform input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}.sform .mic{width:56px;flex:none;padding:0}.mic.rec{background:var(--bad)}
+.sres{display:block;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-inline-start:6px solid var(--br);border-radius:14px;padding:10px 14px;margin:10px 0;line-height:1.75}.sh{display:flex;align-items:start;justify-content:space-between;gap:8px}.sh b{line-height:1.5}.sh .chip{flex:none;margin:0;max-width:46%}.sx{display:block;font-size:.88em;margin-top:4px}.kq{background:var(--okbg);color:var(--ok)}.fixp{margin:6px 0;padding:8px 14px;border-radius:12px;background:var(--box);font-size:.9em}
+/* recommendations */
+.cls{display:inline-block;min-width:44px;text-align:center;padding:1px 10px;border-radius:9px;font:800 14px/1.8 Inter,sans-serif;color:#fff;white-space:nowrap}.cls i{font-style:normal;font-weight:600;opacity:.92}.cI{background:#1f6b45}.cIIa{background:#8a6a1f}.cIIb{background:#b4531a}.cIII{background:#ad2a22}
+.recs{border:2.5px solid var(--ok);border-radius:18px;padding:12px 16px;background:var(--okbg)}.recs h3{color:var(--ok);font-size:1.08em}.rec{display:flex;gap:12px;align-items:flex-start;margin-top:8px}.rec .cls{flex:none;margin-top:6px}.rec p{margin:0;font-weight:700}
+.say{border:2px dashed var(--acc);border-radius:18px;padding:12px 16px;background:var(--box)}.say .lb2{background:var(--acc);color:var(--brink)}.say p{margin:6px 0 0}
+.btn.rev{background:var(--bad);color:var(--card);margin:4px 0 8px;box-shadow:0 3px 0 color-mix(in srgb,var(--bad) 55%,#000)}.wl{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.wl .qli:first-child{border-top:0}.wl .qli i{color:var(--bad);font-weight:800}
+/* party */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41}
+.bravo{position:fixed;inset-inline:16px;top:30%;z-index:42;margin:auto;max-width:440px;text-align:center;background:var(--br);color:var(--brink);border:4px solid var(--acc);border-radius:26px;padding:20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:brv .6s cubic-bezier(.2,1.8,.4,1)}.bravo b{display:block;font:800 clamp(30px,9vw,46px)/1.4 Inter,var(--af);-webkit-text-stroke:.6px currentColor}.bravo span{font-size:1.02em}
+@keyframes brv{0%{transform:scale(.2) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:none}}
+</style>
 <style id="ecgnotes">html .note.pic{border-inline-start-color:var(--acc)}html .note.pic .lb2{background:var(--acc);color:var(--brink)}html .note.drug{border-inline-start-color:var(--ok)}html .note.drug .lb2{background:var(--ok);color:var(--brink)}html .note.see{border-inline-start-color:var(--info)}html .note.see .lb2{background:var(--info);color:var(--brink)}</style>
 </body>
 </html>
