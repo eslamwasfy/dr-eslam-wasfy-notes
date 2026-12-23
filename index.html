@@ -125,6 +125,18 @@ h2.sec{font-size:1.2em;margin:24px 0 8px}
 .inst{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 4px;padding:10px 14px;border-radius:16px;border:1.5px dashed var(--acc);background:transparent;color:inherit;text-align:start}
 .inst .ii{flex:none;width:36px;height:36px;border-radius:50%;background:var(--br);color:var(--brink);display:grid;place-items:center}.inst .ii svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .inst b{display:block;line-height:1.5}.inst small{display:block;color:var(--mute);font-size:.78em;line-height:1.5}
+.tfil{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);border-bottom-width:3px;color:var(--br);font:700 .82em/1.2 "Inter",var(--af);cursor:pointer}
+.fchip .cn{min-width:24px;height:22px;padding:0 6px;border-radius:11px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink);display:inline-grid;place-items:center;font-size:.9em}
+.fchip[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--brink)}.fchip[aria-pressed=true] .cn{background:rgba(255,255,255,.22);color:var(--brink)}
+[data-theme=wine] .fchip[aria-pressed=true]{background:#7a1f35;border-color:#7a1f35;color:#f3d999}
+.fchip:active{transform:translateY(2px);border-bottom-width:1.5px}
+.bk{display:contents}.bk[hidden],details.acc[hidden]{display:none!important}
+.acctl{flex-wrap:wrap}.sttl{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.86em;line-height:1.5}.sttl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--br)}
+.sttl #spos{flex:none;padding:2px 12px;border-radius:12px;background:color-mix(in srgb,var(--br) 12%,transparent);color:var(--br);font-weight:700;font-size:.92em}
+.btn.rdone.on{background:var(--okbg);color:var(--ok);border:1.5px solid var(--ok)}
+.rdsum{margin:2px 2px 0;font-weight:700;color:var(--ok);font-size:.88em}
+.nrow.rd .nn{position:relative}.nrow.rd .nn::after{content:'✓';position:absolute;bottom:-3px;inset-inline-end:-3px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font:800 12px/20px "Inter";text-align:center;box-shadow:0 0 0 2px var(--card)}
 .priv{text-align:center;color:var(--mute);font-size:.78em;margin:26px 0 6px;line-height:1.7}
 .isteps{padding-inline-start:22px;margin:4px 0}.isteps li{margin:6px 0;line-height:1.8}
 </style>
@@ -291,7 +303,7 @@ const T={
   s80:'مجموعة ممتازة، ربنا يكرمك',s50:'كويس، راجع اللي غلطت فيه وكمّل',s0:'ولا يهمك، ارجع للشرح مرة كمان وبعدين جرّب تاني',
   mistP:'كل سؤال غلطت فيه آخر مرة بيفضل هنا، ولما تحله صح بيخرج لوحده.',solveMist:'حل أخطائي',noMist:'مفيش أخطاء دلوقتي. كمّل كده.',backMist:'رجوع لأخطائي',
   settings:'الإعدادات',theme:'الوضع',tLight:'نهاري عاجي',tGreen:'ليلي نبيتي',tBlack:'ليلي أسود',font:'الخط',size:'حجم الكلام',sS:'أصغر',sM:'عادي',sL:'أكبر',close:'تمام',
-  fSheikh:'خط برنامج القرآن، الأوضح',priv:'ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.',instB:'ثبّت البرنامج على جهازك',instS:'يفتح من أيقونة زي أي تطبيق، على الموبايل والكمبيوتر',instDone:'البرنامج اتثبت. هتلاقيه بأيقونة القلب واسمه Dr EWZ Notes.',instNoPrompt:'المتصفح ده مش بيدّي زرار تثبيت مباشر، فاتبع الخطوات اللي تحت حسب جهازك.',iIos:'آيفون أو آيباد (من Safari)',iIosS:['افتح الموقع من Safari.','دوس زرار المشاركة (المربع اللي طالع منه سهم).','اختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم «إضافة».'],iAnd:'أندرويد (من Chrome)',iAndS:['افتح الموقع من Chrome.','دوس النقط التلاتة فوق.','اختار «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».'],iPc:'الكمبيوتر (Chrome أو Edge)',iPcS:['افتح الموقع من Chrome أو Edge.','دوس أيقونة التثبيت في آخر شريط العنوان، أو من القائمة: «حفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».','في ويندوز هتلاقيه في قائمة Start، وتقدر تثبّته في شريط المهام.'],fAmiri:'أميري',oneSec:'قسم واحد',twoSec:'قسمين',secs:'أقسام',secs1:'قسم',oneTp:'موضوع واحد',twoTp:'موضوعين',tps:'مواضيع',tps1:'موضوع',soonN:'لسه بيتجهز',emptyP:'لسه مفيش مواضيع هنا. ابعتلي المادة وهحطها في مكانها.',fAmiriq:'أميري قرآن، قريب من العثماني',fSch:'شهرزاد، واضح جدًا',fNaskh:'نوتو نسخ',fCairo:'القاهرة، حديث',
+  fSheikh:'خط برنامج القرآن، الأوضح',priv:'ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.',fLabel:'فلتر الشرح',fAll:'الكل',fStar:'★ مهم للامتحان',fTrap:'الفخاخ والتصحيحات',fTbl:'الجداول',fFig:'الرسومات والصور',fNew:'التحديثات',markRead:'علّم إنك قريت الموضوع ده',markedRead:'✓ قريت الموضوع ده',readToast:'اتعلّم إنك قريت الموضوع',secWord:'القسم',of2:'من',readN:'قريت',instB:'ثبّت البرنامج على جهازك',instS:'يفتح من أيقونة زي أي تطبيق، على الموبايل والكمبيوتر',instDone:'البرنامج اتثبت. هتلاقيه بأيقونة القلب واسمه Dr EWZ Notes.',instNoPrompt:'المتصفح ده مش بيدّي زرار تثبيت مباشر، فاتبع الخطوات اللي تحت حسب جهازك.',iIos:'آيفون أو آيباد (من Safari)',iIosS:['افتح الموقع من Safari.','دوس زرار المشاركة (المربع اللي طالع منه سهم).','اختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم «إضافة».'],iAnd:'أندرويد (من Chrome)',iAndS:['افتح الموقع من Chrome.','دوس النقط التلاتة فوق.','اختار «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».'],iPc:'الكمبيوتر (Chrome أو Edge)',iPcS:['افتح الموقع من Chrome أو Edge.','دوس أيقونة التثبيت في آخر شريط العنوان، أو من القائمة: «حفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».','في ويندوز هتلاقيه في قائمة Start، وتقدر تثبّته في شريط المهام.'],fAmiri:'أميري',oneSec:'قسم واحد',twoSec:'قسمين',secs:'أقسام',secs1:'قسم',oneTp:'موضوع واحد',twoTp:'موضوعين',tps:'مواضيع',tps1:'موضوع',soonN:'لسه بيتجهز',emptyP:'لسه مفيش مواضيع هنا. ابعتلي المادة وهحطها في مكانها.',fAmiriq:'أميري قرآن، قريب من العثماني',fSch:'شهرزاد، واضح جدًا',fNaskh:'نوتو نسخ',fCairo:'القاهرة، حديث',
   lbl:{star:'مهم للامتحان',warn:'تصحيح',new:'تحديث',add:'إضافة MRCP',link:'شابتر تاني',trap:'فخ',miss:'جزء ناقص'},traps:'فخاخ الامتحان',
   OK:['برافو عليك يا دكتور','ممتاز، بارك الله فيك','كده صح، شد حيلك','الله ينوّر، كمّل','إجابة دكتور شاطر','حلو أوي، ماشي صح'],
   BAD:['ولا يهمك، الغلطة دي اتسجلت في أخطائي وهترجعلها','الغلط هنا أحسن ألف مرة من الغلط في الامتحان','معلش، اقرا الشرح كويس وهتفتكرها على طول','كده الفخ ده مش هيضحك عليك تاني إن شاء الله']},
@@ -306,7 +318,7 @@ const T={
   s80:'Excellent set, well done',s50:'Good: review what you missed and carry on',s0:'No problem: reread the card, then try again',
   mistP:'Every question you got wrong last time stays here until you answer it correctly.',solveMist:'Solve my mistakes',noMist:'No mistakes right now. Keep going.',backMist:'Back to mistakes',
   settings:'Settings',theme:'Theme',tLight:'Day, ivory',tGreen:'Night, burgundy',tBlack:'Night, black',font:'Arabic font',size:'Text size',sS:'Smaller',sM:'Normal',sL:'Larger',close:'Done',
-  fSheikh:'Quran app font (clearest)',priv:'Personal study notes, not for publication or distribution.',instB:'Install the app on this device',instS:'Opens from an icon like any app, on phone and computer',instDone:'Installed. Look for the heart icon named Dr EWZ Notes.',instNoPrompt:'This browser has no direct install button, so follow the steps for your device below.',iIos:'iPhone or iPad (Safari)',iIosS:['Open the site in Safari.','Tap the Share button (square with an arrow).','Choose Add to Home Screen, then Add.'],iAnd:'Android (Chrome)',iAndS:['Open the site in Chrome.','Tap the three dots at the top.','Choose Install app or Add to Home screen.'],iPc:'Computer (Chrome or Edge)',iPcS:['Open the site in Chrome or Edge.','Click the install icon at the end of the address bar, or menu: Save and share, then Install page as app.','On Windows it appears in the Start menu; you can pin it to the taskbar.'],fAmiri:'Amiri',oneSec:'1 section',twoSec:'2 sections',secs:'sections',oneTp:'1 topic',twoTp:'2 topics',tps:'topics',soonN:'coming soon',emptyP:'No topics here yet. Send me the material and I will place it here.',fAmiriq:'Amiri Quran (close to Uthmani)',fSch:'Scheherazade (very clear)',fNaskh:'Noto Naskh',fCairo:'Cairo (modern)',
+  fSheikh:'Quran app font (clearest)',priv:'Personal study notes, not for publication or distribution.',fLabel:'Filter the explanation',fAll:'All',fStar:'★ Exam points',fTrap:'Traps and corrections',fTbl:'Tables',fFig:'Figures',fNew:'Updates',markRead:'Mark this topic as read',markedRead:'✓ Topic read',readToast:'Marked as read',secWord:'Section',of2:'of',readN:'Read',instB:'Install the app on this device',instS:'Opens from an icon like any app, on phone and computer',instDone:'Installed. Look for the heart icon named Dr EWZ Notes.',instNoPrompt:'This browser has no direct install button, so follow the steps for your device below.',iIos:'iPhone or iPad (Safari)',iIosS:['Open the site in Safari.','Tap the Share button (square with an arrow).','Choose Add to Home Screen, then Add.'],iAnd:'Android (Chrome)',iAndS:['Open the site in Chrome.','Tap the three dots at the top.','Choose Install app or Add to Home screen.'],iPc:'Computer (Chrome or Edge)',iPcS:['Open the site in Chrome or Edge.','Click the install icon at the end of the address bar, or menu: Save and share, then Install page as app.','On Windows it appears in the Start menu; you can pin it to the taskbar.'],fAmiri:'Amiri',oneSec:'1 section',twoSec:'2 sections',secs:'sections',oneTp:'1 topic',twoTp:'2 topics',tps:'topics',soonN:'coming soon',emptyP:'No topics here yet. Send me the material and I will place it here.',fAmiriq:'Amiri Quran (close to Uthmani)',fSch:'Scheherazade (very clear)',fNaskh:'Noto Naskh',fCairo:'Cairo (modern)',
   lbl:{star:'Exam point',warn:'Correction',new:'Update',add:'MRCP addition',link:'Other chapter',trap:'Trap',miss:'Missing part'},traps:'Exam traps',
   OK:['Well done, doctor','Excellent','Correct, keep going','Spot on','That is how a strong doctor answers','Great, you are on track'],
   BAD:['No problem: this one is saved in your mistakes','Better to miss it here than in the exam','Read the explanation and it will stick','Now this trap will not catch you again']}
@@ -425,9 +437,9 @@ const pathTo=id=>{const a=[];while(id&&NODES[id]){a.unshift(NODES[id]);id=PAR[id
 const crumbIn=(id,extra)=>`<a href="#home">${t('home')}</a>${pathTo(id).map(n=>` ‹ <a href="#n-${n.id}">${esc(nm(n))}</a>`).join('')}${extra?' ‹ '+extra:''}`;
 const crumbOf=(c,tpid)=>{const id=nodeOfTopic(c,tpid);return id?crumbIn(id):`<a href="#home">${t('home')}</a> ‹ <a href="#ch-${c}">${esc(nm(CH[c]))}</a>`};
 const cnt=(k,a,b,m)=>k===1?t(a):k===2?t(b):NUM(k)+' '+t(LANG==='ar'&&k>10?m+'1':m);
-function nodeStats(n){let tot=0,done=0,tc=0;const go=x=>{for(const tp of nodeTopics(x)){tc++;for(const id of topicQs(tp)){tot++;if(S.answers[id])done++}}(x.kids||[]).forEach(go)};go(n);return{tot,done,tc}}
+function nodeStats(n){let tot=0,done=0,tc=0,rd=0;const go=x=>{for(const tp of nodeTopics(x)){tc++;if(S.read[x.src.ch+'/'+tp.id])rd++;for(const id of topicQs(tp)){tot++;if(S.answers[id])done++}}(x.kids||[]).forEach(go)};go(n);return{tot,done,tc,rd}}
 const nrow=(i,href,icon,title,sub,extra,cls)=>`<a class="nrow ${cls||''}" href="${href}"><span class="nn">${NUM(i)}</span>${icon?`<span class="ni">${icon}</span>`:''}<span class="nt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="nc">${CHEV}</span></a>`;
-function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{const st=nodeStats(n),k=(n.kids||[]).length,sub=k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN'));
+function nodeList(list){return`<div class="nlist">${list.map((n,i)=>{const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
   return nrow(i+1,'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.done?`<span class="nbar"><i style="width:${pct(st.done,st.tot)}%"></i></span>`:'',!k&&!st.tc?'soon':'')}).join('')}</div>`}
 function nodeView(id){
   const n=NODES[id];if(!n)return home();
@@ -436,8 +448,9 @@ function nodeView(id){
   else if(!tps.length)body=`<div class="empty">${ICONS[n.icon]||''}<p>${t('emptyP')}</p></div>`;
   else{const c=n.src.ch,gs=(CH[c].groups||[]).filter(g=>!n.src.grp&&tps.some(tp=>tp.grp===g.id));let i=0;
     const one=tp=>{const ids=topicQs(tp),d=ids.filter(x=>S.answers[x]).length,o=ids.filter(x=>S.answers[x]&&S.answers[x].ok).length,rd=S.read[c+'/'+tp.id];i++;
-      return nrow(i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),'',`<span class="nchips">${tp.pending?`<span class="chip">${t('pending')}</span>`:`<span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d&&d===ids.length?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>`}${tp.stars?`<span class="stars">${'★'.repeat(tp.stars)}</span>`:''}</span>`,tp.pending?'soon':'')};
-    body=gs.length>1?gs.map(g=>`<h3 class="grp">${esc(nm(g))}</h3><div class="nlist">${tps.filter(tp=>tp.grp===g.id).map(one).join('')}</div>`).join(''):`<div class="nlist">${tps.map(one).join('')}</div>`}
+      return nrow(i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),'',`<span class="nchips">${tp.pending?`<span class="chip">${t('pending')}</span>`:`<span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d&&d===ids.length?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>`}${tp.stars?`<span class="stars">${'★'.repeat(tp.stars)}</span>`:''}</span>`,tp.pending?'soon':(rd?'rd':''))};
+    const nr=tps.filter(tp=>S.read[c+'/'+tp.id]).length;
+    body=`<p class="rdsum">${t('readN')} ${NUM(nr)} ${t('of2')} ${NUM(tps.length)}</p>`+(gs.length>1?gs.map(g=>`<h3 class="grp">${esc(nm(g))}</h3><div class="nlist">${tps.filter(tp=>tp.grp===g.id).map(one).join('')}</div>`).join(''):`<div class="nlist">${tps.map(one).join('')}</div>`)}
   V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+body;
   scrollTo(0,0);
 }
@@ -492,6 +505,10 @@ function block(b){
   if(b.t==='img')return`<figure><img ${/\.enc$/.test(b.src)?'data-enc':'src'}="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
   return'';
 }
+/* filter kinds for the explanation blocks */
+const KIND=b=>b.t==='note'?({star:'star',trap:'trap',warn:'trap',new:'new'}[b.k]||''):b.t==='traps'?'trap':b.t==='table'?'tbl':(b.t==='svg'||b.t==='img')?'fig':'';
+const bk=b=>`<div class="bk"${KIND(b)?` data-k="${KIND(b)}"`:''}${b.t==='h'?' data-h="1"':''}>${block(b)}</div>`;
+let SPOS=null;
 function topicView(c,tpid,tab){
   const ch=CH[c],tp=topic(c,tpid); if(!tp)return chapter(c);
   const ids=topicQs(tp);
@@ -519,11 +536,16 @@ function topicView(c,tpid,tab){
       for(const b of rest){const k=b.t==='traps'?'traps':(b.t==='h'?(cur=b.cat||'spec'):(cur||'phys'));(secs[k]=secs[k]||{h:[],b:[]});if(b.t==='h')secs[k].h.push(L(b,'x'));secs[k].b.push(b)}
       const OK='mrcp-open-'+c+'/'+tpid;let op=null;try{op=JSON.parse(localStorage.getItem(OK)||'null')}catch(e){}
       const list=(tp.cats||CATS).filter(x=>secs[x[0]]);
-      body=`<div class="acctl"><button class="btn sm accb out" id="oa"><span aria-hidden="true">▾</span>${LANG==='en'?'Open all':'افتح الكل'}</button><button class="btn sm accb out" id="ca"><span aria-hidden="true">▴</span>${LANG==='en'?'Close all':'اقفل الكل'}</button></div>`+
-      list.map((x,i)=>{const sc=secs[x[0]];return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${sc.h.length?`<small>${sc.h.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.map(block).join('')}</div></details>`}).join('');
+      const cn={};rest.forEach(b=>{const k=KIND(b);if(k)cn[k]=(cn[k]||0)+1});
+      const FK=[['all',t('fAll')],['star',t('fStar')],['trap',t('fTrap')],['tbl',t('fTbl')],['fig',t('fFig')],['new',t('fNew')]];
+      const fil=Object.keys(cn).length?`<div class="tfil" role="group" aria-label="${t('fLabel')}">${FK.filter(([k])=>k==='all'||cn[k]).map(([k,lab])=>`<button class="fchip" data-f="${k}" aria-pressed="${k==='all'}">${lab}${k==='all'?'':` <span class="cn">${NUM(cn[k])}</span>`}</button>`).join('')}</div>`:'';
+      body=fil+`<div class="acctl"><div class="sttl"><b>${md(nm(tp).replace(/\s*\([^)]*\)\s*$/,''))}</b><span id="spos"></span></div><button class="btn sm accb out" id="oa"><span aria-hidden="true">▾</span>${LANG==='en'?'Open all':'افتح الكل'}</button><button class="btn sm accb out" id="ca"><span aria-hidden="true">▴</span>${LANG==='en'?'Close all':'اقفل الكل'}</button></div>`+
+      list.map((x,i)=>{const sc=secs[x[0]];return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${sc.h.length?`<small>${sc.h.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.map(bk).join('')}</div></details>`}).join('');
     }else body=`<article class="card">${rest.map(block).join('')}</article>`;
+    const rd0=!!S.read[c+'/'+tpid];
     V.innerHTML=head+tcont+tabs+idea.map(block).join('')+body+`
-    <div class="gap"><button class="btn" id="go">${t('goQ')}</button></div>`;
+    <div class="gap"><button class="btn alt rdone${rd0?' on':''}" id="rdn" aria-pressed="${rd0}">${rd0?t('markedRead'):t('markRead')}</button><button class="btn" id="go">${t('goQ')}</button></div>`;
+    $('#rdn').onclick=()=>{const k=c+'/'+tpid,v=!S.read[k];if(v)S.read[k]=true;else delete S.read[k];save();const b=$('#rdn');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.textContent=v?t('markedRead'):t('markRead');if(v)toast(t('readToast'))};
     if(tab==='card'){
       try{document.documentElement.style.setProperty('--toph',($('.top')?$('.top').offsetHeight:56)+'px')}catch(e){}
       const OK='mrcp-open-'+c+'/'+tpid, ds=[...V.querySelectorAll('details.acc')];
@@ -533,6 +555,13 @@ function topicView(c,tpid,tab){
       lit();
       ds.forEach(d=>d.addEventListener('toggle',sv));
       $('#oa').onclick=()=>{ds.forEach(d=>d.open=true);sv()};$('#ca').onclick=()=>{ds.forEach(d=>d.open=false);sv()};
+      const sp=$('#spos'),bar=V.querySelector('.acctl');
+      const upd=()=>{const L=ds.filter(d=>!d.hidden);if(!L.length){sp.textContent='';return}const lim=bar.getBoundingClientRect().bottom+8;let k=0;L.forEach((d,j)=>{if(d.getBoundingClientRect().top<=lim)k=j});sp.textContent=`${t('secWord')} ${NUM(k+1)} ${t('of2')} ${NUM(L.length)}`};
+      if(SPOS)removeEventListener('scroll',SPOS);SPOS=()=>{if(!document.body.contains(sp)){removeEventListener('scroll',SPOS);SPOS=null;return}upd()};addEventListener('scroll',SPOS,{passive:true});upd();
+      const fb=[...V.querySelectorAll('.fchip')];
+      fb.forEach(b=>b.onclick=()=>{const f=b.dataset.f;fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
+        ds.forEach(d=>{let any=false;d.querySelectorAll('.bk').forEach(e=>{const ok=f==='all'||e.dataset.k===f;e.hidden=!ok;if(ok&&!e.dataset.h)any=true});d.hidden=f!=='all'&&!any;if(f!=='all'&&any)d.open=true});
+        V.classList.toggle('filt',f!=='all');lit();upd()});
     }
     $('#go').onclick=()=>{S.read[c+'/'+tpid]=true;save();location.hash='qz-'+c+'-'+tpid+'-1'};
   }
