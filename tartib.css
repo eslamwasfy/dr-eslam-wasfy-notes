@@ -33,3 +33,6 @@ table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:start;
 .chart{width:100%;height:auto;display:block}ul{margin:6px 0;padding-inline-start:22px}li{margin:4px 0}
 .gate{max-width:380px;margin:36px auto;text-align:center}.gate .btn{width:100%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+textarea{width:100%;min-height:92px;font:inherit;line-height:1.6;color:inherit;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 12px;resize:vertical}
+.mic.on{background:var(--bad);color:var(--brink);border-color:var(--bad)}.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px}.seg button{border:0;background:none;min-height:44px;border-radius:11px;font-weight:700}.seg button[aria-pressed=true]{background:var(--br);color:var(--brink)}
+.it{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}.it:first-of-type{border-top:0}.it .two{grid-template-columns:3fr 2fr}.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
