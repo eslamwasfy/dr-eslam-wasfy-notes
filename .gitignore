@@ -1,3 +1,4 @@
 # Personal ledger data must never be committed: this repository is public.
 ewz-*.json
 *.ics
+tartib*.json
