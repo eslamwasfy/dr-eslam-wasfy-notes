@@ -10,7 +10,7 @@
 .mqcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.mqcmp .mqr{margin:0}
 .mqw{background:var(--badbg);border-radius:16px;padding:12px 14px;margin:18px 0}.mqw h2{font-size:1.1em;color:var(--bad)}.mqw p{margin:0}.mqw ul,.mqd{list-style:none;margin:0;padding:0}
 .mqn{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);line-height:1.6}.mqw .mqn:first-child{margin-top:6px}.mqn>div{flex:1}.mqn small{display:block;color:var(--mute);font-size:.78em}.mqn .mqb{flex:none}.nau{margin-top:6px}
-.ayat{font-size:1.35em;line-height:2.2;text-align:center;margin:14px 0}
+.ayat{font-size:1.25em;line-height:2.1;text-align:center;margin:10px 0}.ayat p{margin:4px 0}[hidden].mqform label,.mqform label[hidden]{display:none}
 .mqmap{max-width:480px;margin-inline:auto!important;color:var(--ink)}.mqmap svg{width:100%;display:block;font-family:"Inter",var(--af)}
 .btn.rec{background:var(--bad);color:#fff;min-height:64px}[data-theme=wine] .btn.rec,[data-theme=black] .btn.rec{color:#2a0d0d}
 .gate{padding-inline-start:26px;line-height:1.8}.gate li{margin:8px 0}.gate small{display:block;color:var(--mute)}.gate .top1{font-size:1.12em;color:var(--bad)}

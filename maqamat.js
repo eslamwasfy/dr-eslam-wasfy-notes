@@ -17,7 +17,9 @@ async function boot(){
   for(const x of await rq(db.transaction('items').objectStore('items').getAll()))IT[x.id]=x;
   if(!IT.meta){await put({id:'meta',type:'meta',t:Date.now()});
     for(const n of C.seed)if(!IT[n.id])await put({id:n.id,type:'note',mq:'bayati',text:n.ar,t:Date.UTC(2026,9,12),hits:[Date.UTC(2026,9,12)],u:1})}
+  await migrate();
 }
+async function migrate(){for(const x of Object.values(IT)){if(/^s[1-5]$/.test(x.unit||''))await put({...x,unit:'tin',u:x.u||0});if(/^ok-s[1-5]$/.test(x.id))await del(x.id)}}
 async function put(x,blob){if(!x.u||x.u!==1)x.u=Date.now();const t=db.transaction(['items','blobs'],'readwrite');
   t.objectStore('items').put(x);if(blob)t.objectStore('blobs').put(blob,x.id);await txd(t);IT[x.id]=x;
   if(blob&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
@@ -65,6 +67,9 @@ function player(host,b,opt={}){const v=/^video/.test(b.type),u=URL.createObjectU
 async function hydrate(root){for(const h of root.querySelectorAll('[data-ref]')){const r=IT[h.dataset.ref],b=await blobOf(r.id);if(!b){h.innerHTML='<p class="muted">الملف مش موجود على الجهاز ده.</p>';continue}
     const a=player(h,b,{end:async a=>{r.plays=(r.plays||0)+1;await put(r);const c=root.querySelector(`[data-pl="${r.id}"]`);if(c)c.textContent='سمعته '+times(r.plays);if(a.dataset.loop){a.currentTime=0;a.play().catch(()=>{})}}});
     const t=root.querySelector(`[data-tools="${r.id}"]`);if(t){t.querySelector('.lp').onclick=e=>{const on=!a.dataset.loop;on?a.dataset.loop=1:delete a.dataset.loop;e.currentTarget.setAttribute('aria-pressed',on)};
+      t.querySelector('.bk5').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5);a.play().catch(()=>{})};
+      const ab=t.querySelector('.ab');let A=null,B=null;ab.onclick=()=>{if(A===null){A=a.currentTime;ab.textContent='دوس في آخر الحتة'}else if(B===null){if(a.currentTime<=A+.3){toast('سيبه يشتغل شوية وبعدين دوس');return}B=a.currentTime;ab.textContent='وقّف تكرار الحتة';a.currentTime=A;a.play().catch(()=>{})}else{A=B=null;ab.textContent='كرّر حتة'}ab.setAttribute('aria-pressed',A!==null)};
+      a.addEventListener('timeupdate',()=>{if(B!==null&&a.currentTime>=B)a.currentTime=A});
       t.querySelector('.sl').onclick=e=>{const on=a.playbackRate===1;a.playbackRate=on?.75:1;e.currentTarget.setAttribute('aria-pressed',on)}}}
   for(const h of root.querySelectorAll('[data-now]')){const b=await blobOf(h.dataset.now);if(b)player(h,b)}}
 /* note + recording cards */
@@ -89,12 +94,12 @@ async function vHome(){const inb=await inbox(),rs=recs(),days=new Set(rs.map(r=>
   <h2 class="sec2">الأرشيف</h2><div class="nlist">${row(1,'#mq-log','تطوري: كل تسجيلاتي بالتاريخ',nrec(rs.length))}${row(2,'#mq-bak','النسخة الاحتياطية',IT.meta.bak?'آخر نسخة: '+dshort(IT.meta.bak):'لسه ما أخدتش نسخة')}</div>
   <p class="priv">تسجيلاتك محفوظة على الجهاز ده بس، ومش بتترفع على النت.</p>`)}
 function vMaqam(mq){const m=M(mq);if(!m)return vHome();const us=units(mq),st=us.filter(u=>u.built),ls=us.filter(u=>!u.built);
-  const sub=u=>[u.range,refs(u.id).length?'فيه تسجيل الشيخ':'',nrec(recs(r=>r.unit===u.id).length)].filter(Boolean).join(' · ');
+  const sub=u=>[u.range,refs(u.id).length?cn(refs(u.id).length,'فيديو واحد للشيخ','فيديوهين للشيخ','فيديوهات للشيخ','فيديو للشيخ'):'',nrec(recs(r=>r.unit===u.id).length)].filter(Boolean).join(' · ');
   const dn=all('note',n=>n.mq===mq&&n.done);
   wrap([HOME],`<div class="nhead"><span class="nhi">${E().ICONS.maqam}</span><div><h1>مقام ${esc(m.ar)}</h1></div></div>
-  ${st.length?`<h2 class="sec2">التدريب خطوة خطوة</h2><div class="nlist">${st.map((u,i)=>row(i+1,`#mq-u-${mq}-${u.id}`,u.ar,sub(u),IT['ok-'+u.id])).join('')}</div>`:''}
-  <h2 class="sec2">دروس الشيخ</h2>${ls.length?`<div class="nlist">${ls.map((u,i)=>row(i+1,`#mq-u-${mq}-${u.id}`,u.ar,sub(u),IT['ok-'+u.id])).join('')}</div>`:'<p class="muted">كل فيديو أو تسجيل ينزّله الشيخ حطه هنا، وهيتركب بالترتيب ١ ثم ٢ ثم ٣.</p>'}
-  <button class="btn" data-act="add" data-kind="ref" data-mq="${mq}">${I.plus}أضف درس من الشيخ</button>
+  ${st.length?`<h2 class="sec2">السور</h2><div class="nlist">${st.map((u,i)=>row(i+1,`#mq-u-${mq}-${u.id}`,u.ar,sub(u),IT['ok-'+u.id])).join('')}</div>`:''}
+  <h2 class="sec2">سور ودروس ضفتها</h2>${ls.length?`<div class="nlist">${ls.map((u,i)=>row(i+1,`#mq-u-${mq}-${u.id}`,u.ar,sub(u),IT['ok-'+u.id])).join('')}</div>`:'<p class="muted">لما الشيخ يبدأ سورة جديدة، ضيفها هنا مرة واحدة، وكل فيديوهاتها وتسجيلاتك ليها هتبقى جواها.</p>'}
+  <button class="btn" data-act="add" data-kind="ref" data-new="1" data-mq="${mq}">${I.plus}أضف سورة جديدة</button>
   ${m.videos?`<h2 class="sec2">شرح تاني من النت</h2><p class="muted">أنا اخترتهم من عناوينهم، وما سمعتهمش. اسأل شيخك قبل ما تقلّد منهم.</p><div class="mqv">${m.videos.map(v=>`<div class="mqr"><b>${esc(v.ar)}</b><small>${esc(v.by)}</small><div class="yt"><button class="mqb" data-act="yt" data-id="${v.id}">${I.play}شغّله هنا</button><a class="mqb" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">افتحه في يوتيوب</a></div></div>`).join('')}</div>${m.links.map(l=>`<a class="lnk" href="${l.url}" target="_blank" rel="noopener">${esc(l.ar)}</a>`).join('')}`:''}
   ${warn(mq)}${dn.length?`<details class="det"><summary>ملاحظات اتصلحت (${N(dn.length)})</summary><ul class="mqd">${dn.map(noteLi).join('')}</ul></details>`:''}
   <button class="btn alt" data-act="add" data-kind="note" data-mq="${mq}">${I.note}سجّل ملاحظة قالها الشيخ</button>`)}
@@ -102,17 +107,20 @@ function vUnit(mq,id){const u=M(mq)&&unit(mq,id);if(!u)return M(mq)?vMaqam(mq):v
   const f=rs[rs.length-1],l=rs[0];
   wrap([HOME,['#mq-m-'+mq,M(mq).ar]],`<div class="thead"><h1>${md(u.ar)}</h1>${u.range?`<div class="sub">${esc(u.range)}</div>`:''}</div>
   ${warn(mq)}
-  ${u.ayat?`<p class="ayat">${esc(u.ayat)}</p>`:''}
-  ${u.built?`<details class="acc" open><summary><span class="at"><b>الشرح والتمرين</b></span><span class="chev"></span></summary><div class="ab">${u.map?map(u.map):''}${u.blocks.map(E().block).join('')}</div></details>`:(u.text?`<div class="card"><h3>شرح الشيخ</h3>${u.text.split(/\n+/).map(x=>`<p>${md(x)}</p>`).join('')}</div>`:'')}
-  <h2 class="sec">١. اسمع الشيخ</h2>
-  ${rf.map(r=>`<div class="mqr"><b>${esc(r.name||'تسجيل الشيخ')}</b><small data-pl="${r.id}">${r.plays?'سمعته '+times(r.plays):'لسه ما سمعتوش للآخر'}</small><div class="mqp" data-ref="${r.id}"></div><div class="mqa" data-tools="${r.id}"><button class="mqb lp" aria-pressed="false">كرّره</button><button class="mqb sl" aria-pressed="false">أبطأ</button><button class="mqb" data-act="del" data-id="${r.id}" aria-label="امسح تسجيل الشيخ">${I.bin}</button></div></div>`).join('')||'<p class="muted">لسه مفيش تسجيل للشيخ في الدرس ده.</p>'}
-  <button class="btn alt" data-act="add" data-kind="ref" data-mq="${mq}" data-unit="${id}">${I.plus}حط تسجيل الشيخ هنا</button>
+  ${u.built?'':(u.text?`<div class="card"><h3>شرح الشيخ</h3>${u.text.split(/\n+/).map(x=>`<p>${md(x)}</p>`).join('')}</div>`:'')}
+  <h2 class="sec">١. فيديوهات الشيخ</h2>
+  ${rf.map(r=>`<div class="mqr"><b>${esc(r.name||'تسجيل الشيخ')}</b><small data-pl="${r.id}">${r.plays?'سمعته '+times(r.plays):'لسه ما سمعتوش للآخر'}</small><div class="mqp" data-ref="${r.id}"></div><div class="mqa" data-tools="${r.id}"><button class="mqb bk5">ارجع ٥ ثواني</button><button class="mqb ab" aria-pressed="false">كرّر حتة</button><button class="mqb sl" aria-pressed="false">أبطأ</button><button class="mqb lp" aria-pressed="false">كرّره كله</button><button class="mqb" data-act="del" data-id="${r.id}" aria-label="امسح تسجيل الشيخ">${I.bin}</button></div></div>`).join('')||'<p class="muted">لسه مفيش فيديوهات. الـ screen recording من الموبايل بيشتغل هنا عادي.</p>'}
+  <button class="btn alt" data-act="add" data-kind="ref" data-mq="${mq}" data-unit="${id}">${I.plus}أضف فيديوهات الشيخ</button>
   <h2 class="sec">٢. سجّل صوتك</h2>
   <button class="btn rec" data-act="rec" data-mq="${mq}" data-unit="${id}">${I.mic}ابدأ التسجيل</button>
-  <button class="mqb wide" data-act="add" data-kind="rec" data-mq="${mq}" data-unit="${id}">${I.plus}عندي تسجيل قديم على الموبايل</button>
+  <p class="muted">سجّل آية، وقّف مؤقتًا واتدرب على اللي بعدها، وكمّل. السورة كلها هتطلع تسجيل واحد.</p>
+  <button class="mqb wide" data-act="add" data-kind="rec" data-mq="${mq}" data-unit="${id}">${I.plus}ارفع تسجيلاتي القديمة من الموبايل</button>
   ${rs.length>1?`<h2 class="sec">اسمع الفرق</h2><div class="mqcmp"><div class="mqr"><b>أول تسجيل</b><small>${dshort(f.t)}</small><div data-now="${f.id}"></div></div><div class="mqr"><b>آخر تسجيل</b><small>${dshort(l.t)}</small><div data-now="${l.id}"></div></div></div>`:''}
-  <h2 class="sec">٣. تسجيلاتي في الدرس ده</h2>${rs.map(r=>recCard(r)).join('')||'<p class="muted">أول تسجيل ليك هيظهر هنا بتاريخه.</p>'}
-  <button class="btn rdone ${ok?'on':'alt'}" data-act="ok" data-id="${id}">${ok?'✓ الشيخ وافق على الدرس ده':'علّم إن الشيخ وافق على الدرس ده'}</button>
+  <h2 class="sec">٣. تسجيلاتي</h2>${rs.map(r=>recCard(r)).join('')||'<p class="muted">أول تسجيل ليك هيظهر هنا بتاريخه.</p>'}
+  ${u.ayat||u.parts?`<h2 class="sec">٤. الآيات والشرح</h2>`:''}
+  ${u.ayat?`<div class="ayat">${u.ayat.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}${u.map?map(u.map):''}
+  ${(u.parts||[]).map((x,i)=>`<details class="acc"><summary><span class="an">${N(i+1)}</span><span class="at"><b>${esc(x.ar)}</b><small>${esc(x.range)}</small></span><span class="chev"></span></summary><div class="ab">${x.blocks.map(E().block).join('')}</div></details>`).join('')}
+  <button class="btn rdone ${ok?'on':'alt'}" data-act="ok" data-id="${id}">${ok?'✓ الشيخ راضي عن السورة دي':'علّم إن الشيخ راضي عن السورة دي'}</button>
   ${nx?`<a class="btn alt gap" href="#mq-u-${mq}-${nx.id}">الدرس اللي بعده: ${md(nx.ar)}</a>`:''}
   ${u.built?'':`<button class="mqb wide" data-act="del" data-id="${id}">${I.bin}امسح الدرس كله</button>`}`)}
 function vLog(){let d='';const rs=recs();wrap([HOME],`<div class="thead"><h1>تطوري</h1><div class="sub">${nrec(rs.length)}، من الأحدث للأقدم</div></div>${rs.map(r=>{const m=new Date(r.t).toLocaleDateString('ar-EG-u-ca-gregory',{month:'long',year:'numeric'}),hd=m!==d?`<h2 class="sec">${m}</h2>`:'';d=m;const u=unit(r.mq,r.unit);return hd+recCard(r,M(r.mq).ar+(u?'، '+(u.range||u.ar):''))}).join('')||'<div class="empty"><p>لسه مفيش تسجيلات. افتح أول درس في البياتي وسجّل.</p></div>'}`)}
@@ -126,18 +134,18 @@ const shut=()=>{$('#sheet').hidden=true;$('#panel').innerHTML=''};
 const view=()=>{const y=scrollY;return show().then(()=>scrollTo(0,y))};
 function addSheet(o){const k=o.kind,ttl={ref:'درس أو تسجيل من الشيخ',rec:'تسجيل بصوتي',note:'ملاحظة من الشيخ'}[k],mq=o.mq||'bayati';
   const s=sheet(`<h2>${ttl}</h2><form class="mqform">
-  ${k==='note'&&!o.blob?'':(o.blob?'':`<label>الملف<input type="file" name="file" accept="audio/*,video/*,.m4a,.opus,.ogg,.mp3" ${k==='rec'?'required':''}></label>`)}
+  ${k==='note'&&!o.blob?'':(o.blob?'':`<label>الملفات (تقدر تختار كذا ملف مرة واحدة)<input type="file" name="file" ${k==='note'?'':'multiple'} accept="audio/*,video/*,.m4a,.opus,.ogg,.mp3" ${k==='rec'?'required':''}></label>`)}
   ${o.unit||o.rec?'':`<label>المقام<select name="mq">${C.maqamat.map(m=>`<option value="${m.id}" ${m.id===mq?'selected':''}>${esc(m.ar)}</option>`).join('')}</select></label>`}
-  ${o.unit||k==='note'?'':`<label>الدرس<select name="unit"></select></label><div class="newl"><label>اسم الدرس<input name="title" placeholder="مثلًا: فيديو ١، شرح القرار"></label><label>الآيات<input name="range" placeholder="مثلًا: التين ١ إلى ٣"></label><label>الشيخ شرح إيه؟<textarea name="text" rows="3"></textarea></label></div>`}
+  ${o.unit||k==='note'?'':`<label>الدرس<select name="unit"></select></label><div class="newl"><label>اسم السورة أو الدرس<input name="title" placeholder="مثلًا: سورة الضحى"></label><label>الآيات<input name="range" placeholder="سيبها فاضية لو السورة كلها"></label><label>الشيخ شرح إيه؟<textarea name="text" rows="3"></textarea></label></div>`}
   ${k==='rec'?`<label>تاريخ التسجيل<input type="date" name="date" value="${iso(o.t||Date.now())}" max="${iso(Date.now())}"></label>`:''}
   ${k==='note'?`<div class="oldn"></div><label>أو اكتب ملاحظة جديدة<textarea name="note" rows="3">${esc(o.text||'')}</textarea></label><div class="mqa">${C.chips.map(c=>`<button type="button" class="mqb chip2">${esc(c)}</button>`).join('')}</div>`:''}
   <p class="ferr" role="alert"></p><button class="btn">احفظ</button><button type="button" class="btn alt gap x">إلغاء</button></form>`);
   const f=s.querySelector('form'),g=n=>f.elements[n],cur=()=>o.mq&&!g('mq')?o.mq:g('mq').value;
-  const fill=()=>{if(g('unit')){const us=units(cur());g('unit').innerHTML=(k==='ref'||!us.length?'<option value="">درس جديد</option>':'')+us.map(u=>`<option value="${u.id}">${esc(u.ar)}</option>`).join('');tog()}
+  const fill=()=>{if(g('unit')){const us=units(cur());g('unit').innerHTML=(k==='ref'||!us.length?'<option value="">سورة أو درس جديد</option>':'')+us.map(u=>`<option value="${u.id}">${esc(u.ar)}</option>`).join('');tog()}
     const on=s.querySelector('.oldn');if(on){const L=open(cur());on.innerHTML=L.length?`<p class="muted">لو قال حاجة من دي تاني، علّم عليها:</p>`+L.map(n=>`<label class="ck"><input type="checkbox" value="${n.id}">${esc(n.text)}</label>`).join(''):''}};
   const tog=()=>{const n=s.querySelector('.newl');if(n)n.hidden=!!g('unit').value};
-  if(g('mq'))g('mq').onchange=fill;if(g('unit'))g('unit').onchange=tog;fill();
-  if(g('file'))g('file').onchange=()=>{const x=g('file').files[0];if(x&&g('date'))g('date').value=iso(fileTime(x))};
+  if(g('mq'))g('mq').onchange=fill;if(g('unit'))g('unit').onchange=tog;fill();if(o.fresh&&g('unit')){g('unit').value='';tog()}
+  if(g('file'))g('file').onchange=()=>{const x=g('file').files;if(x.length&&g('date')){g('date').value=iso(fileTime(x[0]));g('date').parentNode.hidden=x.length>1}};
   s.querySelectorAll('.chip2').forEach(b=>b.onclick=()=>{const n=g('note');n.value=(n.value.trim()?n.value.trim()+'، ':'')+b.textContent});
   s.querySelector('.x').onclick=shut;
   f.onsubmit=async e=>{e.preventDefault();const er=s.querySelector('.ferr'),b=f.querySelector('.btn');b.disabled=true;
@@ -151,10 +159,11 @@ function addSheet(o){const k=o.kind,ttl={ref:'درس أو تسجيل من الش
         if(!u){const ti=g('title').value.trim();if(!ti){er.textContent='اكتب اسم للدرس.';b.disabled=false;g('title').focus();return}
           u='x'+uid();await put({id:u,type:'lesson',mq:m,title:ti,range:g('range').value.trim(),text:g('text').value.trim(),t:now});o.nu=[m,u]}
         else if(!file){er.textContent='اختار الملف الأول.';b.disabled=false;return}
-        if(file){const nm=clean((file.name||o.name||'').replace(/\.[a-z0-9]+$/i,''));
-          if(k==='ref')await put({id:'f'+uid(),type:'ref',mq:m,unit:u,name:nm||'تسجيل الشيخ',t:now},file);
-          else{let t=file.lastModified||o.name?fileTime({name:file.name||o.name,lastModified:file.lastModified}):now;if(iso(t)!==g('date').value){const q=g('date').value.split('-');t=+new Date(+q[0],q[1]-1,+q[2],12)}
-            await put({id:'r'+uid(),type:'rec',mq:m,unit:u,name:nm,t},file)}}}
+        const many=o.blob?[o.blob]:[...g('file').files];let i=0;
+        for(const fl of many){const src=fl.name||o.name||'',nm=clean(src.replace(/\.[a-z0-9]+$/i,''));if(many.length>1)b.textContent=`بيحفظ ${N(++i)} من ${N(many.length)}`;
+          if(k==='ref'){const c=refs(u).length+1;await put({id:'f'+uid(),type:'ref',mq:m,unit:u,name:'فيديو '+N(c)+(nm&&!/\d{6}|record/i.test(nm)?': '+nm:''),t:Math.max(Date.now(),...refs(u).map(x=>x.t+1))},fl)}
+          else{let t=fl.lastModified||src?fileTime({name:src,lastModified:fl.lastModified}):now;if(many.length===1&&iso(t)!==g('date').value){const q=g('date').value.split('-');t=+new Date(+q[0],q[1]-1,+q[2],12)}
+            await put({id:'r'+uid(),type:'rec',mq:m,unit:u,name:nm,t},fl)}}}
       if(o.done)await o.done();shut();toast('اتحفظ في مكانه');if(o.nu)location.hash='mq-u-'+o.nu.join('-');else view();
     }catch(x){console.error(x);b.disabled=false;er.textContent=x&&x.name==='QuotaExceededError'?'المساحة على الجهاز خلصت. خد نسخة احتياطية وامسح تسجيلات قديمة.':'ما اتحفظش. جرّب تاني.'}}}
 /* recording */
@@ -168,19 +177,22 @@ async function startRec(mq,u){
     const mt=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(x=>MediaRecorder.isTypeSupported(x));
     const mr=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:96000}),ch=[];
     R={mr,st,t:Date.now(),keep:true};const me=R;
-    const s=sheet(`<div class="recon"><h2>بيسجّل دلوقتي</h2><div class="rt" role="timer">٠:٠٠</div><div class="lv"><i></i></div><p class="muted">اقرا براحتك، والموبايل على بعد شبرين منك.</p><button class="btn stop">خلصت، احفظ التسجيل</button><button class="btn alt gap x">إلغاء من غير حفظ</button></div>`);
+    const s=sheet(`<div class="recon"><h2>بيسجّل دلوقتي</h2><div class="rt" role="timer">٠:٠٠</div><div class="lv"><i></i></div><p class="muted">اقرا براحتك، والموبايل على بعد شبرين منك.</p><button class="btn alt pz">وقّف مؤقتًا</button><button class="btn stop gap">خلصت، احفظ التسجيل</button><button class="btn alt gap x">إلغاء من غير حفظ</button></div>`);
     let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
     let ac,an,buf;try{ac=new AudioContext();ac.resume().catch(()=>{});an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);buf=new Uint8Array(1024)}catch(e){}
-    const iv=setInterval(()=>{const a=s.querySelector('.rt');if(a)a.textContent=mmss((Date.now()-me.t)/1000);if(an){an.getByteTimeDomainData(buf);let m=0;for(const x of buf)m=Math.max(m,Math.abs(x-128));const i=s.querySelector('.lv i');if(i)i.style.width=Math.min(100,m*1.4)+'%'}},120);
+    let run=0,mark=Date.now(),paused=false;const len=()=>run+(paused?0:Date.now()-mark);
+    const iv=setInterval(()=>{const a=s.querySelector('.rt');if(a)a.textContent=mmss(len()/1000);if(an){an.getByteTimeDomainData(buf);let m=0;for(const x of buf)m=Math.max(m,Math.abs(x-128));const i=s.querySelector('.lv i');if(i)i.style.width=Math.min(100,m*1.4)+'%'}},120);
     mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
-    mr.onstop=async()=>{clearInterval(iv);st.getTracks().forEach(x=>x.stop());if(ac)ac.close();if(wl)wl.release().catch(()=>{});const dur=(Date.now()-me.t)/1000;R=null;shut();
+    mr.onstop=async()=>{clearInterval(iv);if(!paused){run=len();paused=true}st.getTracks().forEach(x=>x.stop());if(ac)ac.close();if(wl)wl.release().catch(()=>{});const dur=len()/1000;R=null;shut();
       if(!me.keep)return;const b=new Blob(ch,{type:(mr.mimeType||mt||'audio/webm').split(';')[0]});
       if(!b.size||dur<1){toast('التسجيل قصير قوي، جرّب تاني');return}
       try{await put({id:'r'+uid(),type:'rec',mq,unit:u,t:me.t,dur},b);toast('التسجيل اتحفظ بتاريخ النهارده');if(location.hash===`#mq-u-${mq}-${u}`)await view();const c=recs(r=>r.unit===u)[0],el=c&&document.getElementById('r-'+c.id);if(el)el.scrollIntoView({block:'center'})}
       catch(e){sheet(`<h2>التسجيل ما اتحفظش</h2><p>غالبًا المساحة خلصت. نزّله دلوقتي علشان ما يضيعش.</p><button class="btn dl">نزّل التسجيل</button>`).querySelector('.dl').onclick=()=>down(b,'تسجيل '+iso(me.t)+'.'+ext(b))}};
+    s.querySelector('.pz').onclick=e=>{const q=e.currentTarget;if(paused){mr.resume();mark=Date.now();paused=false}else{run=len();mr.pause();paused=true}
+      q.textContent=paused?'كمّل التسجيل':'وقّف مؤقتًا';s.querySelector('h2').textContent=paused?'واقف مؤقتًا، اتدرب براحتك':'بيسجّل دلوقتي'};
     s.querySelector('.stop').onclick=()=>mr.state!=='inactive'&&mr.stop();
     s.querySelector('.x').onclick=()=>{me.keep=false;mr.stop()};
-    mr.start(1000);me.t=Date.now();
+    mr.start(1000);me.t=mark=Date.now();
   }catch(e){R=null;const no=e&&e.name==='NotAllowedError';sheet(`<h2>المايك مش شغال</h2><p>${no?'المتصفح مش مسموح له يستخدم المايك. افتح إعدادات الموقع من علامة القفل جنب العنوان، واسمح بالميكروفون، وجرّب تاني.':'ما قدرتش أوصل للمايك. اتأكد إن مفيش برنامج تاني بيستخدمه.'}</p><button class="btn x">تمام</button>`).querySelector('.x').onclick=shut}}
 /* sharing and files */
 function down(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
@@ -190,7 +202,8 @@ async function share(id){const x=IT[id],b=await blobOf(id),n=fname(x,b),f=new Fi
 /* backup: a plain zip with no compression, so the audio opens on any computer */
 const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
 const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return~c>>>0};
-async function backup(){const te=new TextEncoder(),parts=[],cen=[];let off=0,cs=0,k=0;
+async function backup(){let tot=0;for(const x of Object.values(IT)){const b=await blobOf(x.id);if(b)tot+=b.size}if(tot>3.9e9)throw Error('big');
+  const te=new TextEncoder(),parts=[],cen=[];let off=0,cs=0,k=0;
   const add=async(name,blob)=>{const u=new Uint8Array(await blob.arrayBuffer()),n=te.encode(name),c=crc(u),mk=(z)=>{const h=new DataView(new ArrayBuffer(z?46:30));let o=0;const w=(v,s)=>{s===4?h.setUint32(o,v,true):h.setUint16(o,v,true);o+=s};
       w(z?0x02014b50:0x04034b50,4);if(z)w(20,2);w(20,2);w(0x800,2);w(0,2);w(0,2);w(0x21,2);w(c,4);w(u.length,4);w(u.length,4);w(n.length,2);w(0,2);if(z){w(0,2);w(0,2);w(0,2);w(0,4);w(off,4)}return h.buffer};
     const ce=mk(1);parts.push(mk(0),n,blob);cen.push(ce,n);cs+=46+n.length;off+=30+n.length+u.length;k++};
@@ -198,12 +211,14 @@ async function backup(){const te=new TextEncoder(),parts=[],cen=[];let off=0,cs=
   await add('data.json',new Blob([JSON.stringify({v:1,items:Object.values(IT),files})]));
   const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,k,true);e.setUint16(10,k,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
-async function restore(file){const v=new DataView(await file.arrayBuffer()),td=new TextDecoder(),F={};let e=v.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
-  let o=v.getUint32(e+16,true);for(let i=v.getUint16(e+10,true);i>0;i--){if(v.getUint32(o,true)!==0x02014b50||v.getUint16(o+10,true)!==0)throw Error('zip');const sz=v.getUint32(o+24,true),nl=v.getUint16(o+28,true),xl=v.getUint16(o+30,true),cl=v.getUint16(o+32,true),lo=v.getUint32(o+42,true),s=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);F[td.decode(new Uint8Array(v.buffer,o+46,nl))]=[s,sz];o+=46+nl+xl+cl}
-  const d=JSON.parse(td.decode(new Uint8Array(v.buffer,...F['data.json'])));let n=0;
-  for(const x of d.items){if(x.type==='meta')continue;const h=IT[x.id];if(h&&(h.u||0)>=(x.u||0))continue;const f=d.files[x.id],b=f&&F[f.p]?new Blob([new Uint8Array(v.buffer,...F[f.p])],{type:f.type}):null;
+async function restore(file){const td=new TextDecoder(),F={},rd=async(o,n)=>new DataView(await file.slice(o,o+n).arrayBuffer());
+  const tl=Math.min(file.size,65557),tv=await rd(file.size-tl,tl);let e=tl-22;while(e>=0&&tv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+  const v=await rd(tv.getUint32(e+16,true),tv.getUint32(e+12,true));let o=0;
+  for(let i=tv.getUint16(e+10,true);i>0;i--){if(v.getUint32(o,true)!==0x02014b50||v.getUint16(o+10,true)!==0)throw Error('zip');const sz=v.getUint32(o+24,true),nl=v.getUint16(o+28,true),xl=v.getUint16(o+30,true),cl=v.getUint16(o+32,true),lo=v.getUint32(o+42,true),h=await rd(lo,30),s=lo+30+h.getUint16(26,true)+h.getUint16(28,true);F[td.decode(new Uint8Array(v.buffer,o,46+nl).slice(46))]=[s,s+sz];o+=46+nl+xl+cl}
+  const d=JSON.parse(await file.slice(...F['data.json']).text());let n=0;
+  for(const x of d.items){if(x.type==='meta')continue;const h=IT[x.id];if(h&&(h.u||0)>=(x.u||0))continue;const f=d.files[x.id],b=f&&F[f.p]?new Blob([await file.slice(...F[f.p]).arrayBuffer()],{type:f.type}):null;
     const t=db.transaction(['items','blobs'],'readwrite');t.objectStore('items').put(x);if(b)t.objectStore('blobs').put(b,x.id);await txd(t);IT[x.id]=x;n++}
-  return n}
+  await migrate();return n}
 /* files shared into the app from WhatsApp land in a cache written by sw.js */
 let INB=[];
 async function inbox(){INB=[];if(!('caches'in window))return INB;try{const c=await caches.open('mq-inbox');for(const k of await c.keys()){const r=await c.match(k),n=decodeURIComponent(r.headers.get('X-Name')||'');INB.push(r.headers.get('X-Kind')==='text'?{k,text:await r.text()}:{k,name:n,blob:await r.blob()})}}catch(e){}return INB}
@@ -214,7 +229,7 @@ async function act(e){const b=e.target.closest('[data-act]');if(!b)return;const 
     case'play':{const bl=await blobOf(d.id);bl?player(b.parentNode,bl,{go:1}):toast('الملف مش موجود على الجهاز ده');break}
     case'share':share(d.id);break;
     case'rec':gate(d.mq,d.unit);break;
-    case'add':addSheet({kind:d.kind,mq:d.mq,unit:d.unit});break;
+    case'add':addSheet({kind:d.kind,mq:d.mq,unit:d.unit,fresh:d.new});break;
     case'comment':addSheet({kind:'note',mq:x.mq,rec:x.id});break;
     case'fix':case'reopen':{const n={...x,u:0};d.act==='fix'?n.done=Date.now():delete n.done;await put(n);toast(n.done?'مبروك، الملاحظة اتقفلت':'الملاحظة رجعت مفتوحة');view();break}
     case'ok':{const k='ok-'+d.id;IT[k]?await del(k):await put({id:k,type:'ok',t:Date.now()});view();break}
