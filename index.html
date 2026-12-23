@@ -523,6 +523,7 @@ function chapter(c){
 }
 function block(b){
   if(b.t==='idea')return`<div class="idea"><span class="lb">${t('idea')}</span>${pts(L(b,'x'))}</div>`;
+  if(b.t==='en')return`<div class="stem" lang="en" style="margin:10px 0;font-size:16px">${esc(b.x)}</div>`;
   if(b.t==='h')return`<h3>${md(L(b,'x'))}</h3>`;
   if(b.t==='p')return pts(L(b,'x'));
   if(b.t==='steps')return`<ol>${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ol>`;
@@ -573,7 +574,7 @@ function topicView(c,tpid,tab){
       const FK=[['all',t('fAll')],['star',t('fStar')],['trap',t('fTrap')],['tbl',t('fTbl')],['fig',t('fFig')],['new',t('fNew')]];
       const fil=Object.keys(cn).length?`<div class="tfil" role="group" aria-label="${t('fLabel')}">${FK.filter(([k])=>k==='all'||cn[k]).map(([k,lab])=>`<button class="fchip" data-f="${k}" aria-pressed="${k==='all'}">${lab}${k==='all'?'':` <span class="cn">${NUM(cn[k])}</span>`}</button>`).join('')}</div>`:'';
       body=fil+`<div class="acctl"><div class="sttl"><b>${md(nm(tp).replace(/\s*\([^)]*\)\s*$/,''))}</b><span id="spos"></span></div><button class="btn sm accb out" id="oa"><span aria-hidden="true">▾</span>${LANG==='en'?'Open all':'افتح الكل'}</button><button class="btn sm accb out" id="ca"><span aria-hidden="true">▴</span>${LANG==='en'?'Close all':'اقفل الكل'}</button></div>`+
-      list.map((x,i)=>{const sc=secs[x[0]];return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${sc.h.length?`<small>${sc.h.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.map(bk).join('')}</div></details>`}).join('');
+      list.map((x,i)=>{const sc=secs[x[0]],solo=sc.h.length===1&&sc.h[0]===x[1],hs=solo?(LANG==='en'||x[2]===x[1]?[]:[x[2]]):sc.h;return`<details class="acc" data-k="${x[0]}" ${op&&op.includes(x[0])?'open':''}><summary><span class="an">${NUM(i+1)}</span><span class="at"><b>${LANG==='en'?x[2]:x[1]}</b>${hs.length?`<small>${hs.map(md).join(' · ')}</small>`:''}</span><span class="chev"></span></summary><div class="ab">${sc.b.filter(b=>!(solo&&b.t==='h')).map(bk).join('')}</div></details>`}).join('');
     }else body=`<article class="card">${rest.map(block).join('')}</article>`;
     const rd0=!!S.read[c+'/'+tpid];
     V.innerHTML=head+tcont+tabs+idea.map(block).join('')+body+`
