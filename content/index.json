@@ -449,6 +449,15 @@
       "en": "Finance ledger",
       "icon": "fin",
       "app": "fin"
+    },
+    {
+      "id": "maqamat",
+      "ar": "المقامات القرآنية",
+      "en": "Maqamat",
+      "icon": "maqam",
+      "href": "#mq",
+      "sub": "دروس الشيخ وتسجيلاتي وتطوري",
+      "sub_en": "Lessons, my recordings and progress"
     }
   ]
 }
