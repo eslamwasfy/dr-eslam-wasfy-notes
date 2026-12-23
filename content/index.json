@@ -346,13 +346,61 @@
           "kids": [
             {
               "id": "ecg-basics",
-              "ar": "الأساسيات والكهربا",
-              "en": "Basics and electricity",
+              "ar": "الأساسيات: خمس محطات بالترتيب",
+              "en": "Basics, step by step",
               "icon": "ecg",
-              "src": {
-                "ch": "ecg",
-                "grp": "basics"
-              }
+              "kids": [
+                {
+                  "id": "ecg-q0",
+                  "ar": "1. القلب والورقة",
+                  "en": "Heart and paper",
+                  "icon": "ecg",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "q0"
+                  }
+                },
+                {
+                  "id": "ecg-q1",
+                  "ar": "2. الرسم ده سليم؟",
+                  "en": "Is the tracing valid?",
+                  "icon": "book",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "q1"
+                  }
+                },
+                {
+                  "id": "ecg-q2",
+                  "ar": "3. كل موجة لوحدها",
+                  "en": "One wave at a time",
+                  "icon": "ecg",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "q2"
+                  }
+                },
+                {
+                  "id": "ecg-q3",
+                  "ar": "4. اقرا رسم كامل",
+                  "en": "Read a full ECG",
+                  "icon": "heart",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "q3"
+                  }
+                },
+                {
+                  "id": "ecg-q4",
+                  "ar": "5. ليه بيحصل كده؟",
+                  "en": "Why it happens",
+                  "icon": "book",
+                  "src": {
+                    "ch": "ecg",
+                    "grp": "q4"
+                  }
+                }
+              ]
             },
             {
               "id": "ecg-cham",
