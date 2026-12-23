@@ -3,26 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dr Eslam Wasfy Notes</title>
-<meta name="description" content="مذاكرة د. إسلام وصفي: MRCP والقلب، شرح بالمصري وأسئلة زي الامتحان.">
+<title>Dr EWZ Notes</title>
+<meta name="description" content="ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#6e1b30">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/notes-v2-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/notes-v3-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Eslam Notes">
+<meta name="apple-mobile-web-app-title" content="Dr EWZ Notes">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dr Eslam Wasfy Notes">
-<meta property="og:title" content="Dr Eslam Wasfy Notes">
-<meta property="og:description" content="مذاكرة د. إسلام وصفي: MRCP والقلب، شرح بالمصري وأسئلة زي الامتحان.">
+<meta property="og:site_name" content="Dr EWZ Notes">
+<meta property="og:title" content="Dr EWZ Notes">
+<meta property="og:description" content="ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.">
 <meta property="og:url" content="https://eslamwasfy.github.io/dr-eslam-wasfy-notes/">
-<meta property="og:image" content="https://eslamwasfy.github.io/dr-eslam-wasfy-notes/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://eslamwasfy.github.io/dr-eslam-wasfy-notes/og.png">
+<meta name="twitter:card" content="summary">
 <meta name="claude:search" content="Private study notes app in Arabic with an English mode, with home tabs for MRCP and Cardiology. Chapters open into topic cards with a two-line idea box and a full explanation, then sets of exam-style single-best-answer questions where key words in the stem are highlighted after answering, with reasons for every option. It remembers where you stopped, keeps a list of mistakes, and offers day, royal-green and black themes with a choice of Arabic fonts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +59,7 @@ b{font-weight:700}
 <header class="top"><div>
 <button class="tb back" id="bk" hidden aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span id="bkt">رجوع</span></button>
 <a class="tb" id="hm" href="#home" hidden aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
-<a class="ttl" href="#home">Dr Eslam Wasfy Notes</a>
+<a class="ttl" href="#home">Dr EWZ Notes</a>
 <button class="tb" id="ins" aria-label="تثبيت البرنامج" title="تثبيت البرنامج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></button>
 <button class="tb" id="lg">English</button>
 <button class="tb" id="mk"><span id="mkt">أخطائي</span><span class="n" id="mkn" hidden></span></button>
@@ -128,6 +125,7 @@ h2.sec{font-size:1.2em;margin:24px 0 8px}
 .inst{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 4px;padding:10px 14px;border-radius:16px;border:1.5px dashed var(--acc);background:transparent;color:inherit;text-align:start}
 .inst .ii{flex:none;width:36px;height:36px;border-radius:50%;background:var(--br);color:var(--brink);display:grid;place-items:center}.inst .ii svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .inst b{display:block;line-height:1.5}.inst small{display:block;color:var(--mute);font-size:.78em;line-height:1.5}
+.priv{text-align:center;color:var(--mute);font-size:.78em;margin:26px 0 6px;line-height:1.7}
 .isteps{padding-inline-start:22px;margin:4px 0}.isteps li{margin:6px 0;line-height:1.8}
 </style>
 <main id="view"><p class="muted">جارٍ التحميل…</p></main>
@@ -283,7 +281,7 @@ let LANG=R.lang==='en'?'en':'ar';
 const NUM=n=>LANG==='en'?String(n):Number(n).toLocaleString('ar-EG');
 const T={
  ar:{back:'رجوع',mist:'أخطائي',lang:'English',home:'الرئيسية',load:'جارٍ التحميل…',loadErr:'حصلت مشكلة في تحميل المحتوى. جرّب تفتح الصفحة تاني.',
-  heroT:'Dr Eslam Wasfy Notes',heroP:'كل اللي بذاكره في مكان واحد، بالطريقة اللي بحبها: شرح بالمصري وأسئلة زي الامتحان.',secHint:'اختار القسم',cont:'استكمال',start:'ابدأ المذاكرة',fromFirst:'من أول ',
+  heroT:'Dr EWZ Notes',heroP:'كل اللي بذاكره في مكان واحد، بالطريقة اللي بحبها: شرح بالمصري وأسئلة زي الامتحان.',secHint:'اختار القسم',cont:'استكمال',start:'ابدأ المذاكرة',fromFirst:'من أول ',
   solved:'سؤال اتحل',acc:'نسبة الصح',inMist:'في أخطائي',chapters:'الشباتر',nextCh:'الشابتر الجاي',nextChP:'هيظهر هنا أول ما يخلص',of:' من ',qWord:' سؤال',
   contCh:'استكمال الشابتر',startCh:'ابدأ الشابتر',firstTopic:'من أول موضوع',qsDone:'أسئلة اتحلت',readDone:'شرح اتقرا',topics:'المواضيع',
   expl:'الشرح',expRead:'الشرح اتقرا',qs:'أسئلة',ok:'صح',demo:'تجريبي',demoLong:'محتوى تجريبي لحد ما ملفات الاندوكراين تتشغل',
@@ -293,12 +291,12 @@ const T={
   s80:'مجموعة ممتازة، ربنا يكرمك',s50:'كويس، راجع اللي غلطت فيه وكمّل',s0:'ولا يهمك، ارجع للشرح مرة كمان وبعدين جرّب تاني',
   mistP:'كل سؤال غلطت فيه آخر مرة بيفضل هنا، ولما تحله صح بيخرج لوحده.',solveMist:'حل أخطائي',noMist:'مفيش أخطاء دلوقتي. كمّل كده.',backMist:'رجوع لأخطائي',
   settings:'الإعدادات',theme:'الوضع',tLight:'نهاري عاجي',tGreen:'ليلي نبيتي',tBlack:'ليلي أسود',font:'الخط',size:'حجم الكلام',sS:'أصغر',sM:'عادي',sL:'أكبر',close:'تمام',
-  fSheikh:'خط برنامج القرآن، الأوضح',instB:'ثبّت البرنامج على جهازك',instS:'يفتح من أيقونة زي أي تطبيق، على الموبايل والكمبيوتر',instDone:'البرنامج اتثبت. هتلاقيه بأيقونة القلب النبيتي.',instNoPrompt:'المتصفح ده مش بيدّي زرار تثبيت مباشر، فاتبع الخطوات اللي تحت حسب جهازك.',iIos:'آيفون أو آيباد (من Safari)',iIosS:['افتح الموقع من Safari.','دوس زرار المشاركة (المربع اللي طالع منه سهم).','اختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم «إضافة».'],iAnd:'أندرويد (من Chrome)',iAndS:['افتح الموقع من Chrome.','دوس النقط التلاتة فوق.','اختار «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».'],iPc:'الكمبيوتر (Chrome أو Edge)',iPcS:['افتح الموقع من Chrome أو Edge.','دوس أيقونة التثبيت في آخر شريط العنوان، أو من القائمة: «حفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».','في ويندوز هتلاقيه في قائمة Start، وتقدر تثبّته في شريط المهام.'],fAmiri:'أميري',oneSec:'قسم واحد',twoSec:'قسمين',secs:'أقسام',secs1:'قسم',oneTp:'موضوع واحد',twoTp:'موضوعين',tps:'مواضيع',tps1:'موضوع',soonN:'لسه بيتجهز',emptyP:'لسه مفيش مواضيع هنا. ابعتلي المادة وهحطها في مكانها.',fAmiriq:'أميري قرآن، قريب من العثماني',fSch:'شهرزاد، واضح جدًا',fNaskh:'نوتو نسخ',fCairo:'القاهرة، حديث',
+  fSheikh:'خط برنامج القرآن، الأوضح',priv:'ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.',instB:'ثبّت البرنامج على جهازك',instS:'يفتح من أيقونة زي أي تطبيق، على الموبايل والكمبيوتر',instDone:'البرنامج اتثبت. هتلاقيه بأيقونة القلب واسمه Dr EWZ Notes.',instNoPrompt:'المتصفح ده مش بيدّي زرار تثبيت مباشر، فاتبع الخطوات اللي تحت حسب جهازك.',iIos:'آيفون أو آيباد (من Safari)',iIosS:['افتح الموقع من Safari.','دوس زرار المشاركة (المربع اللي طالع منه سهم).','اختار «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم «إضافة».'],iAnd:'أندرويد (من Chrome)',iAndS:['افتح الموقع من Chrome.','دوس النقط التلاتة فوق.','اختار «تثبيت التطبيق» (Install app) أو «إضافة إلى الشاشة الرئيسية».'],iPc:'الكمبيوتر (Chrome أو Edge)',iPcS:['افتح الموقع من Chrome أو Edge.','دوس أيقونة التثبيت في آخر شريط العنوان، أو من القائمة: «حفظ ومشاركة» ثم «تثبيت الصفحة كتطبيق».','في ويندوز هتلاقيه في قائمة Start، وتقدر تثبّته في شريط المهام.'],fAmiri:'أميري',oneSec:'قسم واحد',twoSec:'قسمين',secs:'أقسام',secs1:'قسم',oneTp:'موضوع واحد',twoTp:'موضوعين',tps:'مواضيع',tps1:'موضوع',soonN:'لسه بيتجهز',emptyP:'لسه مفيش مواضيع هنا. ابعتلي المادة وهحطها في مكانها.',fAmiriq:'أميري قرآن، قريب من العثماني',fSch:'شهرزاد، واضح جدًا',fNaskh:'نوتو نسخ',fCairo:'القاهرة، حديث',
   lbl:{star:'مهم للامتحان',warn:'تصحيح',new:'تحديث',add:'إضافة MRCP',link:'شابتر تاني',trap:'فخ',miss:'جزء ناقص'},traps:'فخاخ الامتحان',
   OK:['برافو عليك يا دكتور','ممتاز، بارك الله فيك','كده صح، شد حيلك','الله ينوّر، كمّل','إجابة دكتور شاطر','حلو أوي، ماشي صح'],
   BAD:['ولا يهمك، الغلطة دي اتسجلت في أخطائي وهترجعلها','الغلط هنا أحسن ألف مرة من الغلط في الامتحان','معلش، اقرا الشرح كويس وهتفتكرها على طول','كده الفخ ده مش هيضحك عليك تاني إن شاء الله']},
  en:{back:'Back',mist:'Mistakes',lang:'عربي',home:'Home',load:'Loading…',loadErr:'The content could not load. Try opening the page again.',
-  heroT:'Dr Eslam Wasfy Notes',heroP:'Everything I study in one place: clear explanations and exam-style questions.',secHint:'Choose a section',cont:'Continue',start:'Start studying',fromFirst:'From the start of ',
+  heroT:'Dr EWZ Notes',heroP:'Everything I study in one place: clear explanations and exam-style questions.',secHint:'Choose a section',cont:'Continue',start:'Start studying',fromFirst:'From the start of ',
   solved:'answered',acc:'correct',inMist:'in mistakes',chapters:'Chapters',nextCh:'Next chapter',nextChP:'Appears here when it is ready',of:' of ',qWord:' questions',
   contCh:'Continue this chapter',startCh:'Start the chapter',firstTopic:'From the first topic',qsDone:'answered',readDone:'cards read',topics:'Topics',
   expl:'Card',expRead:'Card read',qs:'Questions',ok:'correct',demo:'sample',demoLong:'Sample content until the Endocrine files are processed',
@@ -308,7 +306,7 @@ const T={
   s80:'Excellent set, well done',s50:'Good: review what you missed and carry on',s0:'No problem: reread the card, then try again',
   mistP:'Every question you got wrong last time stays here until you answer it correctly.',solveMist:'Solve my mistakes',noMist:'No mistakes right now. Keep going.',backMist:'Back to mistakes',
   settings:'Settings',theme:'Theme',tLight:'Day, ivory',tGreen:'Night, burgundy',tBlack:'Night, black',font:'Arabic font',size:'Text size',sS:'Smaller',sM:'Normal',sL:'Larger',close:'Done',
-  fSheikh:'Quran app font (clearest)',instB:'Install the app on this device',instS:'Opens from an icon like any app, on phone and computer',instDone:'Installed. Look for the burgundy heart icon.',instNoPrompt:'This browser has no direct install button, so follow the steps for your device below.',iIos:'iPhone or iPad (Safari)',iIosS:['Open the site in Safari.','Tap the Share button (square with an arrow).','Choose Add to Home Screen, then Add.'],iAnd:'Android (Chrome)',iAndS:['Open the site in Chrome.','Tap the three dots at the top.','Choose Install app or Add to Home screen.'],iPc:'Computer (Chrome or Edge)',iPcS:['Open the site in Chrome or Edge.','Click the install icon at the end of the address bar, or menu: Save and share, then Install page as app.','On Windows it appears in the Start menu; you can pin it to the taskbar.'],fAmiri:'Amiri',oneSec:'1 section',twoSec:'2 sections',secs:'sections',oneTp:'1 topic',twoTp:'2 topics',tps:'topics',soonN:'coming soon',emptyP:'No topics here yet. Send me the material and I will place it here.',fAmiriq:'Amiri Quran (close to Uthmani)',fSch:'Scheherazade (very clear)',fNaskh:'Noto Naskh',fCairo:'Cairo (modern)',
+  fSheikh:'Quran app font (clearest)',priv:'Personal study notes, not for publication or distribution.',instB:'Install the app on this device',instS:'Opens from an icon like any app, on phone and computer',instDone:'Installed. Look for the heart icon named Dr EWZ Notes.',instNoPrompt:'This browser has no direct install button, so follow the steps for your device below.',iIos:'iPhone or iPad (Safari)',iIosS:['Open the site in Safari.','Tap the Share button (square with an arrow).','Choose Add to Home Screen, then Add.'],iAnd:'Android (Chrome)',iAndS:['Open the site in Chrome.','Tap the three dots at the top.','Choose Install app or Add to Home screen.'],iPc:'Computer (Chrome or Edge)',iPcS:['Open the site in Chrome or Edge.','Click the install icon at the end of the address bar, or menu: Save and share, then Install page as app.','On Windows it appears in the Start menu; you can pin it to the taskbar.'],fAmiri:'Amiri',oneSec:'1 section',twoSec:'2 sections',secs:'sections',oneTp:'1 topic',twoTp:'2 topics',tps:'topics',soonN:'coming soon',emptyP:'No topics here yet. Send me the material and I will place it here.',fAmiriq:'Amiri Quran (close to Uthmani)',fSch:'Scheherazade (very clear)',fNaskh:'Noto Naskh',fCairo:'Cairo (modern)',
   lbl:{star:'Exam point',warn:'Correction',new:'Update',add:'MRCP addition',link:'Other chapter',trap:'Trap',miss:'Missing part'},traps:'Exam traps',
   OK:['Well done, doctor','Excellent','Correct, keep going','Spot on','That is how a strong doctor answers','Great, you are on track'],
   BAD:['No problem: this one is saved in your mistakes','Better to miss it here than in the exam','Read the explanation and it will stick','Now this trap will not catch you again']}
@@ -447,7 +445,7 @@ function nodeView(id){
 function home(){
   const p=S.last;
   const cont=p&&topic(p.c,p.tp)?`<a class="cont" href="#${posHash(p)}"><span class="ci">${CHEV}</span><span><b>${t('cont')}</b><small>${esc(posLabel(p))}</small></span></a>`:'';
-  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}`;
+  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
   scrollTo(0,0);
 }
 function homeOld(sid){

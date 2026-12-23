@@ -1,53 +1,53 @@
 {
- "name": "Dr Eslam Wasfy Notes",
- "short_name": "Eslam Notes",
+ "name": "Dr EWZ Notes",
+ "short_name": "Dr EWZ Notes",
  "lang": "ar",
  "dir": "rtl",
- "description": "مذاكرة د. إسلام وصفي: MRCP والقلب، شرح بالمصري وأسئلة زي الامتحان.",
+ "description": "ملاحظات مذاكرة شخصية، ليست للنشر أو التوزيع.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f7f2ea",
+ "background_color": "#fbf3e6",
  "theme_color": "#6e1b30",
  "icons": [
   {
-   "src": "icons/notes-v2-48.png",
+   "src": "icons/notes-v3-48.png",
    "sizes": "48x48",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/notes-v2-96.png",
+   "src": "icons/notes-v3-96.png",
    "sizes": "96x96",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/notes-v2-144.png",
+   "src": "icons/notes-v3-144.png",
    "sizes": "144x144",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/notes-v2-192.png",
+   "src": "icons/notes-v3-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/notes-v2-256.png",
+   "src": "icons/notes-v3-256.png",
    "sizes": "256x256",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/notes-v2-512.png",
+   "src": "icons/notes-v3-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/notes-v2-maskable-512.png",
+   "src": "icons/notes-v3-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
