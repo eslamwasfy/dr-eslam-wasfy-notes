@@ -59,6 +59,111 @@
       "icon": "mrcp",
       "kids": [
         {
+          "id": "mrcp-cardio",
+          "ar": "القلب",
+          "en": "Cardiology",
+          "icon": "heart",
+          "kids": []
+        },
+        {
+          "id": "mrcp-chest",
+          "ar": "الصدر",
+          "en": "Respiratory medicine",
+          "icon": "lungs",
+          "kids": []
+        },
+        {
+          "id": "mrcp-gastro",
+          "ar": "الجهاز الهضمي والكبد",
+          "en": "Gastroenterology and hepatology",
+          "icon": "gastro",
+          "kids": []
+        },
+        {
+          "id": "mrcp-renal",
+          "ar": "الكلى",
+          "en": "Nephrology",
+          "icon": "renal",
+          "kids": []
+        },
+        {
+          "id": "mrcp-neuro",
+          "ar": "المخ والأعصاب",
+          "en": "Neurology",
+          "icon": "neuro",
+          "kids": []
+        },
+        {
+          "id": "mrcp-haem",
+          "ar": "أمراض الدم",
+          "en": "Haematology",
+          "icon": "haem",
+          "kids": []
+        },
+        {
+          "id": "mrcp-onc",
+          "ar": "الأورام",
+          "en": "Oncology",
+          "icon": "onc",
+          "kids": []
+        },
+        {
+          "id": "mrcp-rheum",
+          "ar": "الروماتيزم والمفاصل",
+          "en": "Rheumatology",
+          "icon": "rheum",
+          "kids": []
+        },
+        {
+          "id": "mrcp-id",
+          "ar": "الأمراض المعدية",
+          "en": "Infectious diseases",
+          "icon": "id",
+          "kids": []
+        },
+        {
+          "id": "mrcp-derm",
+          "ar": "الجلدية",
+          "en": "Dermatology",
+          "icon": "derm",
+          "kids": []
+        },
+        {
+          "id": "mrcp-psych",
+          "ar": "الطب النفسي",
+          "en": "Psychiatry",
+          "icon": "psych",
+          "kids": []
+        },
+        {
+          "id": "mrcp-pharm",
+          "ar": "علم الأدوية",
+          "en": "Clinical pharmacology",
+          "icon": "pharm",
+          "kids": []
+        },
+        {
+          "id": "mrcp-genetics",
+          "ar": "الوراثة",
+          "en": "Genetics",
+          "icon": "genetics",
+          "kids": []
+        },
+        {
+          "id": "mrcp-immuno",
+          "ar": "المناعة",
+          "en": "Immunology",
+          "icon": "immuno",
+          "kids": []
+        },
+        {
+          "id": "mrcp-stats",
+          "ar": "الإحصاء",
+          "en": "Statistics and evidence",
+          "icon": "stats",
+          "kids": []
+        },
+        {
           "id": "mrcp-endo",
           "ar": "الغدد الصماء",
           "en": "Endocrinology",
@@ -66,6 +171,20 @@
           "src": {
             "ch": "endo"
           }
+        },
+        {
+          "id": "mrcp-ophth",
+          "ar": "العيون",
+          "en": "Ophthalmology",
+          "icon": "ophth",
+          "kids": []
+        },
+        {
+          "id": "mrcp-cellbio",
+          "ar": "بيولوجيا الخلية",
+          "en": "Cell biology",
+          "icon": "cellbio",
+          "kids": []
         }
       ]
     },

@@ -271,6 +271,37 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 .seg button.on{border-color:var(--br);background:var(--soft);font-weight:700}
 .sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:1px solid var(--line)}
 </style>
+<style>
+/* question ideas and question sources */
+:root,[data-theme=light]{--ask:#2b62a8;--askbg:#eef3fa;--askln:#cddcf0;--tw:#9c5f0e;--twbg:#fbf3e4;--twln:#ecd6ad;--tp:#ad2a22;--tpbg:#fbeeeb;--tpln:#efcbc5;--ikink:#fff}
+[data-theme=wine]{--ask:#8fbbef;--askbg:#1e2333;--askln:#33405a;--tw:#e2bf7c;--twbg:#33251a;--twln:#57422a;--tp:#ffa59b;--tpbg:#3c1c1e;--tpln:#5e2f31;--ikink:#1b0e13}
+[data-theme=black]{--ask:#8fbbef;--askbg:#16202e;--askln:#2c3d55;--tw:#e3b265;--twbg:#2e2516;--twln:#4d3d22;--tp:#ff9d93;--tpbg:#341816;--tpln:#5a2b28;--ikink:#0f0e10}
+.ifl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.if{min-height:42px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 15px;font:700 .9em/1.6 "Inter",var(--af);box-shadow:0 2px 0 var(--line)}
+.if b{font-weight:700;opacity:.7;margin-inline-start:5px}
+.if.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.if.ask{color:var(--ask)}.if.twist{color:var(--tw)}.if.trap{color:var(--tp)}
+.if.ask.on{background:var(--ask);border-color:var(--ask);color:var(--ikink)}
+.if.twist.on{background:var(--tw);border-color:var(--tw);color:var(--ikink)}
+.if.trap.on{background:var(--tp);border-color:var(--tp);color:var(--ikink)}
+.idl{border:1px solid;border-inline-start-width:6px;border-radius:15px;padding:10px 14px;margin:10px 0;box-shadow:0 2px 6px -3px rgba(0,0,0,.18)}
+.idl.ask{background:var(--askbg);border-color:var(--askln);border-inline-start-color:var(--ask)}
+.idl.twist{background:var(--twbg);border-color:var(--twln);border-inline-start-color:var(--tw)}
+.idl.trap{background:var(--tpbg);border-color:var(--tpln);border-inline-start-color:var(--tp)}
+.ik{display:inline-flex;align-items:center;gap:5px;font:700 .78em/1.9 "Inter",var(--af);border-radius:9px;padding:0 10px;color:var(--ikink)}
+.ik svg{width:15px;height:15px;stroke-width:2.2}
+.ask .ik{background:var(--ask)}.twist .ik{background:var(--tw)}.trap .ik{background:var(--tp)}
+.ix{margin:4px 0 0;line-height:2}
+.iq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.iq a{font:600 .8em/2 "Inter",var(--af);padding:0 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 2px 0 var(--line)}
+.s-lec{--sc:#7a4bb0}.s-pm{--sc:#2b62a8}.s-pt{--sc:#1d7670}.s-oe{--sc:#3b7a2e}.s-rc{--sc:#9c5f0e}.s-ot{--sc:#6b5d62}
+[data-theme=wine] [class*=s-],[data-theme=black] [class*=s-]{--sc:var(--mute)}
+[data-theme=wine] .s-lec,[data-theme=black] .s-lec{--sc:#b89be6}[data-theme=wine] .s-pm,[data-theme=black] .s-pm{--sc:#8fbbef}[data-theme=wine] .s-pt,[data-theme=black] .s-pt{--sc:#72cfc6}[data-theme=wine] .s-oe,[data-theme=black] .s-oe{--sc:#9bd38a}[data-theme=wine] .s-rc,[data-theme=black] .s-rc{--sc:#e3b265}
+.sb{display:inline-block;font:600 12px/1.9 "Inter",var(--af);border-radius:8px;padding:0 9px;margin:4px 0 0;margin-inline-end:6px;background:var(--soft);color:var(--ink);border-inline-start:4px solid var(--sc,var(--mute))}
+.sfl .if[class*=s-]{color:var(--sc)}
+.sfl .if.on[class*=s-]{background:var(--sc);border-color:var(--sc);color:var(--ikink)}
+.ibtn{margin:0 0 12px}
+</style>
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" id="panel"></div></div>
 
@@ -323,9 +354,37 @@ const T={
   OK:['Well done, doctor','Excellent','Correct, keep going','Spot on','That is how a strong doctor answers','Great, you are on track'],
   BAD:['No problem: this one is saved in your mistakes','Better to miss it here than in the exam','Read the explanation and it will stick','Now this trap will not catch you again']}
 };
+Object.assign(T.ar,{tabI:'أفكار الأسئلة',kAsk:'بيتسأل كده',kTwist:'ساعات يغيّر',kTrap:'الفخ',all:'الكل',
+  ideasP:'كل فكرة بيسأل فيها الامتحان في الموضوع ده، في سطور قصيرة ملوّنة. اقراها قبل الأسئلة أو بدالها لو وقتك ضيق، ودوس على رقم السؤال تروحله على طول.',
+  goQs:'يلا على الأسئلة',readIdeas:'اقرا أفكار الأسئلة الأول',lec:'المحاضرة',bySrcF:'اختار المصدر'});
+Object.assign(T.en,{tabI:'Question ideas',kAsk:'How it is asked',kTwist:'The twist',kTrap:'The trap',all:'All',
+  ideasP:'Every idea the exam tests in this topic, in short coloured lines. Read them before the questions, or instead of them when time is short, and tap a question number to jump to it.',
+  goQs:'Go to the questions',readIdeas:'Read the question ideas first',lec:'Lecture',bySrcF:'Choose a source'});
 const t=k=>T[LANG][k];
 const L=(o,f)=>LANG==='en'&&o[f+'_en']!=null?o[f+'_en']:o[f];
 const ICONS={thyroid:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 8v14"/><path d="M32 30c-4-10-20-14-22 2-1 9 5 18 13 18 6 0 9-5 9-11 0 6 3 11 9 11 8 0 14-9 13-18-2-16-18-12-22-2z"/><path d="M26 22h12"/></svg>'};
+ICONS.gastro=ICONS.gastro||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v3.2A2.8 2.8 0 0 0 11.8 9h1.4a5.3 5.3 0 0 1 5.3 5.3v.4a5.3 5.3 0 0 1-5.3 5.3H9.6A4.6 4.6 0 0 1 5 15.4v-.2a2.6 2.6 0 0 1 4.6-1.7"/><path d="M15 3v2"/></svg>';
+ICONS.renal=ICONS.renal||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 4C11.9 4 9 6.9 9 10.2c0 .9.6 1.5 1.4 1.7a2 2 0 0 1 0 3.9c-.8.2-1.4.8-1.4 1.6 0 1.5 1.7 2.6 4.1 2.6 3.9 0 6.4-3.9 6.4-8.4C19.5 7.4 17.9 4 15.3 4z"/><path d="M9.6 13.9H7a2 2 0 0 0-2 2V20.5"/></svg>';
+ICONS.neuro=ICONS.neuro||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5A2.5 2.5 0 0 0 7 7a3 3 0 0 0-2.5 3c0 .9.4 1.7 1 2.3A3 3 0 0 0 7 17.5a2.5 2.5 0 0 0 5 0V6.5a2 2 0 0 0-2.5-2z"/><path d="M14.5 4.5A2.5 2.5 0 0 1 17 7a3 3 0 0 1 2.5 3c0 .9-.4 1.7-1 2.3a3 3 0 0 1-1.5 5.2 2.5 2.5 0 0 1-5 0V6.5a2 2 0 0 1 2.5-2z"/><path d="M8.5 10.5h1.5M14 13.5h1.5"/></svg>';
+ICONS.haem=ICONS.haem||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.6a6 6 0 0 0 12 0c0-4.2-6-10.6-6-10.6z"/><path d="M9.3 14.5a2.7 2.7 0 0 0 2.7 2.7"/></svg>';
+ICONS.onc=ICONS.onc||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3.3 3.3 0 0 0-3.3 3.3c0 2.4 2.3 5.3 3.3 6.8 1-1.5 3.3-4.4 3.3-6.8A3.3 3.3 0 0 0 12 3z"/><path d="M10.2 11 6.5 19.5l2.7-.7 1.6 2.2 2.6-5.6"/><path d="M13.8 11l3.7 8.5-2.7-.7-1.6 2.2-2.4-5.3"/></svg>';
+ICONS.rheum=ICONS.rheum||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.7 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .8.7 1.8 0 2.5l-7 7c-.7.7-1.7 0-2.5 0a2.5 2.5 0 0 0 0 5c.3 0 .5.2.5.5a2.5 2.5 0 1 0 5 0c0-.8-.7-1.8 0-2.5z"/></svg>';
+ICONS.id=ICONS.id||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/><circle cx="10.4" cy="11" r=".6"/><circle cx="13.6" cy="13.2" r=".6"/></svg>';
+ICONS.derm=ICONS.derm||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c3 0 3-1.6 6-1.6S12 9 15 9s3-1.6 6-1.6"/><path d="M3 14h18M3 19h18"/><path d="M9 7.4 8.2 3M15 9l.9-4.5"/><circle cx="12" cy="16.5" r="1"/></svg>';
+ICONS.psych=ICONS.psych||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 20.5V17h2a2 2 0 0 0 2-2v-2l1.6-.7-1.7-3A7 7 0 1 0 7.5 15.8v4.7"/><path d="M10.3 8.8a1.9 1.9 0 1 1 2.7 1.7c-.7.3-1 .9-1 1.5"/><path d="M12 14.2v.1"/></svg>';
+ICONS.pharm=ICONS.pharm||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>';
+ICONS.genetics=ICONS.genetics||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9"/><path d="M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9"/><path d="M8.6 6h6.8M8.6 18h6.8M10 9.6h4M10 14.4h4"/></svg>';
+ICONS.immuno=ICONS.immuno||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M12 16.5V12M12 12 9.5 8.8M12 12l2.5-3.2"/></svg>';
+ICONS.stats=ICONS.stats||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3.2" height="7" rx="1"/><rect x="10.4" y="6" width="3.2" height="12" rx="1"/><rect x="15.3" y="13" width="3.2" height="5" rx="1"/></svg>';
+ICONS.ophth=ICONS.ophth||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 10.5a1.5 1.5 0 0 1 1.5 1.5"/></svg>';
+ICONS.cellbio=ICONS.cellbio||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="11" cy="11" r="3"/><circle cx="16.2" cy="15.2" r="1"/><circle cx="7.6" cy="15.6" r=".8"/><path d="M14.8 7.2c1 .3 1.8 1.1 2.1 2.1"/></svg>';
+ICONS.idea=ICONS.idea||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+ICONS.ask=ICONS.ask||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .9-1 1.5v.6M12 16.6v.1"/></svg>';
+ICONS.twist=ICONS.twist||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12.5l-3-3M20 15H7.5l3 3"/></svg>';
+ICONS.trap=ICONS.trap||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.1"/></svg>';
+ICONS.qs=ICONS.qs||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 6H20M10.5 12H20M10.5 18H20"/><path d="m3.5 6 1.5 1.5L7.7 4.8M3.5 12l1.5 1.5 2.7-2.7M3.5 18l1.5 1.5 2.7-2.7"/></svg>';
+ICONS.quick=ICONS.quick||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l9-11h-6z"/></svg>';
+ICONS.book2=ICONS.book2||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v13.5"/><path d="M3 17.5V4.5A1 1 0 0 1 4 3.5h4.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 3.5-3.5H20a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-5.5A2.5 2.5 0 0 0 12 21a2.5 2.5 0 0 0-2.5-2.5H4a1 1 0 0 1-1-1z"/></svg>';
 ICONS.heart='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54S8 40 8 23c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 17-24 31-24 31z"/><path d="M14 31h10l4-8 6 16 4-8h12"/></svg>';
 ICONS.echo='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="4" width="14" height="8" rx="3"/><path d="M32 12 8 46a32 32 0 0 0 48 0z"/><path d="M18 40a20 20 0 0 0 28 0"/><path d="M24 30a11 11 0 0 0 16 0"/></svg>';
 ICONS.lungs='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v22M32 30l-6 6M32 30l6 6"/><path d="M24 18c-8 2-14 14-14 28 0 6 4 8 9 6l7-3V22c0-3-1-4-2-4zM40 18c8 2 14 14 14 28 0 6-4 8-9 6l-7-3V22c0-3 1-4 2-4z"/></svg>';
@@ -418,10 +477,10 @@ function paintMk(){const n=mistakes().length,b=$('#mkn');b.hidden=!n;b.textConte
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const PC=()=>LANG==='en'?'%':'٪';
 function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tpLast||{};S.tpLast[pos.c+'/'+pos.tp]=pos;save()}
-const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:(p.m==='quick'?'tq-':'tp-')+p.c+'-'+p.tp;
-function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):t('tabE')))}
+const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:({quick:'tq-',ideas:'ti-'}[p.m]||'tp-')+p.c+'-'+p.tp;
+function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):p.m==='ideas'?t('tabI'):t('tabE')))}
 const firstPos=c=>({c,tp:CH[c].topics[0].id,m:'card'});
-function parentOf(h){const p=h.split('-');if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
+function parentOf(h){const p=h.split('-');if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'||p[0]==='ti'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
 
 /* sections (tabs on the home page) */
 const SECS=()=>IDX.sections&&IDX.sections.length?IDX.sections:[{id:'all',ar:'',en:'',chapters:IDX.chapters.map(c=>c.id)}];
@@ -517,16 +576,46 @@ function topicView(c,tpid,tab){
   const info=tp.info?`<div class="card" style="padding:10px 18px"><h3 style="margin:8px 0 4px">${t('bySrc')}</h3>${Object.entries(tp.info.by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${esc(k)}: ${NUM(v)}</span>`).join('')}<p class="muted" style="margin:6px 0 0">${NUM(tp.info.total)} ${t('qTotal')} · ${t('part2')}: ${NUM(tp.info.part2)}</p></div>`:'';
   if(tp.pending){V.innerHTML=head+`<div class="card"><p>${t('pendingP')}</p></div>`+info;scrollTo(0,0);return}
   const tl=(S.tpLast||{})[c+'/'+tpid];
-  const tcont=tl&&tl.m==='q'&&tab!=='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${t('setShort')} ${NUM(tl.s)}</small></span></a>`:(tl&&tab==='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${tl.m==='q'?t('setShort')+' '+NUM(tl.s):(tl.m==='quick'?t('tabS'):t('tabE'))}</small></span></a>`:'');
+  const tcont=tl&&tl.m==='q'&&tab!=='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${t('setShort')} ${NUM(tl.s)}</small></span></a>`:(tl&&tab==='q'?`<a class="btn alt" style="margin:10px 0" href="#${posHash(tl)}"><span>${t('contTp')}<small>${tl.m==='q'?t('setShort')+' '+NUM(tl.s):(tl.m==='quick'?t('tabS'):tl.m==='ideas'?t('tabI'):t('tabE'))}</small></span></a>`:'');
   if(tab==='card')mark({c,tp:tpid,m:'card'});
   if(tab==='quick')mark({c,tp:tpid,m:'quick'});
-  const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${t('tabS')}</a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${t('tabE')}</a><a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${t('tabQ')} (${NUM(ids.length)})</a></nav>`;
-  if(tab==='q'){
-    V.innerHTML=head+tcont+tabs+tp.sets.map((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:esc(L(set,'t'));
+  if(tab==='ideas')mark({c,tp:tpid,m:'ideas'});
+  const hasI=tp.ideas&&tp.ideas.length;
+  const tabs=`<nav class="tabs">${tp.quick?`<a href="#tq-${c}-${tpid}" class="${tab==='quick'?'on':''}">${t('tabS')}</a>`:''}<a href="#tp-${c}-${tpid}" class="${tab==='card'?'on':''}">${t('tabE')}</a>${hasI?`<a href="#ti-${c}-${tpid}" class="${tab==='ideas'?'on':''}">${t('tabI')}</a>`:''}<a href="#ts-${c}-${tpid}" class="${tab==='q'?'on':''}">${t('tabQ')} (${NUM(ids.length)})</a></nav>`;
+  if(tab==='ideas'&&!hasI)tab='card';
+  if(tab==='ideas'){
+    const qn={};ids.forEach((id,j)=>qn[id]=j+1);
+    const K={ask:t('kAsk'),twist:t('kTwist'),trap:t('kTrap')};
+    const its=tp.ideas.filter(x=>K[x.k]);
+    const cnt=k=>its.filter(x=>x.k===k).length;
+    const fl=[['all',t('all'),its.length],...Object.keys(K).map(k=>[k,K[k],cnt(k)])].filter(x=>x[2]);
+    V.innerHTML=head+tcont+tabs+`<p class="muted">${t('ideasP')}</p>
+    <div class="ifl" role="group">${fl.map(([k,l,n])=>`<button class="if ${k}${k==='all'?' on':''}" data-k="${k}" aria-pressed="${k==='all'}">${l}<b>${NUM(n)}</b></button>`).join('')}</div>
+    <div class="ideas">${its.map(it=>{const qs=(it.q||[]).filter(id=>qn[id]);
+      return`<div class="idl ${it.k}" data-k="${it.k}"><span class="ik">${ICONS[it.k]}${K[it.k]}</span><div class="ix">${md(L(it,'x'))}</div>${qs.length?`<div class="iq">${qs.map(id=>`<a href="#qq-${c}-${tpid}-${qn[id]}">${t('q')} ${NUM(qn[id])}</a>`).join('')}</div>`:''}</div>`}).join('')}</div>
+    <div class="gap"><a class="btn" href="#ts-${c}-${tpid}">${t('goQs')}</a></div>`;
+    V.querySelectorAll('.if').forEach(b=>b.onclick=()=>{const k=b.dataset.k;V.querySelectorAll('.if').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});V.querySelectorAll('.idl').forEach(d=>d.hidden=k!=='all'&&d.dataset.k!==k)});
+    scrollTo(0,0);
+  }else if(tab==='q'){
+    const qsrc=id=>{if(/-lec-\d/.test(id))return t('lec');const q=Q[id]||{};let s=DEC(L(q,'src')||'').split('·')[0].trim();if(!s||/اتحل في المحاضرة|solved in the lecture/i.test(s))s=t('lec');return s};
+    const scls=s=>s===t('lec')?'s-lec':/passmed/i.test(s)?'s-pm':/pastest/i.test(s)?'s-pt':/onexam/i.test(s)?'s-oe':/recall|ريكول/i.test(s)?'s-rc':'s-ot';
+    const all={};ids.forEach(id=>{const s=qsrc(id);all[s]=(all[s]||0)+1});
+    const srcs=Object.keys(all);
+    let html='',open=false;
+    tp.sets.forEach((set,i)=>{const si=setIds(set),d=si.filter(id=>S.answers[id]).length,o=si.filter(id=>S.answers[id]&&S.answers[id].ok).length,ttl=Array.isArray(set)?`${t('set')} ${NUM(i+1)}`:esc(L(set,'t'));
       const gh=set.g&&(i===0||tp.sets[i-1].g!==set.g)?`<h3 class="grp">${esc(L(set,'g'))}</h3>`:'';
+      if(gh||!open){if(open)html+='</div>';html+=`<div class="sgrp">${gh}`;open=true}
       const base=tp.sets.slice(0,i).reduce((a,x)=>a+setIds(x).length,0);
+      const ss=[...new Set(si.map(qsrc))];
       const chips=`<div class="qchips">${si.map((id,j)=>{const a=S.answers[id];return`<a class="qc ${a?(a.ok?'ok':'bad'):''}" href="#qq-${c}-${tpid}-${base+j+1}">${NUM(base+j+1)}</a>`}).join('')}</div>`;
-      return gh+`<div class="setbox"><a class="row" href="#qz-${c}-${tpid}-${i+1}"><span class="n">${NUM(i+1)}</span><span class="t"><b>${ttl}</b><span class="muted">${NUM(si.length)} ${t('qn')} · ${t('solvedN')} ${NUM(d)}${d?' · '+t('ok')+' '+NUM(o):''}</span></span></a>${chips}</div>`}).join('')+info;
+      html+=`<div class="setbox" data-src="${esc('|'+ss.join('|')+'|')}"><a class="row" href="#qz-${c}-${tpid}-${i+1}"><span class="n">${NUM(i+1)}</span><span class="t"><b>${ttl}</b><span class="muted">${NUM(si.length)} ${t('qn')} · ${t('solvedN')} ${NUM(d)}${d?' · '+t('ok')+' '+NUM(o):''}</span>${srcs.length>1?`<span style="display:block">${ss.map(s=>`<span class="sb ${scls(s)}">${esc(s)}</span>`).join('')}</span>`:''}</span></a>${chips}</div>`});
+    if(open)html+='</div>';
+    const fbar=srcs.length>1?`<div class="ifl sfl" role="group" aria-label="${t('bySrcF')}"><button class="if on" data-s="" aria-pressed="true">${t('all')}<b>${NUM(ids.length)}</b></button>${srcs.map(s=>`<button class="if ${scls(s)}" data-s="${esc(s)}" aria-pressed="false">${esc(s)}<b>${NUM(all[s])}</b></button>`).join('')}</div>`:'';
+    const ib=hasI?`<a class="btn alt ibtn" href="#ti-${c}-${tpid}">${t('readIdeas')}</a>`:'';
+    V.innerHTML=head+tcont+tabs+ib+fbar+html+info;
+    V.querySelectorAll('.sfl .if').forEach(b=>b.onclick=()=>{const s=b.dataset.s;V.querySelectorAll('.sfl .if').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+      V.querySelectorAll('.setbox').forEach(x=>x.hidden=!!s&&!x.dataset.src.includes('|'+s+'|'));
+      V.querySelectorAll('.sgrp').forEach(g=>g.hidden=![...g.querySelectorAll('.setbox')].some(x=>!x.hidden))});
   }else{
     const blocks=tab==='quick'?tp.quick:tp.card;
     const idea=blocks.filter(b=>b.t==='idea'), rest=blocks.filter(b=>b.t!=='idea');
@@ -673,6 +762,7 @@ function route(){
   else if(p[0]==='tp')topicView(p[1],p.slice(2).join('-'),'card');
   else if(p[0]==='ts')topicView(p[1],p.slice(2).join('-'),'q');
   else if(p[0]==='tq')topicView(p[1],p.slice(2).join('-'),'quick');
+  else if(p[0]==='ti')topicView(p[1],p.slice(2).join('-'),'ideas');
   else if(p[0]==='qz')quizSet(p[1],p.slice(2,-1).join('-'),+p[p.length-1]);
   else if(p[0]==='qq'){const c=p[1],tpid=p.slice(2,-1).join('-'),n=+p[p.length-1],tp=topic(c,tpid);if(!tp)return home();let k=n-1,s=1;for(const x of tp.sets){const L2=setIds(x).length;if(k<L2)break;k-=L2;s++}quizSet(c,tpid,s,k)}
   else if(h==='mistakes')mistakesView();
