@@ -74,35 +74,35 @@
        "title": "أطلب قهوة",
        "can_do": "تطلب بأدب",
        "rule": "ich möchte",
-       "file": null
+       "file": "de-a1-08.json"
       },
       {
        "id": "de-a1-09",
        "title": "الـ٣ ألوان: der die das",
        "can_do": "تعرف نوع الاسم من لونه",
        "rule": "der / die / das",
-       "file": null
+       "file": "de-a1-09.json"
       },
       {
        "id": "de-a1-10",
        "title": "الحساب لو سمحت",
        "can_do": "أرقام وأسعار",
        "rule": "الأرقام ٠ لـ١٠٠",
-       "file": null
+       "file": "de-a1-10.json"
       },
       {
        "id": "de-a1-11",
        "title": "باكل إيه؟",
        "can_do": "تقول بتاكل وتشرب إيه",
        "rule": "den / einen (Akkusativ)",
-       "file": null
+       "file": "de-a1-11.json"
       },
       {
        "id": "de-a1-12",
        "title": "في السوبرماركت",
        "can_do": "تشتري كميات",
        "rule": "الجمع",
-       "file": null
+       "file": "de-a1-12.json"
       }
      ]
     },
@@ -594,5 +594,8 @@
     }
    ]
   }
- ]
+ ],
+ "title": "الألماني",
+ "flag": "🇩🇪",
+ "phrases": "phrases.json"
 }

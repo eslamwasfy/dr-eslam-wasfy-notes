@@ -1,0 +1,227 @@
+{
+ "id": "de-a1-08",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "أطلب قهوة",
+ "icon": "☕",
+ "goal": "تطلب في الكافيه بأدب، وترد على الجرسون.",
+ "sentences": [
+  {
+   "id": "a108-1",
+   "text": "Ich möchte einen Kaffee, bitte.",
+   "say": "إِشْ مُشتِه آينِن كافِه، بِتِه",
+   "ar": "عايز قهوة لو سمحت.",
+   "icon": "☕",
+   "who": "B",
+   "note": "ö: قول «إيه» وشفايفك مدورة."
+  },
+  {
+   "id": "a108-2",
+   "text": "Mit Milch und Zucker?",
+   "say": "مِت مِلش أونت تسوكَر",
+   "ar": "بلبن وسكر؟",
+   "icon": "🥛",
+   "who": "A"
+  },
+  {
+   "id": "a108-3",
+   "text": "Mit Milch, ohne Zucker.",
+   "say": "مِت مِلش، أونِه تسوكَر",
+   "ar": "بلبن، من غير سكر.",
+   "icon": "🚫",
+   "who": "B"
+  },
+  {
+   "id": "a108-4",
+   "text": "Sonst noch etwas?",
+   "say": "زونست نوخ إِتڤاس",
+   "ar": "أي حاجة تانية؟",
+   "icon": "❓",
+   "who": "A"
+  },
+  {
+   "id": "a108-5",
+   "text": "Nein danke, das ist alles.",
+   "say": "ناين دانكِه، داس إِست أَلِس",
+   "ar": "لا شكراً، كده خلاص.",
+   "icon": "✅",
+   "who": "B"
+  },
+  {
+   "id": "a108-6",
+   "text": "Hier, bitte!",
+   "say": "هير، بِتِه",
+   "ar": "اتفضل!",
+   "icon": "🤲",
+   "who": "A",
+   "note": "bitte ليها كذا معنى: لو سمحت، اتفضل، العفو. الموقف هو اللي بيحدد."
+  }
+ ],
+ "words": [
+  {
+   "text": "der Kaffee",
+   "say": "دير كافِه",
+   "ar": "القهوة",
+   "icon": "☕",
+   "gender": "der"
+  },
+  {
+   "text": "die Milch",
+   "say": "دي مِلش",
+   "ar": "اللبن",
+   "icon": "🥛",
+   "gender": "die"
+  },
+  {
+   "text": "der Zucker",
+   "say": "دير تسوكَر",
+   "ar": "السكر",
+   "icon": "🍬",
+   "gender": "der"
+  },
+  {
+   "text": "mit",
+   "say": "مِت",
+   "ar": "بـ / مع",
+   "icon": "➕"
+  },
+  {
+   "text": "ohne",
+   "say": "أونِه",
+   "ar": "من غير",
+   "icon": "➖"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a101-2"
+  },
+  {
+   "who": "B",
+   "ref": "a108-1"
+  },
+  {
+   "who": "A",
+   "ref": "a108-2"
+  },
+  {
+   "who": "B",
+   "ref": "a108-3"
+  },
+  {
+   "who": "A",
+   "ref": "a108-4"
+  },
+  {
+   "who": "B",
+   "ref": "a108-5"
+  },
+  {
+   "who": "A",
+   "ref": "a108-6"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه möchte مش will؟",
+   "from": "a108-1",
+   "why": "الاتنين معناهم «عايز». بس will ناشفة، زي عيل بيقول «أنا عايز!». أما möchte فمعناها «حابب»، زي I would like في الإنجليزي. في أي كافيه أو محل قول möchte.",
+   "not": [
+    {
+     "wrong": "Ich will einen Kaffee.",
+     "why": "مفهومة، بس ناشفة مع حد ماتعرفوش."
+    },
+    {
+     "wrong": "Ich möchten einen Kaffee.",
+     "why": "en بتاعة Sie وwir. مع ich قول möchte."
+    }
+   ],
+   "pattern": "ich möchte + الحاجة + bitte",
+   "more": []
+  },
+  {
+   "title": "ليه einen مش ein؟",
+   "from": "a108-1",
+   "why": "Kaffee كلمة مذكرة (der). ولما «تاخد» حاجة مذكرة أو تطلبها، ein بتبقى einen. خدها دلوقتي جملة جاهزة، والتفاصيل في درس «باكل إيه؟».",
+   "not": [
+    {
+     "wrong": "Ich möchte ein Kaffee.",
+     "why": "ناقصة en، لأن القهوة هنا هي الحاجة المطلوبة."
+    }
+   ],
+   "pattern": "der → einen (لما تطلبها)",
+   "more": []
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Ich ___ einen Kaffee, bitte.",
+   "options": [
+    "möchte",
+    "möchten",
+    "heiße"
+   ],
+   "answer": 0,
+   "why": "مع ich: möchte."
+  },
+  {
+   "type": "choose",
+   "q": "مابتحطش سكر. تقول إيه؟",
+   "options": [
+    "Mit Zucker, bitte.",
+    "Sonst noch etwas?",
+    "Ohne Zucker, bitte."
+   ],
+   "answer": 2,
+   "why": "ohne يعني «من غير»."
+  },
+  {
+   "type": "choose",
+   "q": "الجرسون سألك Sonst noch etwas? وإنت خلصت طلبك.",
+   "options": [
+    "Hier, bitte!",
+    "Nein danke, das ist alles.",
+    "Freut mich!"
+   ],
+   "answer": 1,
+   "why": "بيسألك عايز حاجة تانية ولا لأ."
+  },
+  {
+   "type": "fill",
+   "text": "Einen Tee ___ Milch, bitte.",
+   "options": [
+    "nicht",
+    "mit",
+    "kein"
+   ],
+   "answer": 1,
+   "why": "mit يعني «بـ»."
+  }
+ ],
+ "writing": {
+  "task": "ابعت لصاحبك طلبك من الكافيه قبل ما توصل.",
+  "steps": [
+   "تحية",
+   "قول عايز إيه",
+   "بإيه ومن غير إيه",
+   "اشكره"
+  ],
+  "starters": [
+   "Hallo …!",
+   "Ich möchte einen …",
+   "Mit …, ohne …",
+   "Danke!"
+  ],
+  "model": "Hallo Anna! Ich möchte einen Kaffee, bitte. Mit Milch, ohne Zucker. Danke!",
+  "model_ar": "أهلاً أنّا! عايز قهوة لو سمحتي. بلبن، من غير سكر. شكراً!"
+ },
+ "review": [
+  "a107-2",
+  "a106-4",
+  "a102-4"
+ ],
+ "mission": "المرة الجاية وإنت بتعمل قهوتك، اطلبها بصوت عالي بالألماني كأن فيه جرسون قدامك، ورد على أسئلته."
+}

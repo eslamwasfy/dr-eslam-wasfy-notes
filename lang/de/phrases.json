@@ -1,0 +1,233 @@
+{
+ "groups": [
+  {
+   "id": "p1",
+   "title": "جمل الإنقاذ",
+   "icon": "🛟",
+   "sentences": [
+    {
+     "id": "p1-1",
+     "text": "Können Sie das bitte wiederholen?",
+     "say": "كُنِن زي داس بِتِه ڤيدَرهولِن",
+     "ar": "ممكن تعيد لو سمحت؟"
+    },
+    {
+     "id": "p1-2",
+     "text": "Können Sie bitte langsamer sprechen?",
+     "say": "كُنِن زي بِتِه لانجزامَر شپرِشِن",
+     "ar": "ممكن تتكلم أبطأ شوية؟"
+    },
+    {
+     "id": "p1-3",
+     "text": "Ich lerne noch Deutsch.",
+     "say": "إِشْ ليرنِه نوخ دويتش",
+     "ar": "أنا لسه بتعلم ألماني"
+    },
+    {
+     "id": "p1-4",
+     "text": "Einen Moment, ich überlege.",
+     "say": "آينِن مومِنت، إِشْ أوبَرليجِه",
+     "ar": "ثانية أفكر"
+    },
+    {
+     "id": "p1-5",
+     "text": "Was bedeutet das Wort?",
+     "say": "ڤاس بِدويتِت داس ڤورت",
+     "ar": "يعني إيه الكلمة دي؟"
+    },
+    {
+     "id": "p1-6",
+     "text": "Wie sagt man das auf Deutsch?",
+     "say": "ڤي زاكت مان داس آوف دويتش",
+     "ar": "بتتقال إزاي بالألماني؟"
+    },
+    {
+     "id": "p1-7",
+     "text": "Meinen Sie morgen?",
+     "say": "ماينِن زي مورجِن",
+     "ar": "قصد حضرتك بكرة؟"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "تفتح كلام",
+   "icon": "👋",
+   "sentences": [
+    {
+     "id": "p2-1",
+     "text": "Hallo, ich bin Omar. Freut mich!",
+     "say": "هالو، إِشْ بِن عُمَر. فرويت مِشْ",
+     "ar": "أهلاً، أنا عمر. اتشرفت!"
+    },
+    {
+     "id": "p2-2",
+     "text": "Wie geht es Ihnen?",
+     "say": "ڤي جيت إِس إينِن",
+     "ar": "إزي حضرتك؟"
+    },
+    {
+     "id": "p2-3",
+     "text": "Woher kommen Sie?",
+     "say": "ڤوهير كومِن زي",
+     "ar": "حضرتك منين؟"
+    },
+    {
+     "id": "p2-4",
+     "text": "Was machen Sie beruflich?",
+     "say": "ڤاس ماخِن زي بِروفلِشْ",
+     "ar": "حضرتك بتشتغل إيه؟"
+    },
+    {
+     "id": "p2-5",
+     "text": "Sind Sie zum ersten Mal hier?",
+     "say": "زِنت زي تسوم إيرستِن مال هير",
+     "ar": "أول مرة هنا؟"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "تخلي الكلام يكمل",
+   "icon": "💬",
+   "sentences": [
+    {
+     "id": "p3-1",
+     "text": "Und Sie?",
+     "say": "أونت زي",
+     "ar": "وحضرتك؟"
+    },
+    {
+     "id": "p3-2",
+     "text": "Wirklich?",
+     "say": "ڤيركلِشْ",
+     "ar": "بجد؟"
+    },
+    {
+     "id": "p3-3",
+     "text": "Erzählen Sie mir mehr!",
+     "say": "إرتسيلِن زي مير مير",
+     "ar": "احكيلي أكتر!"
+    },
+    {
+     "id": "p3-4",
+     "text": "Das klingt gut!",
+     "say": "داس كلينكت جوت",
+     "ar": "شكله حلو!"
+    },
+    {
+     "id": "p3-5",
+     "text": "Das verstehe ich gut.",
+     "say": "داس فِرشتيه إِشْ جوت",
+     "ar": "فاهمك كويس"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "رأي واختلاف بأدب",
+   "icon": "⚖️",
+   "sentences": [
+    {
+     "id": "p4-1",
+     "text": "Ich finde die Idee gut.",
+     "say": "إِشْ فِندِه دي إيديه جوت",
+     "ar": "شايف إنها فكرة كويسة"
+    },
+    {
+     "id": "p4-2",
+     "text": "Ich verstehe Sie, aber ich sehe das anders.",
+     "say": "إِشْ فِرشتيه زي، آبَر إِشْ زيه داس أندَرس",
+     "ar": "فاهمك، بس شايفها بشكل تاني"
+    },
+    {
+     "id": "p4-3",
+     "text": "Sie haben recht.",
+     "say": "زي هابِن رِشت",
+     "ar": "عندك حق"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "تطلب وترفض بلطف",
+   "icon": "🙏",
+   "sentences": [
+    {
+     "id": "p5-1",
+     "text": "Können Sie mir bitte helfen?",
+     "say": "كُنِن زي مير بِتِه هِلفِن",
+     "ar": "ممكن تساعدني؟"
+    },
+    {
+     "id": "p5-2",
+     "text": "Ich hätte gern einen Kaffee.",
+     "say": "إِشْ هِتِه جيرن آينِن كافِه",
+     "ar": "عايز قهوة لو سمحت"
+    },
+    {
+     "id": "p5-3",
+     "text": "Es tut mir leid, heute kann ich nicht.",
+     "say": "إِس توت مير لايت، هويتِه كان إِشْ نِشت",
+     "ar": "آسف، النهارده مش هقدر"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "تنهي الكلام من غير إحراج",
+   "icon": "🚪",
+   "sentences": [
+    {
+     "id": "p6-1",
+     "text": "Es war schön, mit Ihnen zu sprechen.",
+     "say": "إِس ڤار شون، مِت إينِن تسو شپرِشِن",
+     "ar": "اتبسطت بالكلام معاك"
+    },
+    {
+     "id": "p6-2",
+     "text": "Ich muss jetzt leider gehen.",
+     "say": "إِشْ موس يِتست لايدَر جيِن",
+     "ar": "للأسف لازم أمشي دلوقتي"
+    },
+    {
+     "id": "p6-3",
+     "text": "Bis später!",
+     "say": "بِس شپيتَر",
+     "ar": "نتكلم بعدين!"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "مع مريض",
+   "icon": "🩺",
+   "sentences": [
+    {
+     "id": "p7-1",
+     "text": "Was führt Sie zu mir?",
+     "say": "ڤاس فورت زي تسو مير",
+     "ar": "إيه اللي جابك النهارده؟"
+    },
+    {
+     "id": "p7-2",
+     "text": "Seit wann haben Sie das?",
+     "say": "زايت ڤان هابِن زي داس",
+     "ar": "من إمتى عندك ده؟"
+    },
+    {
+     "id": "p7-3",
+     "text": "Wo tut es weh?",
+     "say": "ڤو توت إِس ڤيه",
+     "ar": "بيوجعك فين؟"
+    },
+    {
+     "id": "p7-4",
+     "text": "Haben Sie noch Fragen?",
+     "say": "هابِن زي نوخ فراجِن",
+     "ar": "عندك أي أسئلة؟"
+    }
+   ]
+  }
+ ]
+}

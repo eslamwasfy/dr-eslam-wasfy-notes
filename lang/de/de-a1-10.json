@@ -1,0 +1,230 @@
+{
+ "id": "de-a1-10",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "الحساب لو سمحت",
+ "icon": "💶",
+ "goal": "تسأل عن السعر وتدفع، وتفهم الأرقام الألماني المقلوبة.",
+ "sentences": [
+  {
+   "id": "a110-1",
+   "text": "Zahlen, bitte!",
+   "say": "تسالِن، بِتِه",
+   "ar": "الحساب لو سمحت!",
+   "icon": "🧾",
+   "who": "A"
+  },
+  {
+   "id": "a110-2",
+   "text": "Zusammen oder getrennt?",
+   "say": "تسوزامِن أودَر جِترِنت",
+   "ar": "مع بعض ولا كل واحد لوحده؟",
+   "icon": "👥",
+   "who": "B"
+  },
+  {
+   "id": "a110-3",
+   "text": "Zusammen, bitte.",
+   "say": "تسوزامِن، بِتِه",
+   "ar": "مع بعض لو سمحت.",
+   "icon": "🤝",
+   "who": "A"
+  },
+  {
+   "id": "a110-4",
+   "text": "Das macht einundzwanzig Euro.",
+   "say": "داس ماخت آين أونت تسڤانتسِش أويرو",
+   "ar": "الحساب واحد وعشرين يورو.",
+   "icon": "💶",
+   "who": "B"
+  },
+  {
+   "id": "a110-5",
+   "text": "Kann ich mit Karte zahlen?",
+   "say": "كان إِشْ مِت كارتِه تسالِن",
+   "ar": "ينفع أدفع بالكارت؟",
+   "icon": "💳",
+   "who": "A"
+  },
+  {
+   "id": "a110-6",
+   "text": "Stimmt so!",
+   "say": "شتِمت زو",
+   "ar": "خلي الباقي!",
+   "icon": "🪙",
+   "who": "A",
+   "note": "بتتقال لما تدفع كاش وتسيب الباقي بقشيش."
+  },
+  {
+   "id": "a110-7",
+   "text": "Was kostet das?",
+   "say": "ڤاس كوستِت داس",
+   "ar": "ده بكام؟",
+   "icon": "🏷️",
+   "who": "A"
+  }
+ ],
+ "words": [
+  {
+   "text": "zehn",
+   "say": "تسين",
+   "ar": "عشرة",
+   "icon": "🔟"
+  },
+  {
+   "text": "zwanzig",
+   "say": "تسڤانتسِش",
+   "ar": "عشرين",
+   "icon": "2️⃣0️⃣"
+  },
+  {
+   "text": "hundert",
+   "say": "هوندَرت",
+   "ar": "مية",
+   "icon": "💯"
+  },
+  {
+   "text": "die Karte",
+   "say": "دي كارتِه",
+   "ar": "الكارت",
+   "icon": "💳",
+   "gender": "die"
+  },
+  {
+   "text": "zahlen",
+   "say": "تسالِن",
+   "ar": "يدفع",
+   "icon": "💶"
+  },
+  {
+   "text": "zusammen",
+   "say": "تسوزامِن",
+   "ar": "مع بعض",
+   "icon": "👥"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a110-1"
+  },
+  {
+   "who": "B",
+   "ref": "a110-2"
+  },
+  {
+   "who": "A",
+   "ref": "a110-3"
+  },
+  {
+   "who": "B",
+   "ref": "a110-4"
+  },
+  {
+   "who": "A",
+   "ref": "a110-5"
+  },
+  {
+   "who": "B",
+   "ref": "a106-6"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه الرقم مقلوب؟",
+   "from": "a110-4",
+   "why": "einundzwanzig حرفياً «واحد وعشرين». يعني زي العربي بالظبط، الآحاد الأول! الإنجليزي هو اللي بيقلبها twenty-one. فكّر بالعربي وإنت بتعد ألماني وهتطلع صح.",
+   "not": [
+    {
+     "wrong": "zwanzigeins",
+     "why": "ترتيب إنجليزي. الألماني: آحاد + und + عشرات."
+    }
+   ],
+   "pattern": "الآحاد + und + العشرات",
+   "more": []
+  },
+  {
+   "title": "ليه zahlen راحت الآخر؟",
+   "from": "a110-5",
+   "why": "لما يبقى فيه فعلين، kann (أقدر) بياخد مكان الفعل الأساسي، والتاني بينزل آخر الجملة زي القاموس من غير تغيير. ولأنه سؤال نعم أو لأ، kann جه في الأول.",
+   "not": [
+    {
+     "wrong": "Kann ich zahlen mit Karte?",
+     "why": "ترتيب إنجليزي. الفعل التاني مكانه الآخر."
+    },
+    {
+     "wrong": "Ich kann zahle.",
+     "why": "الفعل التاني مابيتصرفش: zahlen."
+    }
+   ],
+   "pattern": "Kann ich + … + الفعل كامل؟",
+   "more": []
+  }
+ ],
+ "games": [
+  {
+   "type": "choose",
+   "q": "fünfunddreißig يعني كام؟",
+   "options": [
+    "٥٣",
+    "٣٥",
+    "٣٠٥"
+   ],
+   "answer": 1,
+   "why": "خمسة وتلاتين، زي العربي."
+  },
+  {
+   "type": "fill",
+   "text": "Kann ich mit Karte ___?",
+   "options": [
+    "zahle",
+    "zahlt",
+    "zahlen"
+   ],
+   "answer": 2,
+   "why": "الفعل التاني كامل وفي الآخر."
+  },
+  {
+   "type": "choose",
+   "q": "إنت وصاحبك هتحاسبوا كل واحد لوحده. ترد إيه على Zusammen oder getrennt?",
+   "options": [
+    "Getrennt, bitte.",
+    "Zusammen, bitte.",
+    "Stimmt so!"
+   ],
+   "answer": 0,
+   "why": "getrennt يعني منفصل."
+  },
+  {
+   "type": "fill",
+   "text": "Was ___ das?",
+   "options": [
+    "kosten",
+    "kostet",
+    "koste"
+   ],
+   "answer": 1,
+   "why": "das زي er: الفعل آخره t."
+  }
+ ],
+ "writing": {
+  "task": "ابعت لصاحبك: القهوة بكام، واسأله ينفع تدفع بالكارت.",
+  "steps": [
+   "قول السعر",
+   "اسأل عن الكارت"
+  ],
+  "starters": [
+   "Der Kaffee kostet …",
+   "Kann ich mit …?"
+  ],
+  "model": "Der Kaffee kostet drei Euro. Kann ich mit Karte zahlen?",
+  "model_ar": "القهوة بتلاتة يورو. ينفع أدفع بالكارت؟"
+ },
+ "review": [
+  "a109-1",
+  "a108-3",
+  "a105-2"
+ ],
+ "mission": "بص على ٣ أسعار في أي أبليكيشن وقولهم بالألماني بصوت عالي. افتكر: الآحاد الأول زي العربي."
+}

@@ -1,0 +1,235 @@
+{
+ "id": "de-a1-12",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "في السوبرماركت",
+ "icon": "🛒",
+ "goal": "تسأل عن حاجة وكميتها ومكانها، وتراجع الوحدة كلها.",
+ "sentences": [
+  {
+   "id": "a112-1",
+   "text": "Entschuldigung, wo finde ich das Brot?",
+   "say": "إنتشولديجونج، ڤو فِندِه إِشْ داس بروت",
+   "ar": "لو سمحت، ألاقي العيش فين؟",
+   "icon": "🔎",
+   "who": "A"
+  },
+  {
+   "id": "a112-2",
+   "text": "Da drüben, links.",
+   "say": "دا دروبِن، لِنكس",
+   "ar": "هناك، على الشمال.",
+   "icon": "⬅️",
+   "who": "B"
+  },
+  {
+   "id": "a112-3",
+   "text": "Ich brauche ein Kilo Tomaten.",
+   "say": "إِشْ براوخِه آين كيلو توماتِن",
+   "ar": "محتاج كيلو طماطم.",
+   "icon": "🍅",
+   "who": "A"
+  },
+  {
+   "id": "a112-4",
+   "text": "Wie viele Eier möchten Sie?",
+   "say": "ڤي فيلِه آيَر مُشتِن زي",
+   "ar": "حضرتك عايز كام بيضة؟",
+   "icon": "🥚",
+   "who": "B"
+  },
+  {
+   "id": "a112-5",
+   "text": "Zehn Eier, bitte.",
+   "say": "تسين آيَر، بِتِه",
+   "ar": "عشر بيضات لو سمحت.",
+   "icon": "🔟",
+   "who": "A"
+  },
+  {
+   "id": "a112-6",
+   "text": "Brauchen Sie eine Tüte?",
+   "say": "براوخِن زي آينِه توتِه",
+   "ar": "محتاج شنطة؟",
+   "icon": "🛍️",
+   "who": "B"
+  }
+ ],
+ "words": [
+  {
+   "text": "die Tomate",
+   "say": "دي توماتِه",
+   "ar": "الطماطماية",
+   "icon": "🍅",
+   "gender": "die"
+  },
+  {
+   "text": "das Ei",
+   "say": "داس آي",
+   "ar": "البيضة",
+   "icon": "🥚",
+   "gender": "das"
+  },
+  {
+   "text": "der Apfel",
+   "say": "دير أپفِل",
+   "ar": "التفاحة",
+   "icon": "🍎",
+   "gender": "der"
+  },
+  {
+   "text": "die Tüte",
+   "say": "دي توتِه",
+   "ar": "الشنطة",
+   "icon": "🛍️",
+   "gender": "die"
+  },
+  {
+   "text": "links",
+   "say": "لِنكس",
+   "ar": "شمال",
+   "icon": "⬅️"
+  },
+  {
+   "text": "rechts",
+   "say": "رِشتس",
+   "ar": "يمين",
+   "icon": "➡️"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a112-1"
+  },
+  {
+   "who": "B",
+   "ref": "a112-2"
+  },
+  {
+   "who": "A",
+   "ref": "a112-3"
+  },
+  {
+   "who": "B",
+   "ref": "a112-4"
+  },
+  {
+   "who": "A",
+   "ref": "a112-5"
+  },
+  {
+   "who": "B",
+   "ref": "a112-6"
+  },
+  {
+   "who": "A",
+   "ref": "a108-5"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه Tomate بقت Tomaten وEi بقت Eier؟",
+   "from": "a112-3",
+   "why": "الجمع في الألماني زي جمع التكسير عندنا: كتاب كتب، قلم أقلام. مفيش قاعدة واحدة، بس فيه أنماط: اللي آخره e غالباً بياخد n (Tomaten). احفظ الجمع مع الكلمة. والحلو إن «الـ» في الجمع دايماً die مهما كان النوع.",
+   "not": [
+    {
+     "wrong": "ein Kilo Tomate",
+     "why": "الكيلو فيه أكتر من واحدة، يبقى جمع."
+    },
+    {
+     "wrong": "zehn Eis",
+     "why": "الـ s بتاعة الإنجليزي. وEis أصلاً يعني آيس كريم!"
+    }
+   ],
+   "pattern": "die + الجمع",
+   "more": [
+    "a112-5"
+   ]
+  },
+  {
+   "title": "ليه مفيش «من» في كيلو طماطم؟",
+   "from": "a112-3",
+   "why": "الإنجليزي بيقول a kilo of tomatoes. الألماني زي العربي: «كيلو طماطم» على طول.",
+   "not": [
+    {
+     "wrong": "ein Kilo von Tomaten",
+     "why": "ترجمة of. شيلها."
+    }
+   ],
+   "pattern": "الكمية + الاسم على طول",
+   "more": []
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Ich brauche ein Kilo ___.",
+   "options": [
+    "Tomate",
+    "Tomaten",
+    "von Tomaten"
+   ],
+   "answer": 1,
+   "why": "جمع، ومن غير von."
+  },
+  {
+   "type": "fill",
+   "text": "Zehn ___, bitte.",
+   "options": [
+    "Eier",
+    "Ei",
+    "Eis"
+   ],
+   "answer": 0,
+   "why": "ein Ei، zwei Eier."
+  },
+  {
+   "type": "choose",
+   "q": "مراجعة: عايز تطلب شاي بأدب.",
+   "options": [
+    "Ich will Tee!",
+    "Ich möchte ein Tee, bitte.",
+    "Ich möchte einen Tee, bitte."
+   ],
+   "answer": 2,
+   "why": "möchte للأدب، وder Tee بتبقى einen."
+  },
+  {
+   "type": "choose",
+   "q": "مراجعة: عايز الحساب.",
+   "options": [
+    "Da drüben, links.",
+    "Zahlen, bitte!",
+    "Guten Appetit!"
+   ],
+   "answer": 1,
+   "why": "Zahlen يعني أدفع."
+  }
+ ],
+ "writing": {
+  "task": "اختبار الوحدة: ابعت لحد في البيت قايمة طلبات صغيرة.",
+  "steps": [
+   "سلّم",
+   "قول محتاج إيه وكام",
+   "اسأله لو عنده وقت",
+   "اشكره"
+  ],
+  "starters": [
+   "Hallo …!",
+   "Ich brauche …",
+   "Hast du …?",
+   "Danke!"
+  ],
+  "model": "Hallo Lena! Ich brauche ein Kilo Tomaten, zehn Eier und ein Brot. Hast du Zeit? Danke!",
+  "model_ar": "أهلاً لينا! محتاج كيلو طماطم وعشر بيضات ورغيف عيش. عندك وقت؟ شكراً!"
+ },
+ "review": [
+  "a111-3",
+  "a110-5",
+  "a110-1",
+  "a109-3"
+ ],
+ "mission": "مثّل مشوار السوبرماركت كامل بصوتين: إنت والبياع. دقيقة واحدة من غير ما تقرا."
+}

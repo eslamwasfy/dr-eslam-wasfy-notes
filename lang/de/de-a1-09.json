@@ -1,0 +1,227 @@
+{
+ "id": "de-a1-09",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "الـ٣ ألوان: der die das",
+ "icon": "🎨",
+ "goal": "تعرف نوع أي اسم من لونه، وتوصف الأكل اللي قدامك.",
+ "sentences": [
+  {
+   "id": "a109-1",
+   "text": "Der Kaffee ist heiß.",
+   "say": "دير كافِه إِست هايس",
+   "ar": "القهوة سخنة.",
+   "icon": "☕",
+   "who": "A"
+  },
+  {
+   "id": "a109-2",
+   "text": "Die Suppe ist lecker.",
+   "say": "دي زوپِه إِست لِكَر",
+   "ar": "الشوربة طعمها حلو.",
+   "icon": "🍲",
+   "who": "B"
+  },
+  {
+   "id": "a109-3",
+   "text": "Das Brot ist frisch.",
+   "say": "داس بروت إِست فرِش",
+   "ar": "العيش طازة.",
+   "icon": "🍞",
+   "who": "B"
+  },
+  {
+   "id": "a109-4",
+   "text": "Wie ist die Suppe?",
+   "say": "ڤي إِست دي زوپِه",
+   "ar": "الشوربة عاملة إيه؟",
+   "icon": "❓",
+   "who": "A"
+  },
+  {
+   "id": "a109-5",
+   "text": "Sie ist sehr gut.",
+   "say": "زي إِست زير جوت",
+   "ar": "هي حلوة جداً.",
+   "icon": "😋",
+   "who": "B"
+  },
+  {
+   "id": "a109-6",
+   "text": "Das Wasser ist kalt.",
+   "say": "داس ڤاسَر إِست كالت",
+   "ar": "المية ساقعة.",
+   "icon": "💧",
+   "who": "A"
+  }
+ ],
+ "words": [
+  {
+   "text": "die Suppe",
+   "say": "دي زوپِه",
+   "ar": "الشوربة",
+   "icon": "🍲",
+   "gender": "die"
+  },
+  {
+   "text": "das Brot",
+   "say": "داس بروت",
+   "ar": "العيش",
+   "icon": "🍞",
+   "gender": "das"
+  },
+  {
+   "text": "das Wasser",
+   "say": "داس ڤاسَر",
+   "ar": "المية",
+   "icon": "💧",
+   "gender": "das"
+  },
+  {
+   "text": "der Tee",
+   "say": "دير تيه",
+   "ar": "الشاي",
+   "icon": "🍵",
+   "gender": "der"
+  },
+  {
+   "text": "heiß",
+   "say": "هايس",
+   "ar": "سخن",
+   "icon": "🔥"
+  },
+  {
+   "text": "kalt",
+   "say": "كالت",
+   "ar": "ساقع",
+   "icon": "❄️"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a109-4"
+  },
+  {
+   "who": "B",
+   "ref": "a109-5"
+  },
+  {
+   "who": "B",
+   "ref": "a109-3"
+  },
+  {
+   "who": "A",
+   "ref": "a109-1"
+  },
+  {
+   "who": "B",
+   "ref": "a107-5"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه ٣ أنواع لكلمة «الـ»؟",
+   "from": "a109-1",
+   "why": "العربي عنده مذكر ومؤنث، والألماني عنده كمان «محايد». المشكلة إن النوع في الغالب مالوش منطق: القهوة عندنا مؤنثة وعندهم مذكر. فماتدوّرش على سبب، واحفظ الكلمة بلونها: der Kaffee كأنها كلمة واحدة. في الموقع كل نوع له لون ثابت، فعينك هتحفظ قبل دماغك.",
+   "not": [
+    {
+     "wrong": "Kaffee = قهوة",
+     "why": "حفظ ناقص. من غير der هتتعطل بعدين في كل جملة."
+    },
+    {
+     "wrong": "Die Kaffee ist heiß.",
+     "why": "ترجمة من العربي. عندهم der Kaffee."
+    }
+   ],
+   "pattern": "احفظ: der / die / das + الاسم",
+   "more": [
+    "a109-2",
+    "a109-3"
+   ]
+  },
+  {
+   "title": "ليه قال Sie على الشوربة؟",
+   "from": "a109-5",
+   "why": "Suppe مؤنثة (die)، فالضمير بتاعها «هي»: sie. زي العربي بالظبط: الشوربة هي حلوة. لو der يبقى er، ولو das يبقى es.",
+   "not": [
+    {
+     "wrong": "Es ist sehr gut. (عن الشوربة)",
+     "why": "تأثير الإنجليزي: مش كل حاجة it. الشوربة die، يبقى sie."
+    }
+   ],
+   "pattern": "der → er · die → sie · das → es",
+   "more": [
+    "a109-4"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "___ Suppe ist lecker.",
+   "options": [
+    "Der",
+    "Das",
+    "Die"
+   ],
+   "answer": 2,
+   "why": "die Suppe."
+  },
+  {
+   "type": "fill",
+   "text": "___ Brot ist frisch.",
+   "options": [
+    "Das",
+    "Die",
+    "Der"
+   ],
+   "answer": 0,
+   "why": "das Brot."
+  },
+  {
+   "type": "fill",
+   "text": "Wie ist der Kaffee? – ___ ist gut.",
+   "options": [
+    "Sie",
+    "Er",
+    "Es"
+   ],
+   "answer": 1,
+   "why": "der Kaffee، يبقى er."
+  },
+  {
+   "type": "choose",
+   "q": "أحسن طريقة تحفظ كلمة جديدة؟",
+   "options": [
+    "Wasser",
+    "das Wasser",
+    "Wasser = مية"
+   ],
+   "answer": 1,
+   "why": "دايماً ومعاها der أو die أو das."
+  }
+ ],
+ "writing": {
+  "task": "اكتب رأيك في الأكل لصاحبك اللي عزمك.",
+  "steps": [
+   "قول الشوربة عاملة إيه",
+   "قول حاجة عن العيش",
+   "اشكره"
+  ],
+  "starters": [
+   "Die Suppe ist …",
+   "Das Brot ist …",
+   "Danke!"
+  ],
+  "model": "Die Suppe ist sehr gut. Das Brot ist frisch. Danke!",
+  "model_ar": "الشوربة حلوة جداً. العيش طازة. شكراً!"
+ },
+ "review": [
+  "a108-1",
+  "a108-5",
+  "a103-3"
+ ],
+ "mission": "افتح التلاجة، شاور على ٣ حاجات وقول جملة عن كل واحدة: Das Wasser ist kalt."
+}

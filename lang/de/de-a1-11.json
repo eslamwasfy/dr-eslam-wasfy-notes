@@ -1,0 +1,244 @@
+{
+ "id": "de-a1-11",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "باكل إيه؟",
+ "icon": "🍽️",
+ "goal": "تقول بتحب تاكل إيه ومابتاكلش إيه، وتفك den وeinen.",
+ "sentences": [
+  {
+   "id": "a111-1",
+   "text": "Was isst du gern?",
+   "say": "ڤاس إِست دو جيرن",
+   "ar": "بتحب تاكل إيه؟",
+   "icon": "🤔",
+   "who": "A"
+  },
+  {
+   "id": "a111-2",
+   "text": "Ich esse gern Fisch.",
+   "say": "إِشْ إِسِه جيرن فِش",
+   "ar": "بحب آكل سمك.",
+   "icon": "🐟",
+   "who": "B"
+  },
+  {
+   "id": "a111-3",
+   "text": "Ich nehme den Fisch.",
+   "say": "إِشْ نيمِه دين فِش",
+   "ar": "هاخد السمك.",
+   "icon": "👉",
+   "who": "B",
+   "note": "بتتقال وإنت بتختار من المنيو."
+  },
+  {
+   "id": "a111-4",
+   "text": "Ich trinke einen Tee.",
+   "say": "إِشْ ترِنكِه آينِن تيه",
+   "ar": "هشرب شاي.",
+   "icon": "🍵",
+   "who": "A"
+  },
+  {
+   "id": "a111-5",
+   "text": "Ich esse kein Schweinefleisch.",
+   "say": "إِشْ إِسِه كاين شڤاينِفلايش",
+   "ar": "مابكلش لحم خنزير.",
+   "icon": "🚫",
+   "who": "B"
+  },
+  {
+   "id": "a111-6",
+   "text": "Guten Appetit!",
+   "say": "جوتِن أپِتيت",
+   "ar": "بالهنا والشفا!",
+   "icon": "😋",
+   "who": "A"
+  },
+  {
+   "id": "a111-7",
+   "text": "Danke, gleichfalls!",
+   "say": "دانكِه، جلايشفالس",
+   "ar": "شكراً، وإنت كمان!",
+   "icon": "🙏",
+   "who": "B"
+  }
+ ],
+ "words": [
+  {
+   "text": "essen",
+   "say": "إِسِن",
+   "ar": "ياكل",
+   "icon": "🍽️"
+  },
+  {
+   "text": "trinken",
+   "say": "ترِنكِن",
+   "ar": "يشرب",
+   "icon": "🥤"
+  },
+  {
+   "text": "nehmen",
+   "say": "نيمِن",
+   "ar": "ياخد",
+   "icon": "👉"
+  },
+  {
+   "text": "der Fisch",
+   "say": "دير فِش",
+   "ar": "السمك",
+   "icon": "🐟",
+   "gender": "der"
+  },
+  {
+   "text": "das Fleisch",
+   "say": "داس فلايش",
+   "ar": "اللحمة",
+   "icon": "🥩",
+   "gender": "das"
+  },
+  {
+   "text": "gern",
+   "say": "جيرن",
+   "ar": "بحب (مع فعل)",
+   "icon": "❤️"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a111-1"
+  },
+  {
+   "who": "B",
+   "ref": "a111-2"
+  },
+  {
+   "who": "B",
+   "ref": "a111-5"
+  },
+  {
+   "who": "A",
+   "ref": "a111-4"
+  },
+  {
+   "who": "B",
+   "ref": "a111-3"
+  },
+  {
+   "who": "A",
+   "ref": "a111-6"
+  },
+  {
+   "who": "B",
+   "ref": "a111-7"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه den Fisch مش der Fisch؟",
+   "from": "a111-3",
+   "why": "اسأل: مين بيعمل ومين بيتعمل فيه؟ أنا اللي باخد، والسمك «بيتاخد». لما المذكر (der) يبقى هو اللي بيتعمل فيه، der بتبقى den، وein بتبقى einen. زي العربي الفصيح: «السمكُ» بتبقى «السمكَ» لما يبقى مفعول به. والخبر الحلو: die وdas مابيتغيروش خالص.",
+   "not": [
+    {
+     "wrong": "Ich nehme der Fisch.",
+     "why": "كده كأن السمك هو اللي بياخد!"
+    },
+    {
+     "wrong": "Ich nehme den Suppe.",
+     "why": "die مابتتغيرش: die Suppe."
+    }
+   ],
+   "pattern": "der → den · ein → einen\ndie = die · das = das",
+   "more": [
+    "a111-4",
+    "a108-1"
+   ]
+  },
+  {
+   "title": "يعني إيه gern؟",
+   "from": "a111-2",
+   "why": "بدل «بحب آكل» بفعلين، الألماني بيقول الفعل وبعده gern، حرفياً «باكل بحُب». حطها بعد الفعل على طول.",
+   "not": [
+    {
+     "wrong": "Ich gern esse Fisch.",
+     "why": "الفعل لازم كرسي رقم ٢، وgern بعده."
+    }
+   ],
+   "pattern": "الفعل + gern",
+   "more": [
+    "a111-1"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Ich nehme ___ Fisch.",
+   "options": [
+    "der",
+    "den",
+    "die"
+   ],
+   "answer": 1,
+   "why": "السمك مذكر وبيتاخد: den."
+  },
+  {
+   "type": "fill",
+   "text": "Ich nehme ___ Suppe.",
+   "options": [
+    "die",
+    "den",
+    "der"
+   ],
+   "answer": 0,
+   "why": "die مابتتغيرش."
+  },
+  {
+   "type": "fill",
+   "text": "Ich trinke ___ Kaffee.",
+   "options": [
+    "ein",
+    "eine",
+    "einen"
+   ],
+   "answer": 2,
+   "why": "der Kaffee وبيتشرب: einen."
+  },
+  {
+   "type": "choose",
+   "q": "حد قالك Guten Appetit! ترد؟",
+   "options": [
+    "Stimmt so!",
+    "Zahlen, bitte!",
+    "Danke, gleichfalls!"
+   ],
+   "answer": 2,
+   "why": "gleichfalls يعني «وإنت كمان»."
+  }
+ ],
+ "writing": {
+  "task": "معزوم عند زميلة، وبعتت لك: Was isst du gern? رد عليها.",
+  "steps": [
+   "سلّم",
+   "قول بتحب إيه",
+   "قول مابتاكلش إيه",
+   "اشكرها"
+  ],
+  "starters": [
+   "Hallo …!",
+   "Ich esse gern …",
+   "Ich esse kein …",
+   "Danke!"
+  ],
+  "model": "Hallo Anna! Ich esse gern Fisch. Ich esse kein Schweinefleisch. Danke!",
+  "model_ar": "أهلاً أنّا! بحب آكل سمك. مابكلش لحم خنزير. شكراً!"
+ },
+ "review": [
+  "a109-2",
+  "a110-7",
+  "a106-5"
+ ],
+ "mission": "على الأكل النهارده قول Guten Appetit! واحكي لنفسك بتاكل وتشرب إيه بـ ٣ جمل."
+}
