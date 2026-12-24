@@ -6,7 +6,8 @@
       "ar": "الـ MRCP",
       "icon": "thyroid",
       "chapters": [
-        "endo"
+        "endo",
+        "mcardio"
       ]
     },
     {
@@ -31,6 +32,13 @@
       "en": "Endocrinology",
       "ar": "الغدد الصماء",
       "icon": "thyroid"
+    },
+    {
+      "id": "mcardio",
+      "file": "content/mcardio.json",
+      "en": "Cardiology (MRCP)",
+      "ar": "أمراض القلب (MRCP)",
+      "icon": "heart"
     },
     {
       "id": "cardio",
@@ -96,6 +104,15 @@
           "icon": "thyroid",
           "src": {
             "ch": "endo"
+          }
+        },
+        {
+          "id": "mrcp-cardio",
+          "ar": "أمراض القلب",
+          "en": "Cardiology",
+          "icon": "heart",
+          "src": {
+            "ch": "mcardio"
           }
         }
       ]
