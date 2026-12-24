@@ -344,7 +344,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 .ft td,.ft th{white-space:nowrap;padding:8px}.ft .tt td{font-weight:700;background:var(--thbg)!important}.nrow.hot{border-color:var(--bad)}.nrow.hot small{color:var(--bad);font-weight:700}
 </style>
 <script src="daily.js?v=20261223214450"></script><script src="party.js?v=20261223143931"></script><script src="search.js?v=20261223143931"></script>
-<script src="finance.js?v=20261223104756"></script>
+<script src="echo/sim/embed.js?v=1"></script><script src="finance.js?v=20261223104756"></script>
 
 <link rel="stylesheet" href="maqamat.css?v=20261223213758">
 <script src="maqamat.js?v=20261223213758"></script>
@@ -625,7 +625,8 @@ const badge=x=>{const m=String(x).match(/^\*{0,2}(III|IIa|IIb|I)(?:\s([ABC][12]?
 function block(b){
   if(b.t==='idea')return`<div class="idea"><span class="lb">${t('idea')}</span>${pts(L(b,'x'))}</div>`;
   if(b.t==='en')return`<div class="stem" lang="en" style="margin:10px 0;font-size:16px">${esc(b.x)}</div>`;
-  if(b.t==='h')return`<h3>${md(L(b,'x'))}</h3>`;
+  if(b.t==='h')return`<h3>${md(L(b,'x'))}${b.sim&&window.TEESIM?TEESIM.head(b.sim):''}</h3>`;
+  if(b.t==='sim')return window.TEESIM?TEESIM.block(b.sim,md(L(b,'x')),b.sub?md(L(b,'sub')):''):'';
   if(b.t==='p')return pts(L(b,'x'));
   if(b.t==='steps')return`<ol>${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ol>`;
   if(b.t==='table'){const hd=L(b,'head'),rc=hd.map(x=>/درج|class|esc 20|التوصية/i.test(x));return`<div class="tw"><table><thead><tr>${L(b,'head').map(h=>`<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${L(b,'rows').map(r=>`<tr>${r.map((x,j)=>`<td>${rc[j]&&badge(x)||md(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
