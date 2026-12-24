@@ -19,7 +19,8 @@
         "echo",
         "tte",
         "ecg",
-        "drugs"
+        "drugs",
+        "cath"
       ]
     }
   ],
@@ -72,6 +73,13 @@
       "en": "Heartfelt Care library",
       "ar": "مكتبة اهتمام من القلب",
       "icon": "mega"
+    },
+    {
+      "id": "cath",
+      "file": "content/cath.json",
+      "en": "Cath lab",
+      "ar": "القسطرة",
+      "icon": "cath"
     }
   ],
   "tree": [
@@ -557,7 +565,58 @@
           "ar": "القسطرة",
           "en": "Cath lab",
           "icon": "cath",
-          "kids": []
+          "kids": [
+            {
+              "id": "cath-tools",
+              "ar": "الأدوات من الصفر",
+              "en": "Tools",
+              "icon": "cath",
+              "src": {
+                "ch": "cath",
+                "grp": "tools"
+              }
+            },
+            {
+              "id": "cath-access",
+              "ar": "الدخول",
+              "en": "Access and engagement",
+              "icon": "cath",
+              "src": {
+                "ch": "cath",
+                "grp": "access"
+              }
+            },
+            {
+              "id": "cath-views",
+              "ar": "الـ views والـ C-arm",
+              "en": "C-arm and views",
+              "icon": "cath",
+              "src": {
+                "ch": "cath",
+                "grp": "views"
+              }
+            },
+            {
+              "id": "cath-exit",
+              "ar": "الخروج والمضاعفات",
+              "en": "Exit and complications",
+              "icon": "cath",
+              "src": {
+                "ch": "cath",
+                "grp": "exit"
+              }
+            },
+            {
+              "id": "cath-next",
+              "ar": "الخطوة اللي بعدها",
+              "en": "Pressures and PCI",
+              "icon": "cath",
+              "src": {
+                "ch": "cath",
+                "grp": "next"
+              }
+            }
+          ]
         }
       ]
     },

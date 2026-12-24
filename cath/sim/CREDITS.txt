@@ -1,0 +1,1 @@
+carm.gz: coronary arteries, aorta, heart, spine, ribs, sternum, liver, stomach and skin surface derived from BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Simplified, centrelines added; the catheter and the narrowings are drawn. Shared under the same licence. The X-ray picture is computed from these surfaces.

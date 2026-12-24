@@ -15,6 +15,7 @@ The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ig
 | Endocrine (MRCP) | `content/endo.json` |
 | Guidelines | `content/cardio.json` |
 | Echo | `content/echo.json`, `content/tte.json`, `echo/` |
+| Cath | `content/cath.json`, `cath/` (simulators open through `echo/sim/embed.js`) |
 | ECG | `content/ecg.json`, `ecg/real/` |
 | ECG of the day and reminders | `daily.js`, end of `sw.js` |
 | ترتيباتي (private, encrypted on the device) | `tartib.*`, `finance.js` |
