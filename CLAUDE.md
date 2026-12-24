@@ -18,6 +18,7 @@ The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ig
 | Cath | `content/cath.json`, `cath/` (simulators open through `echo/sim/embed.js`) |
 | ECG | `content/ecg.json`, `ecg/real/` |
 | ملاحظاتي: highlight, pen, written and voice notes on topics and questions | `marks.js`, `marks.css` |
+| Google sign-in and sync of progress, languages and notes | `sync.js`, `login.html` |
 | ECG of the day and reminders | `daily.js`, end of `sw.js` |
 | ترتيباتي (private, encrypted on the device) | `tartib.*`, `finance.js` |
 | Maqamat | `maqamat.*` |
@@ -31,3 +32,5 @@ Reminders: `daily.js` stores settings and dates in the cache `ewz-day`. `sw.js` 
 Library: a top node with `"lib": true` in `content/index.json`, and a chapter with `"lib": true`, show posts without quizzes or study progress. Its topics keep `"sets": []`. Block types used there: `post` (text with a copy button) and `go` (link to another topic, `to: "tp-drugs-aspirin"`). Add only posts that are already published, or his own text with no names in it. The `ideas` group holds ideas for next posts: when one is published, add it to its section with its image and remove the idea.
 
 Marks: `marks.js` finds each block by its text and keeps notes on the device only (IndexedDB `ewz-marks`). It needs `window.EWZ`, `data-q` on `.qzw`, and the classes `.bk`, `.idea`, `.stem`, `#fb .fb`: keep them when you edit the shell. Editing a paragraph's text can leave an old note without a place, so change text only when it is needed.
+
+Sync: `sync.js` keeps `mrcp-state-v1` (through `EWZ.state`), `ewz-lang-v1` and the notes (through `MK`) in the hidden app folder of the owner's own Google Drive, file `ewz-data.json` and recordings `ewz-v-*`. A new key added to the state `S` must be added to `SK` or `SO` there, or it will not travel. Never send `tartib`, `finance` or the maqamat recordings.

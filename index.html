@@ -491,6 +491,7 @@ function setPref(k,v){R.dataset[k]=v;try{localStorage.setItem('mrcp-'+k,v)}catch
 function openSettings(){
   const seg=(k,opts)=>`<div class="seg">${opts.map(([v,lab,st])=>`<button data-k="${k}" data-v="${v}" class="${R.dataset[k]===v?'on':''}" ${st?`style="${st}"`:''}>${lab}</button>`).join('')}</div>`;
   $('#panel').innerHTML=`<h2>${t('settings')}</h2>
+  <div class="accbox"></div>
   <h3>${t('theme')}</h3>${seg('theme',[['light',`<span class="sw" style="background:#fff"></span>${t('tLight')}`],['wine',`<span class="sw" style="background:#4a1526"></span>${t('tGreen')}`],['black',`<span class="sw" style="background:#000"></span>${t('tBlack')}`]])}
   <h3>${t('font')}</h3>${seg('font',[['sheikh',t('fSheikh')+'<br>الفكرة في سطرين','font-family:SheikhText'],['amiri',t('fAmiri')+'<br>الفكرة في سطرين','font-family:Amiri'],['amiriq',t('fAmiriq')+'<br>الفكرة في سطرين','font-family:"Amiri Quran"'],['sch',t('fSch')+'<br>الفكرة في سطرين','font-family:"Scheherazade New"'],['naskh',t('fNaskh')+'<br>الفكرة في سطرين','font-family:"Noto Naskh Arabic"'],['cairo',t('fCairo')+'<br>الفكرة في سطرين','font-family:Cairo']])}
   <h3>${LANG==='en'?'Comfortable reading':'قراءة مريحة'}</h3><p class="muted" style="margin:0 0 6px">${LANG==='en'?'Slightly larger text, wider line spacing and darker grey text.':'كلام أكبر شوية، مسافة أوسع بين السطور، والكلام الرمادي أغمق.'}</p>${seg('comfort',[['1',LANG==='en'?'On':'شغالة'],['0',LANG==='en'?'Off':'مقفولة']])}
@@ -503,7 +504,7 @@ function openSettings(){
   (async()=>{const on=EWZBIO.on();if(!on&&!await EWZBIO.can())return;const x=$('#biobox');if(!x)return;const en=LANG==='en';x.innerHTML=`<h3>${en?'Lock':'القفل'}</h3><div class="seg"><button class="${on?'on':''}">${en?'Fingerprint or face':'بصمة أو وش'}</button><button class="${on?'':'on'}">${en?'Password':'باسورد'}</button></div>`;const b=x.querySelectorAll('button');b[0].onclick=async()=>{if(!EWZBIO.on())toast(await EWZBIO.enable()?(en?'Fingerprint is on':'البصمة اتفعّلت'):(en?'It did not turn on. ':'')+EWZBIO.err);openSettings()};b[1].onclick=()=>{EWZBIO.off();openSettings()}})();
   $('#panel').querySelectorAll('.seg button[data-k]').forEach(b=>b.onclick=()=>setPref(b.dataset.k,b.dataset.v));$('#snd').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{try{localStorage.setItem('mrcp-sound',i?'off':'on')}catch(e){}openSettings();if(!i)PARTY.go(1,'')});
   $('#cl').onclick=$('#rml').onclick=()=>{$('#sheet').hidden=true};
-  $('#sheet').hidden=false;
+  $('#sheet').hidden=false;if(window.SYNC)SYNC.mount($('#panel').querySelector('.accbox'));
 }
 $('#st').onclick=openSettings;
 $('#ins').onclick=()=>doInstall();if(STANDALONE())$('#ins').hidden=true;
@@ -881,7 +882,7 @@ function route(){
   else if(p[0]==='mx')mistTopic(p[1],p.slice(2).join('-'));
   else home();
 }
-window.EWZ={esc,md,block,toast,ICONS,NUM,V,nm,setIds,CH:()=>CH,en:()=>LANG==='en'};{const x=document.createElement('script');x.src='marks.js?v=20261224125823';document.head.appendChild(x)}
+window.EWZ={state:o=>{if(o){for(const k of Object.keys(S))delete S[k];Object.assign(S,{answers:{},read:{},last:null,chLast:{},tpLast:{}},o);save()}return S},esc,md,block,toast,ICONS,NUM,V,nm,setIds,CH:()=>CH,en:()=>LANG==='en'};for(const f of['marks','sync']){const x=document.createElement('script');x.async=false;x.src=f+'.js?v=20261224143241';document.head.appendChild(x)}
 function fitT(){document.querySelectorAll('.tw:not([data-f])').forEach(w=>{if(!w.clientWidth)return;w.dataset.f=1;for(const k of ['t1','t2'])if(w.scrollWidth>w.clientWidth+1)w.classList.add(k);if(w.scrollWidth>w.clientWidth+1){const h=document.createElement('div');h.className='swh';h.textContent=LANG==='en'?'Swipe the table sideways':'اسحب الجدول بالجنب تشوف الباقي';w.before(h)}})}
 new MutationObserver(()=>requestAnimationFrame(fitT)).observe(V,{childList:true,subtree:true});addEventListener('toggle',()=>requestAnimationFrame(fitT),true);
 addEventListener('hashchange',()=>{depth++;PARTY.stop();$('#sheet').hidden=true;route()});
