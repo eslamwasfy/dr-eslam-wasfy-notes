@@ -1,0 +1,224 @@
+{
+ "id": "de-a1-03",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "أنا، إنت، هو: sein",
+ "icon": "🪪",
+ "goal": "تقول مين إنت وشغلك إيه، من غير ما تتلخبط في bin وbist وist.",
+ "sentences": [
+  {
+   "id": "a103-1",
+   "text": "Ich bin Arzt.",
+   "say": "إِشْ بِن آرتست",
+   "ar": "أنا دكتور.",
+   "icon": "🩺",
+   "who": "A",
+   "note": "الدكتورة: Ärztin (إيرتستِن)."
+  },
+  {
+   "id": "a103-2",
+   "text": "Du bist nett.",
+   "say": "دو بِست نِت",
+   "ar": "إنت لطيف.",
+   "icon": "😊",
+   "who": "B"
+  },
+  {
+   "id": "a103-3",
+   "text": "Das ist Anna.",
+   "say": "داس إِست أنّا",
+   "ar": "دي أنّا.",
+   "icon": "👩",
+   "who": "A"
+  },
+  {
+   "id": "a103-4",
+   "text": "Sie ist Lehrerin.",
+   "say": "زي إِست ليرَرِن",
+   "ar": "هي مدرّسة.",
+   "icon": "👩‍🏫",
+   "who": "A"
+  },
+  {
+   "id": "a103-5",
+   "text": "Wir sind müde.",
+   "say": "ڤير زِنت موده",
+   "ar": "إحنا تعبانين.",
+   "icon": "😴",
+   "who": "B",
+   "note": "ü: قول «ي» وشفايفك مدورة."
+  },
+  {
+   "id": "a103-6",
+   "text": "Sind Sie Herr Müller?",
+   "say": "زِنت زي هير مولر",
+   "ar": "حضرتك الأستاذ مولر؟",
+   "icon": "❓",
+   "who": "A"
+  }
+ ],
+ "words": [
+  {
+   "text": "der Arzt",
+   "say": "دير آرتست",
+   "ar": "الدكتور",
+   "icon": "🩺",
+   "gender": "der"
+  },
+  {
+   "text": "die Lehrerin",
+   "say": "دي ليرَرِن",
+   "ar": "المدرّسة",
+   "icon": "👩‍🏫",
+   "gender": "die"
+  },
+  {
+   "text": "müde",
+   "say": "موده",
+   "ar": "تعبان",
+   "icon": "😴"
+  },
+  {
+   "text": "nett",
+   "say": "نِت",
+   "ar": "لطيف",
+   "icon": "😊"
+  },
+  {
+   "text": "wir",
+   "say": "ڤير",
+   "ar": "إحنا",
+   "icon": "👥"
+  },
+  {
+   "text": "Herr",
+   "say": "هير",
+   "ar": "أستاذ / سيد",
+   "icon": "🤵"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a102-2"
+  },
+  {
+   "who": "B",
+   "ref": "a101-3"
+  },
+  {
+   "who": "B",
+   "ref": "a103-1"
+  },
+  {
+   "who": "A",
+   "ref": "a101-4"
+  },
+  {
+   "who": "A",
+   "ref": "a103-3"
+  },
+  {
+   "who": "A",
+   "ref": "a103-4"
+  },
+  {
+   "who": "B",
+   "ref": "a101-4"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه فيه كلمة زيادة مش موجودة في العربي؟",
+   "from": "a103-1",
+   "why": "في العربي بتقول «أنا دكتور» وخلاص. الألماني لازم يحط فعل في كل جملة، فبيقول «أنا أكون دكتور». bin هي «أكون». ونفس الفكرة في الإنجليزي: I am. وشكلها بيتغير مع الشخص، فاحفظها كأغنية: ich bin، du bist، er ist، wir sind، Sie sind.",
+   "not": [
+    {
+     "wrong": "Ich Arzt.",
+     "why": "جملة من غير فعل. الألماني مش بيقبلها."
+    },
+    {
+     "wrong": "Ich ist Arzt.",
+     "why": "ist بتاعة هو وهي. مع ich لازم bin."
+    }
+   ],
+   "pattern": "ich bin · du bist · er/sie/das ist · wir/Sie sind",
+   "more": [
+    "a103-2",
+    "a103-3",
+    "a103-5"
+   ]
+  },
+  {
+   "title": "ليه مفيش ein قبل Arzt؟",
+   "from": "a103-1",
+   "why": "في الإنجليزي لازم تقول I am a doctor. في الألماني الشغلانة بتتقال لوحدها من غير «a»، زي العربي: أنا دكتور.",
+   "not": [
+    {
+     "wrong": "Ich bin ein Arzt.",
+     "why": "مفهومة، بس مش الطبيعي لما بتقول شغلك."
+    }
+   ],
+   "pattern": "ich bin + الشغلانة",
+   "more": [
+    "a103-4"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Du ___ nett.",
+   "options": [
+    "bin",
+    "bist",
+    "sind"
+   ],
+   "answer": 1,
+   "why": "du معاها bist."
+  },
+  {
+   "type": "fill",
+   "text": "Wir ___ müde.",
+   "options": [
+    "sind",
+    "ist",
+    "bin"
+   ],
+   "answer": 0,
+   "why": "wir معاها sind."
+  },
+  {
+   "type": "choose",
+   "q": "أنهي جملة صح لشغلك؟",
+   "options": [
+    "Ich Arzt.",
+    "Ich ist Arzt.",
+    "Ich bin Arzt."
+   ],
+   "answer": 2,
+   "why": "لازم فعل، ومع ich يبقى bin."
+  }
+ ],
+ "writing": {
+  "task": "عرّف نفسك في ٣ جمل.",
+  "steps": [
+   "اسمك",
+   "شغلك",
+   "حالك النهارده"
+  ],
+  "starters": [
+   "Ich heiße …",
+   "Ich bin …",
+   "Ich bin müde / Mir geht es gut."
+  ],
+  "model": "Ich heiße Omar. Ich bin Arzt. Mir geht es gut.",
+  "model_ar": "أنا اسمي عمر. أنا دكتور. أنا كويس."
+ },
+ "review": [
+  "a102-1",
+  "a102-4"
+ ],
+ "mission": "بص حواليك على ٣ أشخاص (أو صور) وعرّفهم بصوت عالي: Das ist …"
+}

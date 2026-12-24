@@ -1,0 +1,234 @@
+{
+ "id": "de-a1-07",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "أول محادثة كاملة",
+ "icon": "💬",
+ "goal": "تكمّل محادثة دقيقتين مع حد غريب: ترد، تزود معلومة، وترجّع السؤال.",
+ "sentences": [
+  {
+   "id": "a107-1",
+   "text": "Ich lerne noch Deutsch.",
+   "say": "إِشْ ليرنِه نوخ دويتش",
+   "ar": "أنا لسه بتعلم ألماني.",
+   "icon": "🌱",
+   "who": "B",
+   "note": "قولها في أول الكلام: الناس بتهدّي معاك، والضغط بيقل."
+  },
+  {
+   "id": "a107-2",
+   "text": "Einen Moment, bitte.",
+   "say": "آينِن مومِنت، بِتِه",
+   "ar": "ثانية واحدة لو سمحت.",
+   "icon": "✋",
+   "who": "B"
+  },
+  {
+   "id": "a107-3",
+   "text": "Und Sie?",
+   "say": "أونت زي",
+   "ar": "وحضرتك؟",
+   "icon": "↩️",
+   "who": "B"
+  },
+  {
+   "id": "a107-4",
+   "text": "Wirklich?",
+   "say": "ڤيركلِشْ",
+   "ar": "بجد؟",
+   "icon": "😮",
+   "who": "A"
+  },
+  {
+   "id": "a107-5",
+   "text": "Das klingt gut!",
+   "say": "داس كلينكت جوت",
+   "ar": "شكله حلو!",
+   "icon": "👏",
+   "who": "A"
+  },
+  {
+   "id": "a107-6",
+   "text": "Bis später!",
+   "say": "بِس شپيتَر",
+   "ar": "أشوفك بعدين!",
+   "icon": "👋",
+   "who": "B"
+  },
+  {
+   "id": "a107-7",
+   "text": "Ich heiße Lena. Freut mich!",
+   "say": "إِشْ هايسِه لينا. فرويت مِشْ",
+   "ar": "أنا اسمي لينا. اتشرفت!",
+   "icon": "🤝",
+   "who": "A"
+  }
+ ],
+ "words": [
+  {
+   "text": "lernen",
+   "say": "ليرنِن",
+   "ar": "يتعلم",
+   "icon": "📚"
+  },
+  {
+   "text": "noch",
+   "say": "نوخ",
+   "ar": "لسه",
+   "icon": "⏳"
+  },
+  {
+   "text": "der Moment",
+   "say": "دير مومِنت",
+   "ar": "اللحظة",
+   "icon": "✋",
+   "gender": "der"
+  },
+  {
+   "text": "wirklich",
+   "say": "ڤيركلِشْ",
+   "ar": "بجد",
+   "icon": "😮"
+  },
+  {
+   "text": "später",
+   "say": "شپيتَر",
+   "ar": "بعدين",
+   "icon": "🕒"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a101-2"
+  },
+  {
+   "who": "B",
+   "ref": "a101-2"
+  },
+  {
+   "who": "B",
+   "ref": "a107-1"
+  },
+  {
+   "who": "A",
+   "ref": "a107-4"
+  },
+  {
+   "who": "A",
+   "ref": "a107-5"
+  },
+  {
+   "who": "A",
+   "ref": "a102-2"
+  },
+  {
+   "who": "B",
+   "ref": "a101-3"
+  },
+  {
+   "who": "B",
+   "ref": "a107-3"
+  },
+  {
+   "who": "A",
+   "ref": "a107-7"
+  },
+  {
+   "who": "B",
+   "ref": "a107-6"
+  },
+  {
+   "who": "A",
+   "ref": "a101-6"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه Und Sie? من غير فعل؟",
+   "from": "a107-3",
+   "why": "زي «وحضرتك؟» بالعربي: الفعل معروف من السؤال اللي قبله، فمابنكررهوش. بس لازم تطابق السؤال: لو اتسألت عن اسمك أو بلدك قول Und Sie، ولو اتسألت عن حالك بـ Wie geht es Ihnen قول Und Ihnen، لأن السؤال نفسه كان بـ Ihnen.",
+   "not": [
+    {
+     "wrong": "Und du? (لمديرك)",
+     "why": "du للصحاب. مع حد رسمي: Sie."
+    }
+   ],
+   "pattern": "رد قصير + معلومة صغيرة + Und Sie? / Und du?",
+   "more": [
+    "a102-5"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "choose",
+   "q": "سألوك: Woher kommen Sie? أحسن رد يخلي الكلام يكمل؟",
+   "options": [
+    "Ägypten.",
+    "Ich komme aus Ägypten. Und Sie?",
+    "Bis später!"
+   ],
+   "answer": 1,
+   "why": "رد + سؤال. كده الدور راح للتاني وإنت ارتحت."
+  },
+  {
+   "type": "choose",
+   "q": "نسيت كلمة في نص الكلام. تعمل إيه؟",
+   "options": [
+    "Einen Moment, bitte.",
+    "تسكت وتمشي",
+    "Das klingt gut!"
+   ],
+   "answer": 0,
+   "why": "الجملة دي بتشتري لك وقت، والألمان نفسهم بيقولوها."
+  },
+  {
+   "type": "fill",
+   "text": "Ich ___ noch Deutsch.",
+   "options": [
+    "lernen",
+    "lernt",
+    "lerne"
+   ],
+   "answer": 2,
+   "why": "مع ich الفعل آخره e."
+  },
+  {
+   "type": "fill",
+   "text": "Wie geht es Ihnen? – Gut, danke. Und ___?",
+   "options": [
+    "Sie",
+    "Ihnen",
+    "du"
+   ],
+   "answer": 1,
+   "why": "السؤال كان بـ Ihnen، فالرد بيرجع بنفس الكلمة."
+  }
+ ],
+ "writing": {
+  "task": "حد كتب لك: Hallo! Ich bin Lena. Woher kommst du? رد بـ ٣ جمل وسؤال.",
+  "steps": [
+   "سلّم وقول اسمك",
+   "جاوب السؤال",
+   "زود معلومة",
+   "رجّع السؤال"
+  ],
+  "starters": [
+   "Hallo Lena! Ich heiße …",
+   "Ich komme aus …",
+   "Ich lerne …",
+   "Und du?"
+  ],
+  "model": "Hallo Lena! Ich heiße Omar. Ich komme aus Ägypten. Ich lerne noch Deutsch. Und du?",
+  "model_ar": "أهلاً لينا! أنا اسمي عمر. أنا من مصر. لسه بتعلم ألماني. وإنت؟"
+ },
+ "review": [
+  "a106-3",
+  "a106-4",
+  "a104-2",
+  "a105-1"
+ ],
+ "mission": "امشِ في المحادثة بصوت عالي مرتين، مرة بكل دور. بعدها جرّبها مع حد حقيقي: واحد صاحبك، أو فويس نوت لحد بيتعلم. هدفك تكمّل، مش تبقى صح."
+}

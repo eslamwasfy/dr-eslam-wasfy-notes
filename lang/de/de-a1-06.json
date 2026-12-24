@@ -1,0 +1,215 @@
+{
+ "id": "de-a1-06",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "مش فاهم! ومراجعة الوحدة",
+ "icon": "🛟",
+ "goal": "تنقذ نفسك في أي محادثة، وتنفي صح بـ nicht وkein.",
+ "sentences": [
+  {
+   "id": "a106-1",
+   "text": "Entschuldigung!",
+   "say": "إنتشولديجونج",
+   "ar": "لو سمحت! / آسف!",
+   "icon": "🙇",
+   "who": "A"
+  },
+  {
+   "id": "a106-2",
+   "text": "Ich verstehe nicht.",
+   "say": "إِشْ فِرشتيه نِشت",
+   "ar": "مش فاهم.",
+   "icon": "🤷",
+   "who": "A"
+  },
+  {
+   "id": "a106-3",
+   "text": "Noch einmal, bitte.",
+   "say": "نوخ آينمال، بِتِه",
+   "ar": "مرة كمان لو سمحت.",
+   "icon": "🔁",
+   "who": "A",
+   "note": "ch هنا خ، لأن قبلها o. بعد i بتبقى ش ناعمة: ich."
+  },
+  {
+   "id": "a106-4",
+   "text": "Bitte langsam!",
+   "say": "بِتِه لانجزام",
+   "ar": "بالراحة لو سمحت!",
+   "icon": "🐢",
+   "who": "A"
+  },
+  {
+   "id": "a106-5",
+   "text": "Ich habe keine Zeit.",
+   "say": "إِشْ هابِه كاينِه تسايت",
+   "ar": "ماعنديش وقت.",
+   "icon": "⌛",
+   "who": "B"
+  },
+  {
+   "id": "a106-6",
+   "text": "Kein Problem!",
+   "say": "كاين پروبليم",
+   "ar": "مفيش مشكلة!",
+   "icon": "👌",
+   "who": "B"
+  }
+ ],
+ "words": [
+  {
+   "text": "verstehen",
+   "say": "فِرشتيهِن",
+   "ar": "يفهم",
+   "icon": "💡"
+  },
+  {
+   "text": "nicht",
+   "say": "نِشت",
+   "ar": "مش",
+   "icon": "🚫"
+  },
+  {
+   "text": "kein",
+   "say": "كاين",
+   "ar": "مفيش / ولا",
+   "icon": "0️⃣"
+  },
+  {
+   "text": "langsam",
+   "say": "لانجزام",
+   "ar": "بالراحة",
+   "icon": "🐢"
+  },
+  {
+   "text": "das Problem",
+   "say": "داس پروبليم",
+   "ar": "المشكلة",
+   "icon": "⚠️",
+   "gender": "das"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "B",
+   "ref": "a104-3"
+  },
+  {
+   "who": "A",
+   "ref": "a106-1"
+  },
+  {
+   "who": "A",
+   "ref": "a106-2"
+  },
+  {
+   "who": "A",
+   "ref": "a106-3"
+  },
+  {
+   "who": "B",
+   "ref": "a106-6"
+  },
+  {
+   "who": "B",
+   "ref": "a104-3"
+  },
+  {
+   "who": "A",
+   "ref": "a104-4"
+  }
+ ],
+ "rules": [
+  {
+   "title": "إمتى nicht وإمتى kein؟",
+   "from": "a106-5",
+   "why": "اسأل نفسك: بنفي إيه؟ لو بتنفي اسم (وقت، مشكلة، سؤال) ومفيش قبله «الـ»، يبقى kein. لو بتنفي الفعل أو الصفة (فاهم، تعبان)، يبقى nicht. الـ e في keine جت عشان Zeit كلمة مؤنثة: die Zeit.",
+   "not": [
+    {
+     "wrong": "Ich habe nicht Zeit.",
+     "why": "Zeit اسم من غير «الـ»، يبقى keine."
+    },
+    {
+     "wrong": "Ich verstehe kein.",
+     "why": "verstehe فعل، يبقى nicht."
+    }
+   ],
+   "pattern": "kein(e) + اسم   |   nicht مع الفعل أو الصفة",
+   "more": [
+    "a106-2",
+    "a106-6"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Ich habe ___ Zeit.",
+   "options": [
+    "nicht",
+    "keine",
+    "nein"
+   ],
+   "answer": 1,
+   "why": "Zeit اسم، يبقى keine."
+  },
+  {
+   "type": "fill",
+   "text": "Ich bin ___ müde.",
+   "options": [
+    "nicht",
+    "kein",
+    "keine"
+   ],
+   "answer": 0,
+   "why": "müde صفة، يبقى nicht."
+  },
+  {
+   "type": "choose",
+   "q": "حد بيتكلم بسرعة جداً. تقول إيه؟",
+   "options": [
+    "Kein Problem!",
+    "Freut mich!",
+    "Bitte langsam!"
+   ],
+   "answer": 2,
+   "why": "langsam يعني بالراحة."
+  },
+  {
+   "type": "choose",
+   "q": "مراجعة: أنهي جملة صح؟",
+   "options": [
+    "Jetzt ich habe Zeit.",
+    "Jetzt habe ich Zeit.",
+    "Jetzt habe Zeit ich."
+   ],
+   "answer": 1,
+   "why": "الفعل على الكرسي رقم ٢، وبعده ich."
+  }
+ ],
+ "writing": {
+  "task": "اختبار الوحدة: زميلة اسمها Anna بعتت لك Hast du Zeit? رد عليها إنك مش فاضي بأدب.",
+  "steps": [
+   "سلّم باسمها",
+   "اعتذر",
+   "قول ماعنديش وقت",
+   "اختم بوداع"
+  ],
+  "starters": [
+   "Hallo Anna!",
+   "Entschuldigung, …",
+   "Ich habe keine …",
+   "Tschüss!"
+  ],
+  "model": "Hallo Anna! Entschuldigung, ich habe keine Zeit. Tschüss!",
+  "model_ar": "أهلاً أنّا! آسف، ماعنديش وقت. سلام!"
+ },
+ "review": [
+  "a105-1",
+  "a105-2",
+  "a104-6",
+  "a101-6"
+ ],
+ "mission": "قول جمل الإنقاذ الأربعة لحد ما تطلع من غير تفكير: Entschuldigung! / Ich verstehe nicht. / Noch einmal, bitte. / Bitte langsam! دي اللي بتشيل الخوف، لأنك مهما حصل مش هتسكت."
+}

@@ -1,0 +1,206 @@
+{
+ "id": "de-a1-05",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "عندي، عندك، عنده: haben",
+ "icon": "🎒",
+ "goal": "تفك عقدة have وhas مرة واحدة، بالألماني.",
+ "sentences": [
+  {
+   "id": "a105-1",
+   "text": "Ich habe eine Frage.",
+   "say": "إِشْ هابِه آينِه فراجِه",
+   "ar": "عندي سؤال.",
+   "icon": "🙋",
+   "who": "A"
+  },
+  {
+   "id": "a105-2",
+   "text": "Hast du Zeit?",
+   "say": "هاست دو تسايت",
+   "ar": "عندك وقت؟",
+   "icon": "⏳",
+   "who": "A"
+  },
+  {
+   "id": "a105-3",
+   "text": "Er hat Fieber.",
+   "say": "إير هات فيبَر",
+   "ar": "عنده سخونية.",
+   "icon": "🤒",
+   "who": "B"
+  },
+  {
+   "id": "a105-4",
+   "text": "Wir haben Hunger.",
+   "say": "ڤير هابِن هونجَر",
+   "ar": "إحنا جعانين.",
+   "icon": "🍽️",
+   "who": "B"
+  },
+  {
+   "id": "a105-5",
+   "text": "Haben Sie Schmerzen?",
+   "say": "هابِن زي شمِرتسِن",
+   "ar": "حضرتك عندك ألم؟",
+   "icon": "🩹",
+   "who": "A"
+  },
+  {
+   "id": "a105-6",
+   "text": "Ja, ich habe Kopfschmerzen.",
+   "say": "يا، إِشْ هابِه كوپفشمِرتسِن",
+   "ar": "أيوه، عندي صداع.",
+   "icon": "🤕",
+   "who": "B"
+  }
+ ],
+ "words": [
+  {
+   "text": "die Frage",
+   "say": "دي فراجِه",
+   "ar": "السؤال",
+   "icon": "❓",
+   "gender": "die"
+  },
+  {
+   "text": "die Zeit",
+   "say": "دي تسايت",
+   "ar": "الوقت",
+   "icon": "⏳",
+   "gender": "die"
+  },
+  {
+   "text": "das Fieber",
+   "say": "داس فيبَر",
+   "ar": "السخونية",
+   "icon": "🌡️",
+   "gender": "das"
+  },
+  {
+   "text": "der Hunger",
+   "say": "دير هونجَر",
+   "ar": "الجوع",
+   "icon": "🍽️",
+   "gender": "der"
+  },
+  {
+   "text": "der Kopf",
+   "say": "دير كوپف",
+   "ar": "الراس",
+   "icon": "🧠",
+   "gender": "der"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a102-2"
+  },
+  {
+   "who": "B",
+   "ref": "a101-3"
+  },
+  {
+   "who": "A",
+   "ref": "a105-5"
+  },
+  {
+   "who": "B",
+   "ref": "a105-6"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه habe وhast وhat؟",
+   "from": "a105-1",
+   "why": "كلهم معنى واحد: «عندي». اللي بيتغير هو مين صاحب الحاجة، زي العربي: عندي، عندك، عنده. والإنجليزي نفس الفكرة بس أسهل: have للكل، وhas مع he/she/it بس. لاحظ إن du وer بيوقّعوا الـ b.",
+   "not": [
+    {
+     "wrong": "Er habe Fieber.",
+     "why": "habe بتاعة ich. مع er قول hat، زي he has."
+    },
+    {
+     "wrong": "Du habst Zeit?",
+     "why": "الـ b بتقع هنا: hast."
+    }
+   ],
+   "pattern": "ich habe · du hast · er/sie hat · wir/Sie haben",
+   "more": [
+    "a105-2",
+    "a105-3",
+    "a105-4"
+   ]
+  },
+  {
+   "title": "ليه «عندي جوع» مش «أنا جعان»؟",
+   "from": "a105-4",
+   "why": "الألماني بيشوف الجوع حاجة عندك، فبيستخدم haben. الإنجليزي بيقول I am hungry بـ «أكون»، فماتترجمش منه.",
+   "not": [
+    {
+     "wrong": "Wir sind Hunger.",
+     "why": "معناها حرفياً «إحنا نكون جوع»!"
+    }
+   ],
+   "pattern": "haben + Hunger / Durst / Zeit / Fieber",
+   "more": []
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Er ___ Fieber.",
+   "options": [
+    "habe",
+    "hast",
+    "hat"
+   ],
+   "answer": 2,
+   "why": "er معاها hat، زي he has."
+  },
+  {
+   "type": "fill",
+   "text": "___ du Zeit?",
+   "options": [
+    "Hast",
+    "Habe",
+    "Hat"
+   ],
+   "answer": 0,
+   "why": "du معاها hast."
+  },
+  {
+   "type": "choose",
+   "q": "جعان وعايز تقولها.",
+   "options": [
+    "Ich bin Hunger.",
+    "Ich habe Hunger.",
+    "Ich heiße Hunger."
+   ],
+   "answer": 1,
+   "why": "الجوع «عندك»، يبقى haben. والتالتة معناها إن اسمك جوع 😄"
+  }
+ ],
+ "writing": {
+  "task": "ابعت لزميل: عندك سؤال، واسأله لو عنده وقت.",
+  "steps": [
+   "تحية",
+   "قول إن عندك سؤال",
+   "اسأله عن وقته"
+  ],
+  "starters": [
+   "Hallo …!",
+   "Ich habe …",
+   "Hast du …?"
+  ],
+  "model": "Hallo Anna! Ich habe eine Frage. Hast du Zeit?",
+  "model_ar": "أهلاً أنّا! عندي سؤال. عندك وقت؟"
+ },
+ "review": [
+  "a104-2",
+  "a104-5",
+  "a103-5"
+ ],
+ "mission": "مثّل دور الدكتور: اسأل Haben Sie Schmerzen? ورد بصوت المريض. بعدها بدّل الأدوار."
+}

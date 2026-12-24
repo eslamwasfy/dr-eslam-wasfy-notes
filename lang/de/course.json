@@ -1,0 +1,598 @@
+{
+ "lang": "de",
+ "tts": "de-DE",
+ "levels": [
+  {
+   "id": "A1",
+   "title": "من الصفر: أعيش يومي",
+   "goal": "تتعارف وتطلب وتسأل وتحكي يومك بجمل قصيرة.",
+   "end_test": "محادثة تعارف دقيقتين + رسالة من ٣٠ كلمة",
+   "units": [
+    {
+     "id": "a1-u1",
+     "title": "أول كلام",
+     "icon": "👋",
+     "lessons": [
+      {
+       "id": "de-a1-01",
+       "title": "أهلاً، أنا اسمي…",
+       "can_do": "تسلّم على أي حد وتقول اسمك وتودّعه.",
+       "rule": "ich + e",
+       "file": "de-a1-01.json"
+      },
+      {
+       "id": "de-a1-02",
+       "title": "إنت اسمك إيه؟ وإزيك؟",
+       "can_do": "تسأل عن الاسم والحال، وتعرف إمتى du وإمتى Sie.",
+       "rule": "du / Sie",
+       "file": "de-a1-02.json"
+      },
+      {
+       "id": "de-a1-03",
+       "title": "أنا، إنت، هو: sein",
+       "can_do": "تقول مين إنت وشغلك إيه، من غير ما تتلخبط في bin وbist وist.",
+       "rule": "sein",
+       "file": "de-a1-03.json"
+      },
+      {
+       "id": "de-a1-04",
+       "title": "أنا منين وساكن فين",
+       "can_do": "تقول بلدك وسكنك، وتفهم السر رقم ١ في الألماني: مكان الفعل.",
+       "rule": "الفعل رقم ٢",
+       "file": "de-a1-04.json"
+      },
+      {
+       "id": "de-a1-05",
+       "title": "عندي، عندك، عنده: haben",
+       "can_do": "تفك عقدة have وhas مرة واحدة، بالألماني.",
+       "rule": "haben",
+       "file": "de-a1-05.json"
+      },
+      {
+       "id": "de-a1-06",
+       "title": "مش فاهم! ومراجعة الوحدة",
+       "can_do": "تنقذ نفسك في أي محادثة، وتنفي صح بـ nicht وkein.",
+       "rule": "nicht / kein",
+       "file": "de-a1-06.json"
+      },
+      {
+       "id": "de-a1-07",
+       "title": "أول محادثة كاملة",
+       "can_do": "تكمّل محادثة دقيقتين مع حد غريب: ترد، تزود معلومة، وترجّع السؤال.",
+       "rule": "رد + معلومة + سؤال",
+       "file": "de-a1-07.json"
+      }
+     ]
+    },
+    {
+     "id": "a1-u2",
+     "title": "الأكل والكافيه",
+     "icon": "☕",
+     "lessons": [
+      {
+       "id": "de-a1-08",
+       "title": "أطلب قهوة",
+       "can_do": "تطلب بأدب",
+       "rule": "ich möchte",
+       "file": null
+      },
+      {
+       "id": "de-a1-09",
+       "title": "الـ٣ ألوان: der die das",
+       "can_do": "تعرف نوع الاسم من لونه",
+       "rule": "der / die / das",
+       "file": null
+      },
+      {
+       "id": "de-a1-10",
+       "title": "الحساب لو سمحت",
+       "can_do": "أرقام وأسعار",
+       "rule": "الأرقام ٠ لـ١٠٠",
+       "file": null
+      },
+      {
+       "id": "de-a1-11",
+       "title": "باكل إيه؟",
+       "can_do": "تقول بتاكل وتشرب إيه",
+       "rule": "den / einen (Akkusativ)",
+       "file": null
+      },
+      {
+       "id": "de-a1-12",
+       "title": "في السوبرماركت",
+       "can_do": "تشتري كميات",
+       "rule": "الجمع",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a1-u3",
+     "title": "يومي",
+     "icon": "⏰",
+     "lessons": [
+      {
+       "id": "de-a1-13",
+       "title": "الساعة كام؟",
+       "can_do": "تقول الوقت",
+       "rule": "um / am",
+       "file": null
+      },
+      {
+       "id": "de-a1-14",
+       "title": "بصحى الساعة ٦",
+       "can_do": "تحكي روتينك",
+       "rule": "الأفعال اللي بتتفك: aufstehen",
+       "file": null
+      },
+      {
+       "id": "de-a1-15",
+       "title": "بحب وماحبش",
+       "can_do": "تتكلم عن هواياتك",
+       "rule": "gern",
+       "file": null
+      },
+      {
+       "id": "de-a1-16",
+       "title": "أقدر وعايز ولازم",
+       "can_do": "تطلب وتعرض",
+       "rule": "können / wollen / müssen",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a1-u4",
+     "title": "البيت والعيلة",
+     "icon": "👨‍👩‍👧",
+     "lessons": [
+      {
+       "id": "de-a1-17",
+       "title": "عيلتي",
+       "can_do": "تعرّف بعيلتك",
+       "rule": "mein / dein",
+       "file": null
+      },
+      {
+       "id": "de-a1-18",
+       "title": "شقتي",
+       "can_do": "توصف البيت",
+       "rule": "es gibt",
+       "file": null
+      },
+      {
+       "id": "de-a1-19",
+       "title": "فين المفتاح؟",
+       "can_do": "تقول مكان الحاجة",
+       "rule": "in / auf / unter + dem / der",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a1-u5",
+     "title": "بره البيت",
+     "icon": "🚆",
+     "lessons": [
+      {
+       "id": "de-a1-20",
+       "title": "أروح إزاي؟",
+       "can_do": "تسأل عن الطريق",
+       "rule": "الأمر: Gehen Sie",
+       "file": null
+      },
+      {
+       "id": "de-a1-21",
+       "title": "في القطر",
+       "can_do": "تحجز وتركب",
+       "rule": "mit + dem / der",
+       "file": null
+      },
+      {
+       "id": "de-a1-22",
+       "title": "عند الدكتور",
+       "can_do": "توصف أعراض بسيطة",
+       "rule": "… tut weh",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a1-u6",
+     "title": "امبارح",
+     "icon": "📖",
+     "lessons": [
+      {
+       "id": "de-a1-23",
+       "title": "عملت إيه امبارح؟",
+       "can_do": "تحكي حاجة حصلت",
+       "rule": "ich habe … gemacht",
+       "file": null
+      },
+      {
+       "id": "de-a1-24",
+       "title": "رحت فين؟",
+       "can_do": "تحكي مشوار",
+       "rule": "ich bin … gegangen",
+       "file": null
+      },
+      {
+       "id": "de-a1-25",
+       "title": "أول رسالة كاملة",
+       "can_do": "تعتذر عن ميعاد",
+       "rule": "شكل الرسالة",
+       "file": null
+      },
+      {
+       "id": "de-a1-26",
+       "title": "امتحان A1",
+       "can_do": "تراجع المستوى كله",
+       "rule": "مراجعة",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "أحكي وأتعامل",
+   "goal": "تحكي اللي حصل وتتصرف في مواقف الحياة المعتادة.",
+   "end_test": "تحكي قصة قصيرة + رسالة رسمية بسيطة",
+   "units": [
+    {
+     "id": "a2-u1",
+     "title": "حكايات",
+     "icon": "📸",
+     "lessons": [
+      {
+       "id": "de-a2-01",
+       "title": "زمان وأنا صغير",
+       "can_do": "تحكي ذكريات",
+       "rule": "war / hatte",
+       "file": null
+      },
+      {
+       "id": "de-a2-02",
+       "title": "أول قصة",
+       "can_do": "بداية ونص ونهاية",
+       "rule": "zuerst, dann, zum Schluss",
+       "file": null
+      },
+      {
+       "id": "de-a2-03",
+       "title": "ليه عملت كده؟",
+       "can_do": "تقول السبب",
+       "rule": "weil والفعل في الآخر",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a2-u2",
+     "title": "ناس ومشاعر",
+     "icon": "💛",
+     "lessons": [
+      {
+       "id": "de-a2-04",
+       "title": "أدّي مين إيه؟",
+       "can_do": "هدايا ومساعدة",
+       "rule": "Dativ: mir, dir, ihm",
+       "file": null
+      },
+      {
+       "id": "de-a2-05",
+       "title": "أحسن وأكبر",
+       "can_do": "تقارن",
+       "rule": "-er / am -sten",
+       "file": null
+      },
+      {
+       "id": "de-a2-06",
+       "title": "أنا فاكر إن…",
+       "can_do": "تقول رأي بسيط",
+       "rule": "dass",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a2-u3",
+     "title": "السكن والمكاتب",
+     "icon": "🏢",
+     "lessons": [
+      {
+       "id": "de-a2-07",
+       "title": "أدوّر على شقة",
+       "can_do": "تكلم صاحب شقة",
+       "rule": "الصفات بعد ein",
+       "file": null
+      },
+      {
+       "id": "de-a2-08",
+       "title": "أحط الكتاب ولا الكتاب محطوط",
+       "can_do": "حركة ولا مكان",
+       "rule": "in den / in dem",
+       "file": null
+      },
+      {
+       "id": "de-a2-09",
+       "title": "إيميل رسمي",
+       "can_do": "تكتب لمكتب",
+       "rule": "Sehr geehrte …",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a2-u4",
+     "title": "الشغل والصحة",
+     "icon": "🩺",
+     "lessons": [
+      {
+       "id": "de-a2-10",
+       "title": "يوم في الشغل",
+       "can_do": "توصف شغلك",
+       "rule": "لما: wenn / als",
+       "file": null
+      },
+      {
+       "id": "de-a2-11",
+       "title": "نصايح لمريض",
+       "can_do": "تنصح بأدب",
+       "rule": "sollte",
+       "file": null
+      },
+      {
+       "id": "de-a2-12",
+       "title": "امتحان A2",
+       "can_do": "تراجع المستوى كله",
+       "rule": "مراجعة",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "title": "أستقل بنفسي",
+   "goal": "تقول رأيك وتبرره وتتصرف في السفر والشغل.",
+   "end_test": "مناقشة ٥ دقايق + رسالة رأي ٨٠ كلمة",
+   "units": [
+    {
+     "id": "b1-u1",
+     "title": "رأيي",
+     "icon": "💬",
+     "lessons": [
+      {
+       "id": "de-b1-01",
+       "title": "أنا شايف إن…",
+       "can_do": "تدّي رأي وسبب",
+       "rule": "trotzdem / deshalb",
+       "file": null
+      },
+      {
+       "id": "de-b1-02",
+       "title": "الراجل اللي…",
+       "can_do": "توصف بجملة",
+       "rule": "Relativsatz: der, die, das",
+       "file": null
+      },
+      {
+       "id": "de-b1-03",
+       "title": "لو كنت مكانك",
+       "can_do": "تتخيل",
+       "rule": "würde / wäre / hätte",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b1-u2",
+     "title": "خطط وأحلام",
+     "icon": "🎯",
+     "lessons": [
+      {
+       "id": "de-b1-04",
+       "title": "هعمل إيه",
+       "can_do": "تتكلم عن المستقبل",
+       "rule": "werden",
+       "file": null
+      },
+      {
+       "id": "de-b1-05",
+       "title": "عشان أتعلم",
+       "can_do": "تقول الهدف",
+       "rule": "um … zu / damit",
+       "file": null
+      },
+      {
+       "id": "de-b1-06",
+       "title": "بحاول إني…",
+       "can_do": "تربط فعلين",
+       "rule": "zu + الفعل",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b1-u3",
+     "title": "أكتب صح",
+     "icon": "✍️",
+     "lessons": [
+      {
+       "id": "de-b1-07",
+       "title": "قصة فيها مفاجأة",
+       "can_do": "تكتب قصة مشدودة",
+       "rule": "Präteritum / Plusquamperfekt",
+       "file": null
+      },
+      {
+       "id": "de-b1-08",
+       "title": "شكوى مهذبة",
+       "can_do": "تشتكي وتطلب حل",
+       "rule": "جمل جاهزة للشكوى",
+       "file": null
+      },
+      {
+       "id": "de-b1-09",
+       "title": "رأي مكتوب",
+       "can_do": "مقدمة ورأيين وخاتمة",
+       "rule": "einerseits … andererseits",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b1-u4",
+     "title": "العالم حواليّا",
+     "icon": "📰",
+     "lessons": [
+      {
+       "id": "de-b1-10",
+       "title": "بيتبني إزاي؟",
+       "can_do": "تفهم الأخبار",
+       "rule": "Passiv",
+       "file": null
+      },
+      {
+       "id": "de-b1-11",
+       "title": "بهتم بـ…",
+       "can_do": "أفعال بحروفها",
+       "rule": "sich interessieren für",
+       "file": null
+      },
+      {
+       "id": "de-b1-12",
+       "title": "امتحان B1",
+       "can_do": "تراجع المستوى كله",
+       "rule": "مراجعة",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "أرجع لمستوايا وأعدّيه",
+   "goal": "تتكلم بطلاقة مع الألمان وتشرح وجهة نظرك بالتفصيل.",
+   "end_test": "نقاش مفتوح + مقال ١٥٠ كلمة",
+   "units": [
+    {
+     "id": "b2-u1",
+     "title": "نقاش",
+     "icon": "⚖️",
+     "lessons": [
+      {
+       "id": "de-b2-01",
+       "title": "أعترض بذكاء",
+       "can_do": "ترد على رأي",
+       "rule": "obwohl / zwar … aber",
+       "file": null
+      },
+      {
+       "id": "de-b2-02",
+       "title": "هو قال إن…",
+       "can_do": "تنقل كلام غيرك",
+       "rule": "Konjunktiv I",
+       "file": null
+      },
+      {
+       "id": "de-b2-03",
+       "title": "لو كنت عرفت!",
+       "can_do": "تندم وتتخيل الماضي",
+       "rule": "hätte … gemacht",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b2-u2",
+     "title": "لغة أشيك",
+     "icon": "🎩",
+     "lessons": [
+      {
+       "id": "de-b2-04",
+       "title": "الجملة المضغوطة",
+       "can_do": "تقرا مقال",
+       "rule": "الصفة الطويلة قبل الاسم",
+       "file": null
+      },
+      {
+       "id": "de-b2-05",
+       "title": "فعل واسم",
+       "can_do": "تعبيرات ثابتة",
+       "rule": "eine Entscheidung treffen",
+       "file": null
+      },
+      {
+       "id": "de-b2-06",
+       "title": "كلام الشارع",
+       "can_do": "تفهم الألماني السريع",
+       "rule": "doch / mal / halt",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b2-u3",
+     "title": "ألماني الدكاترة",
+     "icon": "🏥",
+     "lessons": [
+      {
+       "id": "de-b2-07",
+       "title": "أخد التاريخ المرضي",
+       "can_do": "تسأل المريض صح",
+       "rule": "أسئلة Anamnese",
+       "file": null
+      },
+      {
+       "id": "de-b2-08",
+       "title": "أشرح للمريض",
+       "can_do": "تبسّط التشخيص",
+       "rule": "من مصطلح لكلام بسيط",
+       "file": null
+      },
+      {
+       "id": "de-b2-09",
+       "title": "أسلّم الحالة لزميل",
+       "can_do": "تقدّم حالة",
+       "rule": "ترتيب عرض الحالة",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b2-u4",
+     "title": "الاحتراف",
+     "icon": "🏆",
+     "lessons": [
+      {
+       "id": "de-b2-10",
+       "title": "مقال رأي",
+       "can_do": "تكتب مقال كامل",
+       "rule": "ربط الفقرات",
+       "file": null
+      },
+      {
+       "id": "de-b2-11",
+       "title": "مقابلة شغل",
+       "can_do": "تتكلم عن خبرتك",
+       "rule": "جمل المقابلة",
+       "file": null
+      },
+      {
+       "id": "de-b2-12",
+       "title": "امتحان B2",
+       "can_do": "تراجع الكورس كله",
+       "rule": "مراجعة",
+       "file": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

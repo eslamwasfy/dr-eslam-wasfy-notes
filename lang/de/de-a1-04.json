@@ -1,0 +1,201 @@
+{
+ "id": "de-a1-04",
+ "lang": "de",
+ "tts": "de-DE",
+ "level": "A1",
+ "title": "أنا منين وساكن فين",
+ "icon": "🌍",
+ "goal": "تقول بلدك وسكنك، وتفهم السر رقم ١ في الألماني: مكان الفعل.",
+ "sentences": [
+  {
+   "id": "a104-1",
+   "text": "Woher kommst du?",
+   "say": "ڤوهير كومست دو",
+   "ar": "إنت منين؟",
+   "icon": "🧭",
+   "who": "A"
+  },
+  {
+   "id": "a104-2",
+   "text": "Ich komme aus Ägypten.",
+   "say": "إِشْ كومِه آوس إِجيبتِن",
+   "ar": "أنا من مصر.",
+   "icon": "🇪🇬",
+   "who": "B"
+  },
+  {
+   "id": "a104-3",
+   "text": "Wo wohnst du?",
+   "say": "ڤو ڤونست دو",
+   "ar": "ساكن فين؟",
+   "icon": "🏠",
+   "who": "A"
+  },
+  {
+   "id": "a104-4",
+   "text": "Ich wohne in Kairo.",
+   "say": "إِشْ ڤونِه إِن كايرو",
+   "ar": "أنا ساكن في القاهرة.",
+   "icon": "🏙️",
+   "who": "B"
+  },
+  {
+   "id": "a104-5",
+   "text": "Jetzt wohne ich in Berlin.",
+   "say": "يِتست ڤونِه إِشْ إِن برلين",
+   "ar": "دلوقتي أنا ساكن في برلين.",
+   "icon": "📍",
+   "who": "B"
+  },
+  {
+   "id": "a104-6",
+   "text": "Ich spreche ein bisschen Deutsch.",
+   "say": "إِشْ شپرِشِه آين بِسشِن دويتش",
+   "ar": "بتكلم ألماني شوية.",
+   "icon": "💬",
+   "who": "B"
+  }
+ ],
+ "words": [
+  {
+   "text": "kommen",
+   "say": "كومِن",
+   "ar": "ييجي",
+   "icon": "🚶"
+  },
+  {
+   "text": "wohnen",
+   "say": "ڤونِن",
+   "ar": "يسكن",
+   "icon": "🏠"
+  },
+  {
+   "text": "jetzt",
+   "say": "يِتست",
+   "ar": "دلوقتي",
+   "icon": "⏰"
+  },
+  {
+   "text": "Deutsch",
+   "say": "دويتش",
+   "ar": "الألماني",
+   "icon": "🇩🇪"
+  },
+  {
+   "text": "ein bisschen",
+   "say": "آين بِسشِن",
+   "ar": "شوية",
+   "icon": "🤏"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "A",
+   "ref": "a104-1"
+  },
+  {
+   "who": "B",
+   "ref": "a104-2"
+  },
+  {
+   "who": "A",
+   "ref": "a104-3"
+  },
+  {
+   "who": "B",
+   "ref": "a104-4"
+  },
+  {
+   "who": "A",
+   "ref": "a101-4"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه wohne جت قبل ich؟",
+   "from": "a104-5",
+   "why": "أهم قاعدة في الألماني: في الجملة العادية الفعل بيقعد على الكرسي رقم ٢ ومش بيقوم منه. لو بدأت بـ ich يبقى الفعل بعدها. لو بدأت بـ jetzt (دلوقتي)، الفعل برضه رقم ٢، فـ ich بتستنى بعده.",
+   "not": [
+    {
+     "wrong": "Jetzt ich wohne in Berlin.",
+     "why": "الفعل بقى على الكرسي ٣. دي أشهر غلطة، عشان الإنجليزي بيقول Now I live."
+    }
+   ],
+   "pattern": "[أي حاجة] + الفعل + الباقي",
+   "more": [
+    "a104-4"
+   ]
+  },
+  {
+   "title": "ليه aus مش von؟",
+   "from": "a104-2",
+   "why": "aus معناها «من جوه». إنت طالع من جوه بلدك، يعني أصلك منها، فبتستخدم aus. أما von فغالباً «من عند» شخص أو نقطة بداية.",
+   "not": [
+    {
+     "wrong": "Ich komme von Ägypten.",
+     "why": "مش هي اللي بتتقال لأصلك. للبلد والمدينة اللي إنت منها: aus."
+    }
+   ],
+   "pattern": "Ich komme aus + البلد",
+   "more": []
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Jetzt ___ ich in Berlin.",
+   "options": [
+    "ich",
+    "wohne",
+    "aus"
+   ],
+   "answer": 1,
+   "why": "الكرسي رقم ٢ للفعل."
+  },
+  {
+   "type": "fill",
+   "text": "Ich komme ___ Ägypten.",
+   "options": [
+    "aus",
+    "in",
+    "von"
+   ],
+   "answer": 0,
+   "why": "الأصل والبلد: aus."
+  },
+  {
+   "type": "choose",
+   "q": "أنهي جملة ترتيبها صح؟",
+   "options": [
+    "Jetzt ich komme.",
+    "Ich jetzt komme.",
+    "Jetzt komme ich."
+   ],
+   "answer": 2,
+   "why": "jetzt رقم ١، والفعل رقم ٢، وich بعده."
+  }
+ ],
+ "writing": {
+  "task": "اكتب بطاقة تعارف لجروب بيتعلم ألماني.",
+  "steps": [
+   "سلّم وقول اسمك",
+   "بلدك",
+   "ساكن فين",
+   "بتتكلم ألماني قد إيه"
+  ],
+  "starters": [
+   "Hallo! Ich heiße …",
+   "Ich komme aus …",
+   "Ich wohne in …",
+   "Ich spreche …"
+  ],
+  "model": "Hallo! Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in Kairo. Ich spreche ein bisschen Deutsch.",
+  "model_ar": "أهلاً! أنا اسمي عمر. أنا من مصر. ساكن في القاهرة. بتكلم ألماني شوية."
+ },
+ "review": [
+  "a103-1",
+  "a103-6",
+  "a102-3"
+ ],
+ "mission": "عرّف نفسك من غير ما تقرا: اسمك، بلدك، سكنك. لو وقفت كمّل، ماترجعش من الأول."
+}
