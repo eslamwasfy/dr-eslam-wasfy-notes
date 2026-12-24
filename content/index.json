@@ -716,6 +716,15 @@
       ]
     },
     {
+      "id": "pg",
+      "ar": "صفحتي",
+      "en": "My page",
+      "icon": "page",
+      "href": "#pg",
+      "sub": "فيسبوك والرسايل وتيك توك ولينكد إن",
+      "sub_en": "Facebook, messages, TikTok, LinkedIn"
+    },
+    {
       "id": "fin",
       "ar": "السجل المالي",
       "en": "Finance ledger",

@@ -347,7 +347,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 .ft td,.ft th{white-space:nowrap;padding:8px}.ft .tt td{font-weight:700;background:var(--thbg)!important}.nrow.hot{border-color:var(--bad)}.nrow.hot small{color:var(--bad);font-weight:700}
 </style>
 <script src="daily.js?v=20261223214450"></script><script src="party.js?v=20261223143931"></script><script src="search.js?v=20261223143931"></script>
-<script src="echo/sim/embed.js?v=2"></script><script src="finance.js?v=20261223104756"></script>
+<script src="echo/sim/embed.js?v=2"></script><script src="finance.js?v=20261223104756"></script><script src="page.js?v=20261224170029"></script>
 
 <link rel="stylesheet" href="maqamat.css?v=20261224102354">
 <script src="maqamat.js?v=20261224102354"></script>
@@ -421,7 +421,7 @@ ICONS.echo='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-wi
 ICONS.lungs='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v22M32 30l-6 6M32 30l6 6"/><path d="M24 18c-8 2-14 14-14 28 0 6 4 8 9 6l7-3V22c0-3-1-4-2-4zM40 18c8 2 14 14 14 28 0 6-4 8-9 6l-7-3V22c0-3 1-4 2-4z"/></svg>';
 const IC=d=>'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 ICONS.mrcp=IC('<path d="M18 8v18a14 14 0 0 0 28 0V8"/><path d="M14 8h8M42 8h8"/><path d="M32 40v6a10 10 0 0 0 20 0v-6"/><circle cx="52" cy="34" r="5"/>');
-ICONS.fin=FIN.icon;
+ICONS.fin=FIN.icon;ICONS.page=PG.icon;
 ICONS.lang=IC('<path d="M8 10h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-10 9v-9H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M50 24h4a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-2v8l-9-8H32a6 6 0 0 1-5-3"/><path d="M16 30l7-14 7 14M18.5 25h9"/>');
 ICONS.maqam=IC('<path d="M6 32h4M54 32h4M14 26v12M22 18v28M30 10v44M38 20v24M46 26v12"/>');
 ICONS.pill=IC('<rect x="6" y="22" width="52" height="20" rx="10" transform="rotate(-45 32 32)"/><path d="M25 25l14 14"/>');
@@ -863,6 +863,7 @@ function route(){
   indexTree();
   if(p[0]==='sec'){const id=p.slice(1).join('-');NODES[id]?nodeView(id):home()}
   else if(p[0]==='fin'||h==='n-fin'){let k=0;try{k=+sessionStorage.getItem('ewz-t1-ok')||0}catch(e){}if(Date.now()-k>6e5)return location.replace('tartib.html');sessionStorage.setItem('ewz-t1-ok',Date.now());FIN.view(V,p[0]==='fin'?p.slice(1):[])}
+  else if(h==='pg')PG.show();
   else if(h==='n-maqamat')location.replace('#mq');
   else if(p[0]==='n')nodeView(p.slice(1).join('-'));
   else if(p[0]==='ch'){const id=Object.keys(NODES).find(k=>NODES[k].src&&NODES[k].src.ch===p[1]&&!NODES[k].src.grp);id?nodeView(id):chapter(p[1])}
