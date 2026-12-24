@@ -1,0 +1,241 @@
+{
+ "id": "l13",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "I'm going to call you",
+ "ar": "خطط بكرة",
+ "icon": "🗓️",
+ "goal": "تتفق على ميعاد وتقول هتعمل إيه.",
+ "mission": "اختار حد صاحبك وابعت له رسالة صوتية بالإنجليزي فيها خطتك بكرة، ولو مكسوف سجّلها لنفسك واسمعها.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "What are you going to do tomorrow?",
+   "say": "وَت آر يو جونا دو تَموروو؟",
+   "ar": "هتعمل إيه بكرة؟",
+   "icon": "🗓️"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I'm going to visit my uncle.",
+   "say": "آيم جونا ڤِزِت ماي أَنكل",
+   "ar": "هزور عمي.",
+   "icon": "🏠"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "Are you free on Friday?",
+   "say": "آر يو فري أون فرايدي؟",
+   "ar": "فاضي يوم الجمعة؟",
+   "icon": "📅"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "Yes, I am. Why?",
+   "say": "يِس، آي آم. واي؟",
+   "ar": "أيوه. ليه؟",
+   "icon": "🤔"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "We're going to have dinner. Come with us!",
+   "say": "وير جونا هاڤ دِنَر. كَم وِذ أَس",
+   "ar": "هنتعشى مع بعض. تعالى معانا!",
+   "icon": "🍽️"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "I'd love to! What time?",
+   "say": "آيد لَڤ تو! وَت تايم؟",
+   "ar": "يا ريت! الساعة كام؟",
+   "icon": "😍"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "At seven. I'll send you the address.",
+   "say": "آت سِڤن. آيل سِند يو ذي آدرِس",
+   "ar": "سبعة. هبعتلك العنوان.",
+   "icon": "📍"
+  },
+  {
+   "id": "s8",
+   "who": "Omar",
+   "text": "Perfect. See you on Friday!",
+   "say": "پِرفِكت. سي يو أون فرايدي",
+   "ar": "تمام. أشوفك الجمعة!",
+   "icon": "👋"
+  }
+ ],
+ "words": [
+  {
+   "text": "tomorrow",
+   "say": "تَموروو",
+   "ar": "بكرة",
+   "icon": "➡️"
+  },
+  {
+   "text": "visit",
+   "say": "ڤِزِت",
+   "ar": "يزور",
+   "icon": "🚪"
+  },
+  {
+   "text": "free",
+   "say": "فري",
+   "ar": "فاضي",
+   "icon": "🆓"
+  },
+  {
+   "text": "send",
+   "say": "سِند",
+   "ar": "يبعت",
+   "icon": "📤"
+  },
+  {
+   "text": "address",
+   "say": "آدرِس",
+   "ar": "عنوان",
+   "icon": "📍"
+  },
+  {
+   "text": "Friday",
+   "say": "فرايدي",
+   "ar": "الجمعة",
+   "icon": "📅"
+  },
+  {
+   "text": "see you",
+   "say": "سي يو",
+   "ar": "أشوفك",
+   "icon": "👋"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Omar",
+   "ref": "s8"
+  }
+ ],
+ "rules": [
+  {
+   "title": "going to يعني حرف الهاء في «هزور»",
+   "from": "s2",
+   "why": "لما الخطة متحضرة في دماغك قبل ما تتكلم، قول I'm going to وبعدها الفعل سادة. الأمريكان في الكلام بيقولوها «جونا»، وهتلاقيها مكتوبة gonna في الأغاني والشات، بس في الكتابة الرسمية اكتبها going to.",
+   "not": [
+    {
+     "wrong": "I going to visit my uncle.",
+     "why": "ناقص am."
+    },
+    {
+     "wrong": "I'm going to visiting.",
+     "why": "بعد to الفعل سادة."
+    }
+   ],
+   "pattern": "I'm + going to + visit\nshe's + going to + call\nAre you going to + come?",
+   "more": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "title": "طب I'll إمتى؟",
+   "from": "s7",
+   "why": "إيما قررت تبعت العنوان في نفس اللحظة، فقالت I'll. القرار اللي طلع دلوقتي أو الوعد بيبقى will، والخطة القديمة going to. لو اتلخبطت فيهم هتتفهم، فماتوقفش كلامك عشانهم.",
+   "not": [
+    {
+     "wrong": "I'll to send you.",
+     "why": "بعد will الفعل على طول من غير to."
+    }
+   ],
+   "pattern": "plan → I'm going to call\npromise now → I'll call",
+   "more": []
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "I'm going to ___ you tomorrow.",
+   "options": [
+    "call",
+    "calling",
+    "called"
+   ],
+   "answer": 0,
+   "why": "بعد to الفعل سادة."
+  },
+  {
+   "type": "fill",
+   "text": "She ___ going to visit us.",
+   "options": [
+    "are",
+    "has",
+    "is"
+   ],
+   "answer": 2,
+   "why": "she معاها is، زي أي be."
+  },
+  {
+   "type": "choose",
+   "q": "التليفون رن فجأة وإنت قلت «أنا هرد»:",
+   "options": [
+    "I answered it.",
+    "I'll get it.",
+    "I get it every day."
+   ],
+   "answer": 1,
+   "why": "قرار لحظي، يبقى I'll."
+  },
+  {
+   "type": "fill",
+   "text": "See you ___ Friday!",
+   "options": [
+    "on",
+    "at",
+    "in"
+   ],
+   "answer": 0,
+   "why": "أيام الأسبوع معاها on، والساعة معاها at."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l12-s2",
+  "l11-s1"
+ ]
+}

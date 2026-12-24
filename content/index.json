@@ -663,6 +663,15 @@
       "sub_en": "Lessons, my recordings and progress"
     },
     {
+      "id": "lang",
+      "ar": "اللغات",
+      "en": "Languages",
+      "icon": "lang",
+      "href": "#lx",
+      "sub": "محادثة إنجليزي بالصوت والصور والألعاب",
+      "sub_en": "Speaking courses with sound, pictures and games"
+    },
+    {
       "id": "tot",
       "ar": "تدريب المدربين (TOT)",
       "en": "Training of Trainers",

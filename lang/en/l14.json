@@ -1,0 +1,229 @@
+{
+ "id": "l14",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Write a message",
+ "ar": "إزاي تكتب رسالة",
+ "icon": "✉️",
+ "goal": "تكتب رسالة واضحة في ٥ سطور من غير ما تتخض من الورقة الفاضية.",
+ "mission": "ابعت رسالة إنجليزي حقيقية واحدة النهارده لأي حد، حتى لو سطرين. الخانات الخمسة قدامك.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Omar",
+   "text": "Hi Emma,",
+   "say": "هاي إيما",
+   "ar": "أهلاً يا إيما،",
+   "icon": "👋"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I hope you're well.",
+   "say": "آي هوپ يور وِل",
+   "ar": "يا رب تكوني بخير.",
+   "icon": "🌷"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "I'm writing to ask about the meeting.",
+   "say": "آيم رايدينج تو آسك أَباوت ذا ميدينج",
+   "ar": "بكتب لك أسأل عن الاجتماع.",
+   "icon": "🎯"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "I have a patient at nine, so I can't come at nine.",
+   "say": "آي هاڤ أ پِيشِنت آت ناين، سو آي كانت كَم آت ناين",
+   "ar": "عندي مريض الساعة تسعة، فمش هقدر آجي تسعة.",
+   "icon": "📋"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "Can we meet at ten instead?",
+   "say": "كان وي ميت آت تِن إنستِد؟",
+   "ar": "ينفع نتقابل عشرة بدالها؟",
+   "icon": "🕙"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "Thanks for your help.",
+   "say": "ثانكس فور يور هِلپ",
+   "ar": "شكرًا على مساعدتك.",
+   "icon": "🙏"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "Best, Omar",
+   "say": "بِست، عُمَر",
+   "ar": "تحياتي، عمر.",
+   "icon": "✍️"
+  }
+ ],
+ "words": [
+  {
+   "text": "ask",
+   "say": "آسك",
+   "ar": "يسأل / يطلب",
+   "icon": "🙋"
+  },
+  {
+   "text": "about",
+   "say": "أَباوت",
+   "ar": "عن",
+   "icon": "🎯"
+  },
+  {
+   "text": "instead",
+   "say": "إنستِد",
+   "ar": "بدل كده",
+   "icon": "🔄"
+  },
+  {
+   "text": "help",
+   "say": "هِلپ",
+   "ar": "مساعدة",
+   "icon": "🤝"
+  },
+  {
+   "text": "meet",
+   "say": "ميت",
+   "ar": "يقابل",
+   "icon": "👥"
+  },
+  {
+   "text": "message",
+   "say": "مِسِچ",
+   "ar": "رسالة",
+   "icon": "✉️"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Omar",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  }
+ ],
+ "rules": [
+  {
+   "title": "الرسالة ٥ خانات، املاهم بالترتيب",
+   "from": "s3",
+   "why": "اللي كان بيعقّدك إن حد قالك «اكتب رسالة» وسابك قدام ورقة فاضية. الرسالة مش تأليف، دي ٥ خانات: ١) سلام. ٢) جملة لطيفة. ٣) بكتب ليه؟ ٤) التفاصيل والسبب. ٥) الطلب والشكر والاسم. أهم خانة هي التالتة، لأن القارئ الأمريكي عايز يعرف السبب بدري.",
+   "not": [
+    {
+     "wrong": "خمس سطور سلامات قبل الموضوع",
+     "why": "بالعربي ذوق، بالإنجليزي القارئ يتوه."
+    },
+    {
+     "wrong": "I want you change the time.",
+     "why": "ناشفة. قول Can we ...? أو Could you ...?"
+    }
+   ],
+   "pattern": "1. Hi Emma,\n2. I hope you're well.\n3. I'm writing to ask about ...\n4. I have ..., so I can't ...\n5. Can we ...? Thanks. Best, Omar",
+   "more": [
+    "s1",
+    "s2",
+    "s5"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "choose",
+   "q": "أنهي سطر يقول للقارئ إنت بتكتب ليه؟",
+   "options": [
+    "I hope you're well.",
+    "I'm writing to ask about the meeting.",
+    "Best, Omar"
+   ],
+   "answer": 1,
+   "why": "I'm writing to ... هي خانة السبب."
+  },
+  {
+   "type": "fill",
+   "text": "I have a patient, ___ I can't come.",
+   "options": [
+    "so",
+    "but",
+    "because"
+   ],
+   "answer": 0,
+   "why": "so يعني «فـ» أو «عشان كده»: السبب الأول وبعده النتيجة."
+  },
+  {
+   "type": "choose",
+   "q": "رسالة لمديرك. أنهي طلب أحسن؟",
+   "options": [
+    "Change the time.",
+    "I want change time.",
+    "Could we change the time, please?"
+   ],
+   "answer": 2,
+   "why": "السؤال بـ Could we ألطف وأقوى من الأمر."
+  },
+  {
+   "type": "choose",
+   "q": "رسالة لصاحبك على الواتساب. تبدأ بإيه؟",
+   "options": [
+    "Dear Sir or Madam,",
+    "Hey Sam!",
+    "To whom it may concern,"
+   ],
+   "answer": 1,
+   "why": "لصاحبك Hey أو Hi. الجمل التانية لجهة رسمية ماتعرفش فيها حد."
+  }
+ ],
+ "writing": {
+  "task": "عندك ميعاد مع إيما يوم الاتنين الساعة تلاتة، ومش هتقدر تروح. اكتب لها رسالة تغيّر الميعاد.",
+  "steps": [
+   "سلام واسمها",
+   "جملة لطيفة",
+   "بتكتب ليه؟",
+   "السبب، وفيه so",
+   "طلب بسؤال، وبعده شكر واسمك"
+  ],
+  "starters": [
+   "Hi Emma,",
+   "I hope you're well.",
+   "I'm writing about our meeting on Monday.",
+   "I have ..., so I can't ...",
+   "Can we meet on ... instead? Thanks!"
+  ],
+  "model": "Hi Emma,\nI hope you're well. I'm writing about our meeting on Monday. I have a class at three, so I can't come. Can we meet on Tuesday instead? Thanks for your help.\nBest,\nOmar",
+  "model_ar": "أهلاً يا إيما، يا رب تكوني بخير. بكتب لك عن ميعادنا يوم الاتنين. عندي محاضرة الساعة تلاتة فمش هقدر آجي. ينفع نتقابل التلات بدالها؟ شكرًا على مساعدتك. تحياتي، عمر."
+ },
+ "review": [
+  "l13-s3",
+  "l09-s1"
+ ]
+}

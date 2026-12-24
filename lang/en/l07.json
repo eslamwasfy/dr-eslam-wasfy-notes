@@ -1,0 +1,260 @@
+{
+ "id": "l07",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Do you drink coffee?",
+ "ar": "سؤال ونفي بـ do و does",
+ "icon": "☕",
+ "goal": "تسأل عن العادات وتنفيها.",
+ "mission": "حضّر تلات أسئلة Do you ...? تنفع تتسأل لأي زميل أجنبي، وقولهم بصوت عالي مرتين. لو قابلت حد، اسأله واحد بس.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "Do you drink coffee?",
+   "say": "دو يو درِنك كوفي؟",
+   "ar": "بتشرب قهوة؟",
+   "icon": "☕"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "Yes, I do. I love it.",
+   "say": "يِس، آي دو. آي لَڤ إت",
+   "ar": "أيوه، بحبها جدًا.",
+   "icon": "❤️"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "Do you take sugar?",
+   "say": "دو يو تِيك شوجَر؟",
+   "ar": "بتاخد سكر؟",
+   "icon": "🍬"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "No, I don't. I like it black.",
+   "say": "نو، آي دونت. آي لايك إت بلاك",
+   "ar": "لأ، بحبها سادة.",
+   "icon": "⚫"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "Does your wife drink coffee?",
+   "say": "دَز يور وايف درِنك كوفي؟",
+   "ar": "مراتك بتشرب قهوة؟",
+   "icon": "👩"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "No, she doesn't. She prefers tea.",
+   "say": "نو، شي دَزنت. شي پرِفيرز تي",
+   "ar": "لأ، بتفضّل الشاي.",
+   "icon": "🍵"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "What do you do on weekends?",
+   "say": "وَت دو يو دو أون ويكِندز؟",
+   "ar": "بتعمل إيه في الويك إند؟",
+   "icon": "📅"
+  },
+  {
+   "id": "s8",
+   "who": "Omar",
+   "text": "I don't do much. I rest.",
+   "say": "آي دونت دو مَتش. آي رِست",
+   "ar": "مش بعمل حاجات كتير. برتاح.",
+   "icon": "🛋️"
+  },
+  {
+   "id": "s9",
+   "who": "Emma",
+   "text": "Sounds perfect.",
+   "say": "ساوندز پِرفِكت",
+   "ar": "كلام جميل.",
+   "icon": "😌"
+  }
+ ],
+ "words": [
+  {
+   "text": "coffee",
+   "say": "كوفي",
+   "ar": "قهوة",
+   "icon": "☕"
+  },
+  {
+   "text": "tea",
+   "say": "تي",
+   "ar": "شاي",
+   "icon": "🍵"
+  },
+  {
+   "text": "sugar",
+   "say": "شوجَر",
+   "ar": "سكر",
+   "icon": "🍬"
+  },
+  {
+   "text": "milk",
+   "say": "مِلك",
+   "ar": "لبن",
+   "icon": "🥛"
+  },
+  {
+   "text": "like",
+   "say": "لايك",
+   "ar": "يعجبه / يحب",
+   "icon": "👍"
+  },
+  {
+   "text": "rest",
+   "say": "رِست",
+   "ar": "يرتاح",
+   "icon": "🛋️"
+  },
+  {
+   "text": "weekend",
+   "say": "ويكِند",
+   "ar": "آخر الأسبوع",
+   "icon": "📅"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Omar",
+   "ref": "s8"
+  },
+  {
+   "who": "Emma",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه do ظهرت فجأة؟",
+   "from": "s1",
+   "why": "مع are كنا بنقلب: Are you. لكن drink فعل عادي مايعرفش يقلب مكانه، فبنأجر له مساعد اسمه do يقف في الأول: Do you drink? ومعناه هنا «هل» وبس. مع he و she المساعد يبقى does.",
+   "not": [
+    {
+     "wrong": "Drink you coffee?",
+     "why": "الفعل العادي مابيقلبش، محتاج do."
+    },
+    {
+     "wrong": "Are you drink coffee?",
+     "why": "are لوصف زي Are you ready? إنما drink فعل، ومساعده do."
+    }
+   ],
+   "pattern": "Do + you / they + drink ...?\nDoes + he / she + drink ...?",
+   "more": [
+    "s3",
+    "s5",
+    "s7"
+   ]
+  },
+  {
+   "title": "الـ s بتتنقل ومابتتكررش",
+   "from": "s6",
+   "why": "في She drinks الـ s على الفعل. أول ما does تدخل بتاخد الـ s لنفسها، والفعل يرجع سادة: Does she drink? و She doesn't drink. الـ s واحدة بس في الجملة، يا هنا يا هناك.",
+   "not": [
+    {
+     "wrong": "She doesn't drinks tea.",
+     "why": "كده الـ s اتكررت مرتين."
+    },
+    {
+     "wrong": "She don't drink tea.",
+     "why": "مع she لازم doesn't."
+    }
+   ],
+   "pattern": "She drinks\nDoes she drink?\nShe doesn't drink",
+   "more": [
+    "s5"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "___ she work here?",
+   "options": [
+    "Do",
+    "Does",
+    "Is"
+   ],
+   "answer": 1,
+   "why": "work فعل، و she معاها does."
+  },
+  {
+   "type": "fill",
+   "text": "He doesn't ___ coffee.",
+   "options": [
+    "like",
+    "likes",
+    "liking"
+   ],
+   "answer": 0,
+   "why": "doesn't خدت الـ s، فالفعل رجع سادة."
+  },
+  {
+   "type": "choose",
+   "q": "«إنت مستعد؟» (ready صفة مش فعل)",
+   "options": [
+    "Do you ready?",
+    "Does you ready?",
+    "Are you ready?"
+   ],
+   "answer": 2,
+   "why": "ready صفة، مفيش فعل، يبقى be: Are you."
+  },
+  {
+   "type": "choose",
+   "q": "Do you like tea? رد قصير صح:",
+   "options": [
+    "Yes, I like.",
+    "Yes, I do.",
+    "Yes, I am."
+   ],
+   "answer": 1,
+   "why": "السؤال بدأ بـ do، فالرد بيخلص بـ do."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l06-s3",
+  "l06-s8"
+ ]
+}

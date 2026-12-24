@@ -1,0 +1,266 @@
+{
+ "id": "l10",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "I had a long day",
+ "ar": "had: عندي بس امبارح",
+ "icon": "📆",
+ "goal": "تحكي عن حاجة كانت عندك في الماضي.",
+ "mission": "قبل ما تنام احكي يومك بصوت عالي في تلات جمل، أولهم: I had a ... day.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "You look tired.",
+   "say": "يو لُك تايرد",
+   "ar": "شكلك تعبان.",
+   "icon": "😟"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I had a long day.",
+   "say": "آي هاد أ لونج دِي",
+   "ar": "كان عندي يوم طويل.",
+   "icon": "😮‍💨"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "What happened?",
+   "say": "وَت هاپِند؟",
+   "ar": "إيه اللي حصل؟",
+   "icon": "❓"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "We had twenty patients this morning.",
+   "say": "وي هاد توِني پِيشِنتس ذِس مورنينج",
+   "ar": "كان عندنا عشرين مريض الصبح.",
+   "icon": "🏥"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "Did you have lunch?",
+   "say": "دِد يو هاڤ لانش؟",
+   "ar": "اتغديت؟",
+   "icon": "🥪"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "No, I didn't have time.",
+   "say": "نو، آي دِدنت هاڤ تايم",
+   "ar": "لأ، ماكانش عندي وقت.",
+   "icon": "⌛"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "Sam had the same problem.",
+   "say": "سام هاد ذا سِيم پرابلِم",
+   "ar": "سام كان عنده نفس المشكلة.",
+   "icon": "🧑"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "Let's get some food.",
+   "say": "لِتس جِت سَم فود",
+   "ar": "يلا نجيب أكل.",
+   "icon": "🍔"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "Great idea!",
+   "say": "جريت آيديا",
+   "ar": "فكرة ممتازة!",
+   "icon": "🤩"
+  }
+ ],
+ "words": [
+  {
+   "text": "tired",
+   "say": "تايرد",
+   "ar": "تعبان",
+   "icon": "😫"
+  },
+  {
+   "text": "yesterday",
+   "say": "يِستَردي",
+   "ar": "امبارح",
+   "icon": "⬅️"
+  },
+  {
+   "text": "last night",
+   "say": "لاست نايت",
+   "ar": "امبارح بالليل",
+   "icon": "🌃"
+  },
+  {
+   "text": "lunch",
+   "say": "لانش",
+   "ar": "الغدا",
+   "icon": "🥪"
+  },
+  {
+   "text": "food",
+   "say": "فود",
+   "ar": "أكل",
+   "icon": "🍔"
+  },
+  {
+   "text": "same",
+   "say": "سِيم",
+   "ar": "نفس / زي بعض",
+   "icon": "👯"
+  },
+  {
+   "text": "long",
+   "say": "لونج",
+   "ar": "طويل",
+   "icon": "📏"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "had للكل: أسهل واحدة فيهم",
+   "from": "s2",
+   "why": "في الماضي مفيش ختم s خالص. I had، he had، they had، كله had. يبقى الحكاية كلها تلات كلمات: have دلوقتي، has دلوقتي لواحد غايب، had امبارح للكل.",
+   "not": [
+    {
+     "wrong": "He has a long day yesterday.",
+     "why": "yesterday ماضي، يبقى had."
+    },
+    {
+     "wrong": "I was have a long day.",
+     "why": "had لوحدها هي الفعل الماضي."
+    }
+   ],
+   "pattern": "now: I have / she has\nyesterday: I had / she had / they had",
+   "more": [
+    "s4",
+    "s7"
+   ]
+  },
+  {
+   "title": "did بتسحب الماضي من الفعل",
+   "from": "s6",
+   "why": "فاكر does لما خدت الـ s؟ did بتعمل نفس الحركة بالماضي: هي تبقى ماضي، والفعل يرجع سادة. Did you have? و I didn't have.",
+   "not": [
+    {
+     "wrong": "Did you had lunch?",
+     "why": "الماضي اتكرر مرتين، مرة في did ومرة في had."
+    }
+   ],
+   "pattern": "I had time\nDid you have time?\nI didn't have time",
+   "more": [
+    "s5"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "I ___ a meeting yesterday.",
+   "options": [
+    "had",
+    "have",
+    "has"
+   ],
+   "answer": 0,
+   "why": "yesterday يعني ماضي، يبقى had."
+  },
+  {
+   "type": "fill",
+   "text": "She ___ a headache now.",
+   "options": [
+    "had",
+    "have",
+    "has"
+   ],
+   "answer": 2,
+   "why": "now و she يبقى has."
+  },
+  {
+   "type": "fill",
+   "text": "Did you ___ lunch?",
+   "options": [
+    "had",
+    "have",
+    "has"
+   ],
+   "answer": 1,
+   "why": "did خدت الماضي، فالفعل سادة."
+  },
+  {
+   "type": "choose",
+   "q": "«ماكانش عندنا وقت»",
+   "options": [
+    "We didn't have time.",
+    "We didn't had time.",
+    "We don't had time."
+   ],
+   "answer": 0,
+   "why": "didn't وبعدها have سادة."
+  },
+  {
+   "type": "choose",
+   "q": "رتّب المعنى: She has / She had / She doesn't have",
+   "options": [
+    "كان عندها / عندها / معندهاش",
+    "معندهاش / عندها / كان عندها",
+    "عندها / كان عندها / معندهاش"
+   ],
+   "answer": 2,
+   "why": "كده العقدة اتفكت: دلوقتي، زمان، نفي."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l09-s6",
+  "l08-s1"
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "id": "l09",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Do you have a minute?",
+ "ar": "سؤال ونفي مع have",
+ "icon": "🙋‍♂️",
+ "goal": "تطلب وتسأل عن اللي عند غيرك.",
+ "mission": "المرة الجاية اللي تدخل فيها محل أو كافيه، قول في سرك: Do you have ...? ولو البياع بيتكلم إنجليزي، قولها له فعلاً.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Omar",
+   "text": "Hi, do you have a minute?",
+   "say": "هاي، دو يو هاڤ أ مِنِت؟",
+   "ar": "أهلاً، عندك دقيقة؟",
+   "icon": "⏱️"
+  },
+  {
+   "id": "s2",
+   "who": "Emma",
+   "text": "Sure, what do you need?",
+   "say": "شور، وَت دو يو نيد؟",
+   "ar": "أكيد، محتاج إيه؟",
+   "icon": "🙂"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "Do you have a pen?",
+   "say": "دو يو هاڤ أ پِن؟",
+   "ar": "معاكِ قلم؟",
+   "icon": "🖊️"
+  },
+  {
+   "id": "s4",
+   "who": "Emma",
+   "text": "No, I don't have one. Sorry.",
+   "say": "نو، آي دونت هاڤ وان. سوري",
+   "ar": "لأ، معنديش. آسفة.",
+   "icon": "🤷‍♀️"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "Does Sam have one?",
+   "say": "دَز سام هاڤ وان؟",
+   "ar": "سام معاه واحد؟",
+   "icon": "🧑"
+  },
+  {
+   "id": "s6",
+   "who": "Emma",
+   "text": "He doesn't have a pen, but he has a tablet.",
+   "say": "هي دَزنت هاڤ أ پِن، بَت هي هاز أ تابلِت",
+   "ar": "معندوش قلم، بس عنده تابلت.",
+   "icon": "📱"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "That works. Thank you!",
+   "say": "ذات وِركس. ثانك يو",
+   "ar": "ده ينفع. شكرًا!",
+   "icon": "👍"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "You're welcome.",
+   "say": "يور وِلكَم",
+   "ar": "العفو.",
+   "icon": "😊"
+  }
+ ],
+ "words": [
+  {
+   "text": "minute",
+   "say": "مِنِت",
+   "ar": "دقيقة",
+   "icon": "⏱️"
+  },
+  {
+   "text": "pen",
+   "say": "پِن",
+   "ar": "قلم",
+   "icon": "🖊️"
+  },
+  {
+   "text": "phone",
+   "say": "فون",
+   "ar": "تليفون",
+   "icon": "📱"
+  },
+  {
+   "text": "money",
+   "say": "مَني",
+   "ar": "فلوس",
+   "icon": "💵"
+  },
+  {
+   "text": "need",
+   "say": "نيد",
+   "ar": "يحتاج",
+   "icon": "🆘"
+  },
+  {
+   "text": "time",
+   "say": "تايم",
+   "ar": "وقت",
+   "icon": "⌛"
+  },
+  {
+   "text": "one",
+   "say": "وان",
+   "ar": "واحد (بدل ما تكرر الكلمة)",
+   "icon": "1️⃣"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Omar",
+   "ref": "s1"
+  },
+  {
+   "who": "Emma",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Emma",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Emma",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  }
+ ],
+ "rules": [
+  {
+   "title": "بعد does ترجع have تاني",
+   "from": "s6",
+   "why": "بص على الجملة دي، فيها الاتنين جنب بعض: He doesn't have a pen, but he has a tablet. في النص الأول doesn't خدت ختم الـ s، فرجعت have. في النص التاني مفيش مساعد، فالختم على الفعل: has. نفس حكاية drinks و doesn't drink.",
+   "not": [
+    {
+     "wrong": "He doesn't has a pen.",
+     "why": "الختم اتكرر مرتين."
+    },
+    {
+     "wrong": "Has he a pen?",
+     "why": "طريقة قديمة جدًا، محدش بيقولها في أمريكا."
+    }
+   ],
+   "pattern": "He has a pen\nDoes he have a pen?\nHe doesn't have a pen",
+   "more": [
+    "s1",
+    "s5"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "Does she ___ a car?",
+   "options": [
+    "have",
+    "has",
+    "having"
+   ],
+   "answer": 0,
+   "why": "does خدت الـ s، فالفعل سادة: have."
+  },
+  {
+   "type": "fill",
+   "text": "I ___ have time today.",
+   "options": [
+    "doesn't",
+    "am not",
+    "don't"
+   ],
+   "answer": 2,
+   "why": "I معاها don't."
+  },
+  {
+   "type": "fill",
+   "text": "He doesn't have a pen, but he ___ a phone.",
+   "options": [
+    "have",
+    "has",
+    "does"
+   ],
+   "answer": 1,
+   "why": "النص التاني من غير مساعد، يبقى has."
+  },
+  {
+   "type": "choose",
+   "q": "عايز تكلم حد مشغول بأدب:",
+   "options": [
+    "Do you have a minute?",
+    "You have minute?",
+    "Has you a minute?"
+   ],
+   "answer": 0,
+   "why": "Do you have، وبعدها a minute."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l08-s3",
+  "l07-s1"
+ ]
+}

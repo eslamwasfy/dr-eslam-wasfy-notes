@@ -1,0 +1,693 @@
+{
+ "lang": "en",
+ "tts": "en-US",
+ "title": "الإنجليزي",
+ "flag": "🇺🇸",
+ "voice": "أمريكي",
+ "phrases": "phrases.json",
+ "levels": [
+  {
+   "id": "a1",
+   "title": "المستوى ١: أكسر الرهبة",
+   "goal": "تتعرف على حد، تحكي يومك، وتكتب رسالة وقصة صغيرة.",
+   "end_test": "تعرّف نفسك وتحكي عملت إيه امبارح في دقيقة.",
+   "units": [
+    {
+     "id": "a1u1",
+     "title": "أول كلام",
+     "icon": "👋",
+     "lessons": [
+      {
+       "id": "l01",
+       "title": "Nice to meet you",
+       "ar": "أول تعارف",
+       "icon": "👋",
+       "can_do": "تعرّف نفسك لأي حد في نص دقيقة من غير ما تقف.",
+       "rule": "am / is / are",
+       "file": "l01.json"
+      },
+      {
+       "id": "l02",
+       "title": "Rescue phrases",
+       "ar": "جمل الإنقاذ لما تتزنق",
+       "icon": "🛟",
+       "can_do": "لما ماتفهمش أو تنسى كلمة، تكمّل كلام من غير ما تتوتر.",
+       "rule": "Could you ...?",
+       "file": "l02.json"
+      },
+      {
+       "id": "l03",
+       "title": "Where are you from?",
+       "ar": "منين وساكن فين",
+       "icon": "🌍",
+       "can_do": "تسأل وترد عن البلد والمكان، وتقلب أي جملة لسؤال.",
+       "rule": "سؤال be بالقلب",
+       "file": "l03.json"
+      },
+      {
+       "id": "l04",
+       "title": "This is my family",
+       "ar": "عيلتي وصحابي",
+       "icon": "👨‍👩‍👧",
+       "can_do": "تعرّف حد على ناس تانية وتوصفهم بجملة.",
+       "rule": "he / she / they",
+       "file": "l04.json"
+      }
+     ]
+    },
+    {
+     "id": "a1u2",
+     "title": "يومي",
+     "icon": "⏰",
+     "lessons": [
+      {
+       "id": "l05",
+       "title": "My day",
+       "ar": "يومي العادي",
+       "icon": "⏰",
+       "can_do": "تحكي يومك من الصبح لليل.",
+       "rule": "Present simple",
+       "file": "l05.json"
+      },
+      {
+       "id": "l06",
+       "title": "She works nights",
+       "ar": "حرف الـ s اللي بيتنسي",
+       "icon": "🌙",
+       "can_do": "تتكلم عن حد تاني من غير ما تنسى الـ s.",
+       "rule": "he / she / it + s",
+       "file": "l06.json"
+      },
+      {
+       "id": "l07",
+       "title": "Do you drink coffee?",
+       "ar": "سؤال ونفي بـ do و does",
+       "icon": "☕",
+       "can_do": "تسأل عن العادات وتنفيها.",
+       "rule": "do / does",
+       "file": "l07.json"
+      }
+     ]
+    },
+    {
+     "id": "a1u3",
+     "title": "عقدة have",
+     "icon": "🔑",
+     "lessons": [
+      {
+       "id": "l08",
+       "title": "I have, she has",
+       "ar": "نفك عقدة have و has",
+       "icon": "🔑",
+       "can_do": "تقول عندك إيه وعنده إيه من غير تفكير.",
+       "rule": "have / has",
+       "file": "l08.json"
+      },
+      {
+       "id": "l09",
+       "title": "Do you have a minute?",
+       "ar": "سؤال ونفي مع have",
+       "icon": "🙋‍♂️",
+       "can_do": "تطلب وتسأل عن اللي عند غيرك.",
+       "rule": "do ... have",
+       "file": "l09.json"
+      },
+      {
+       "id": "l10",
+       "title": "I had a long day",
+       "ar": "had: عندي بس امبارح",
+       "icon": "📆",
+       "can_do": "تحكي عن حاجة كانت عندك في الماضي.",
+       "rule": "had",
+       "file": "l10.json"
+      }
+     ]
+    },
+    {
+     "id": "a1u4",
+     "title": "دلوقتي وامبارح وبكرة",
+     "icon": "🎬",
+     "lessons": [
+      {
+       "id": "l11",
+       "title": "What are you doing?",
+       "ar": "بيحصل دلوقتي",
+       "icon": "🎬",
+       "can_do": "توصف اللي بيحصل قدامك دلوقتي.",
+       "rule": "am / is / are + ing",
+       "file": "l11.json"
+      },
+      {
+       "id": "l12",
+       "title": "What did you do yesterday?",
+       "ar": "حكايات امبارح",
+       "icon": "📖",
+       "can_do": "تحكي حصل إيه بالترتيب.",
+       "rule": "Past simple",
+       "file": "l12.json"
+      },
+      {
+       "id": "l13",
+       "title": "I'm going to call you",
+       "ar": "خطط بكرة",
+       "icon": "🗓️",
+       "can_do": "تتفق على ميعاد وتقول هتعمل إيه.",
+       "rule": "going to",
+       "file": "l13.json"
+      }
+     ]
+    },
+    {
+     "id": "a1u5",
+     "title": "إيدك على الكتابة",
+     "icon": "✍️",
+     "lessons": [
+      {
+       "id": "l14",
+       "title": "Write a message",
+       "ar": "إزاي تكتب رسالة",
+       "icon": "✉️",
+       "can_do": "تكتب رسالة واضحة في ٥ سطور من غير ما تتخض من الورقة الفاضية.",
+       "rule": "٥ خانات للرسالة",
+       "file": "l14.json"
+      },
+      {
+       "id": "l15",
+       "title": "Tell your first story",
+       "ar": "إزاي تكتب وتحكي قصة",
+       "icon": "📚",
+       "can_do": "تبني قصة من ٥ جمل وتحكيها لأي حد.",
+       "rule": "٥ خطوات للقصة",
+       "file": "l15.json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "title": "المستوى ٢: أعيش يومي",
+   "goal": "تخلّص مشاويرك بالإنجليزي: مطعم، مطار، تليفون، دكتور.",
+   "end_test": "محادثة ٣ دقايق في موقف واحد من غير ترجمة.",
+   "units": [
+    {
+     "id": "a2u1",
+     "title": "برّه البيت",
+     "icon": "🍽️",
+     "lessons": [
+      {
+       "id": "a201",
+       "title": "At the restaurant",
+       "can_do": "تطلب أكل وتحاسب",
+       "rule": "I'd like / Can I have",
+       "file": null
+      },
+      {
+       "id": "a202",
+       "title": "At the airport",
+       "can_do": "تعدّي المطار والجوازات",
+       "rule": "have to / need to",
+       "file": null
+      },
+      {
+       "id": "a203",
+       "title": "Finding your way",
+       "can_do": "تسأل عن الطريق وتفهم الرد",
+       "rule": "الأوامر وحروف المكان",
+       "file": null
+      },
+      {
+       "id": "a204",
+       "title": "Shopping",
+       "can_do": "تسأل عن السعر والمقاس",
+       "rule": "How much / How many",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a2u2",
+     "title": "ناس وتليفونات",
+     "icon": "📞",
+     "lessons": [
+      {
+       "id": "a205",
+       "title": "Small talk",
+       "can_do": "تفتح كلام خفيف وتكمّله",
+       "rule": "رد + معلومة + سؤال",
+       "file": null
+      },
+      {
+       "id": "a206",
+       "title": "On the phone",
+       "can_do": "ترد وتسيب رسالة",
+       "rule": "This is ... / Can I speak to",
+       "file": null
+      },
+      {
+       "id": "a207",
+       "title": "Making plans",
+       "can_do": "تعزم وتقبل وترفض بأدب",
+       "rule": "Let's / Would you like",
+       "file": null
+      },
+      {
+       "id": "a208",
+       "title": "Describing people",
+       "can_do": "توصف شكل وطبع",
+       "rule": "ترتيب الصفات",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "a2u3",
+     "title": "أحكي أكتر",
+     "icon": "🗣️",
+     "lessons": [
+      {
+       "id": "a209",
+       "title": "Bigger, better",
+       "can_do": "تقارن بين حاجتين",
+       "rule": "er / more / the most",
+       "file": null
+      },
+      {
+       "id": "a210",
+       "title": "I was cooking when...",
+       "can_do": "تحكي حدث قطع حدث",
+       "rule": "Past continuous",
+       "file": null
+      },
+      {
+       "id": "a211",
+       "title": "I used to",
+       "can_do": "تحكي عن زمان واللي اتغير",
+       "rule": "used to",
+       "file": null
+      },
+      {
+       "id": "a212",
+       "title": "Write: a WhatsApp chat",
+       "can_do": "تكتب شات طبيعي",
+       "rule": "اختصارات ونبرة",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "المستوى ٣: أتكلم براحتي",
+   "goal": "تحكي رأيك وتجاربك وتكمّل محادثة ١٠ دقايق.",
+   "end_test": "مكالمة ١٠ دقايق مع شخص حقيقي وأسئلتك قدامك.",
+   "units": [
+    {
+     "id": "b1u1",
+     "title": "تجاربي",
+     "icon": "🧳",
+     "lessons": [
+      {
+       "id": "b101",
+       "title": "Have you ever...?",
+       "can_do": "تحكي تجارب من غير وقت محدد",
+       "rule": "Present perfect",
+       "file": null
+      },
+      {
+       "id": "b102",
+       "title": "I've lived here for years",
+       "can_do": "تربط زمان بدلوقتي",
+       "rule": "for / since",
+       "file": null
+      },
+      {
+       "id": "b103",
+       "title": "Already, yet, just",
+       "can_do": "تقول خلص ولا لسه",
+       "rule": "already / yet / just",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b1u2",
+     "title": "رأيي",
+     "icon": "💭",
+     "lessons": [
+      {
+       "id": "b104",
+       "title": "I think, I feel",
+       "can_do": "تقول رأيك وسببه",
+       "rule": "because / so / although",
+       "file": null
+      },
+      {
+       "id": "b105",
+       "title": "I see your point, but",
+       "can_do": "تختلف من غير زعل",
+       "rule": "جمل الاختلاف المهذب",
+       "file": null
+      },
+      {
+       "id": "b106",
+       "title": "You should",
+       "can_do": "تنصح وتطلب نصيحة",
+       "rule": "should / must / have to",
+       "file": null
+      },
+      {
+       "id": "b107",
+       "title": "What if?",
+       "can_do": "تتكلم عن الاحتمالات",
+       "rule": "If + will / If + would",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b1u3",
+     "title": "شغلي",
+     "icon": "🏥",
+     "lessons": [
+      {
+       "id": "b108",
+       "title": "With a patient",
+       "can_do": "تاخد تاريخ مرضي بسيط",
+       "rule": "How long have you had",
+       "file": null
+      },
+      {
+       "id": "b109",
+       "title": "Job interview",
+       "can_do": "تجاوب عن نفسك بثقة",
+       "rule": "قصة قصيرة لكل إجابة",
+       "file": null
+      },
+      {
+       "id": "b110",
+       "title": "Phrasal verbs that matter",
+       "can_do": "تفهم أهم ٣٠ فعل مركب",
+       "rule": "get / take / put + حرف",
+       "file": null
+      },
+      {
+       "id": "b111",
+       "title": "Write: an email",
+       "can_do": "إيميل شغل كامل",
+       "rule": "الخانات الخمسة بنبرة رسمية",
+       "file": null
+      },
+      {
+       "id": "b112",
+       "title": "Write: a story with a twist",
+       "can_do": "قصة من ١٠ جمل",
+       "rule": "أدوات الربط الزمني",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "المستوى ٤: طلاقة",
+   "goal": "تدخل نقاش بين ناس بتتكلم بسرعة وتمسك خيط الكلام.",
+   "end_test": "نقاش ١٥ دقيقة في موضوع مش متحضر له.",
+   "units": [
+    {
+     "id": "b2u1",
+     "title": "سرعة وسماع",
+     "icon": "👂",
+     "lessons": [
+      {
+       "id": "b201",
+       "title": "Fast American speech",
+       "can_do": "تفهم gonna و wanna والكلام الملزوق",
+       "rule": "الربط بين الكلمات",
+       "file": null
+      },
+      {
+       "id": "b202",
+       "title": "Stress and music",
+       "can_do": "تخلي نطقك مفهوم وشيك",
+       "rule": "النبر في الكلمة والجملة",
+       "file": null
+      },
+      {
+       "id": "b203",
+       "title": "Idioms in real life",
+       "can_do": "تفهم التعبيرات في الأفلام",
+       "rule": "كتل كاملة مش كلمات",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b2u2",
+     "title": "نقاش وإقناع",
+     "icon": "⚖️",
+     "lessons": [
+      {
+       "id": "b204",
+       "title": "Join a conversation",
+       "can_do": "تدخل في كلام ناس وتطلع منه",
+       "rule": "مقاطعة مهذبة",
+       "file": null
+      },
+      {
+       "id": "b205",
+       "title": "Persuade",
+       "can_do": "تقنع بخطوات",
+       "rule": "unless / as long as",
+       "file": null
+      },
+      {
+       "id": "b206",
+       "title": "It was done",
+       "can_do": "تركز على الحدث مش الفاعل",
+       "rule": "Passive",
+       "file": null
+      },
+      {
+       "id": "b207",
+       "title": "He said that",
+       "can_do": "تنقل كلام غيرك",
+       "rule": "Reported speech",
+       "file": null
+      },
+      {
+       "id": "b208",
+       "title": "I wish",
+       "can_do": "تتكلم عن الندم والأماني",
+       "rule": "wish / If I had",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "b2u3",
+     "title": "قدام ناس",
+     "icon": "🎤",
+     "lessons": [
+      {
+       "id": "b209",
+       "title": "Present a case",
+       "can_do": "تعرض حالة أو موضوع",
+       "rule": "إشارات الطريق في الكلام",
+       "file": null
+      },
+      {
+       "id": "b210",
+       "title": "Handle questions",
+       "can_do": "ترد على سؤال صعب",
+       "rule": "كسب الوقت",
+       "file": null
+      },
+      {
+       "id": "b211",
+       "title": "Write: a report",
+       "can_do": "تقرير منظم",
+       "rule": "فقرة = فكرة",
+       "file": null
+      },
+      {
+       "id": "b212",
+       "title": "Write: a personal story",
+       "can_do": "قصة شخصية مؤثرة",
+       "rule": "التفاصيل بدل الوصف",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "المستوى ٥: احتراف",
+   "goal": "تتكلم بدقة ونبرة مناسبة لأي مكان، من الهزار للمؤتمر.",
+   "end_test": "عرض ١٠ دقايق وبعده أسئلة مفتوحة.",
+   "units": [
+    {
+     "id": "c1u1",
+     "title": "دقة ونبرة",
+     "icon": "🎯",
+     "lessons": [
+      {
+       "id": "c101",
+       "title": "Say it softly",
+       "can_do": "تلطّف وتلمّح",
+       "rule": "hedging",
+       "file": null
+      },
+      {
+       "id": "c102",
+       "title": "Formal and casual",
+       "can_do": "تبدّل النبرة حسب المكان",
+       "rule": "نفس المعنى بتلات درجات",
+       "file": null
+      },
+      {
+       "id": "c103",
+       "title": "Humor and sarcasm",
+       "can_do": "تفهم الهزار وترد",
+       "rule": "النبرة عكس الكلام",
+       "file": null
+      },
+      {
+       "id": "c104",
+       "title": "Collocations",
+       "can_do": "تختار الكلمة اللي بتمشي مع أختها",
+       "rule": "make / do / take",
+       "file": null
+      }
+     ]
+    },
+    {
+     "id": "c1u2",
+     "title": "مواقف كبيرة",
+     "icon": "🏛️",
+     "lessons": [
+      {
+       "id": "c105",
+       "title": "Negotiate",
+       "can_do": "تتفاوض وتوصل لحل",
+       "rule": "جمل شرطية متقدمة",
+       "file": null
+      },
+      {
+       "id": "c106",
+       "title": "Difficult news",
+       "can_do": "تبلّغ خبر صعب بإنسانية",
+       "rule": "خطوات ونبرة",
+       "file": null
+      },
+      {
+       "id": "c107",
+       "title": "Lead a meeting",
+       "can_do": "تدير اجتماع",
+       "rule": "توزيع الكلام",
+       "file": null
+      },
+      {
+       "id": "c108",
+       "title": "Think on your feet",
+       "can_do": "تتكلم دقيقتين من غير تحضير",
+       "rule": "نقطة، سبب، مثال، نقطة",
+       "file": null
+      },
+      {
+       "id": "c109",
+       "title": "Write: persuasive writing",
+       "can_do": "مقال رأي مقنع",
+       "rule": "حجة ورد عليها",
+       "file": null
+      },
+      {
+       "id": "c110",
+       "title": "Your story, on stage",
+       "can_do": "تحكي قصة ٥ دقايق قدام ناس",
+       "rule": "بناء القصة",
+       "file": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "title": "المستوى ٦: طبقة البريطاني",
+   "goal": "تفهم الإنجليز وتعدّل كلامك ليهم من غير ما تبدأ من الأول.",
+   "end_test": "نفس المحادثة مرتين: مرة أمريكي ومرة بريطاني.",
+   "units": [
+    {
+     "id": "uku1",
+     "title": "الفرق اللي يهمك",
+     "icon": "🇬🇧",
+     "lessons": [
+      {
+       "id": "uk01",
+       "title": "Same thing, different word",
+       "can_do": "lift و flat و chemist",
+       "rule": "كلمات بديلة",
+       "file": null
+      },
+      {
+       "id": "uk02",
+       "title": "The British sound",
+       "can_do": "r و t و a البريطاني",
+       "rule": "water بالنطقين",
+       "file": null
+      },
+      {
+       "id": "uk03",
+       "title": "Have you got...?",
+       "can_do": "أسئلة have البريطانية",
+       "rule": "have got",
+       "file": null
+      },
+      {
+       "id": "uk04",
+       "title": "I've just eaten",
+       "can_do": "الفرق في الماضي",
+       "rule": "perfect مكان past",
+       "file": null
+      },
+      {
+       "id": "uk05",
+       "title": "Polite, but is it?",
+       "can_do": "تفهم اللي ورا الأدب البريطاني",
+       "rule": "not bad = كويس جدًا",
+       "file": null
+      },
+      {
+       "id": "uk06",
+       "title": "At the NHS",
+       "can_do": "كلام المستشفى هناك",
+       "rule": "GP / A&E / theatre",
+       "file": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "VOA Let's Learn English",
+   "sub": "٥٢ درس فيديو أمريكي مجاني، بالنص. ده مصدرك الأساسي جنب الدروس هنا.",
+   "url": "https://learningenglish.voanews.com/p/5644.html"
+  },
+  {
+   "title": "Everyday Conversations",
+   "sub": "٣٠ حوار أمريكي قصير، بالصوت.",
+   "url": "https://americanenglish.state.gov/resources/everyday-conversations-learning-american-english"
+  },
+  {
+   "title": "ELLLO A1",
+   "sub": "تدريب سماع سهل، بنص وأسئلة.",
+   "url": "https://elllo.org/levels/A1-English-Lessons/index.html"
+  }
+ ]
+}

@@ -348,6 +348,8 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 
 <link rel="stylesheet" href="maqamat.css?v=20261223213758">
 <script src="maqamat.js?v=20261223213758"></script>
+<link rel="stylesheet" href="lang.css?v=20261224020053">
+<script src="lang.js?v=20261224020053"></script>
 <script>
 {
 const $=s=>document.querySelector(s), V=$('#view'), R=document.documentElement;
@@ -416,6 +418,7 @@ ICONS.lungs='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-w
 const IC=d=>'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 ICONS.mrcp=IC('<path d="M18 8v18a14 14 0 0 0 28 0V8"/><path d="M14 8h8M42 8h8"/><path d="M32 40v6a10 10 0 0 0 20 0v-6"/><circle cx="52" cy="34" r="5"/>');
 ICONS.fin=FIN.icon;
+ICONS.lang=IC('<path d="M8 10h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-10 9v-9H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M50 24h4a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-2v8l-9-8H32a6 6 0 0 1-5-3"/><path d="M16 30l7-14 7 14M18.5 25h9"/>');
 ICONS.maqam=IC('<path d="M6 32h4M54 32h4M14 26v12M22 18v28M30 10v44M38 20v24M46 26v12"/>');
 ICONS.pill=IC('<rect x="6" y="22" width="52" height="20" rx="10" transform="rotate(-45 32 32)"/><path d="M25 25l14 14"/>');
 ICONS.mega=IC('<path d="M10 26v12h10l24 12V14L20 26z"/><path d="M20 38l4 16h8l-4-13"/><path d="M52 24a11 11 0 0 1 0 16"/>');
@@ -545,7 +548,7 @@ function mark(pos){pos.t=Date.now();S.last=pos;S.chLast[pos.c]=pos;S.tpLast=S.tp
 const posHash=p=>p.m==='q'?'qz-'+p.c+'-'+p.tp+'-'+p.s:(p.m==='quick'?'tq-':'tp-')+p.c+'-'+p.tp;
 function posLabel(p){const c=CH[p.c],tp=topic(p.c,p.tp);if(!c||!tp)return'';return nm(c)+' ‹ '+nm(tp)+(p.m==='q'?' ‹ '+t('setShort')+' '+NUM(p.s):' ‹ '+(p.m==='quick'?t('tabS'):t('tabE')))}
 const firstPos=c=>({c,tp:CH[c].topics[0].id,m:'card'});
-function parentOf(h){const p=h.split('-');if(p[0]==='mq')return MQ.parent(h);if(p[0]==='mx')return'mistakes';if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'||p[0]==='tn'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
+function parentOf(h){const p=h.split('-');if(p[0]==='mq')return MQ.parent(h);if(p[0]==='lx')return LX.parent(h);if(p[0]==='mx')return'mistakes';if(p[0]==='fin')return FIN.parent(p);if(p[0]==='qz'||p[0]==='qq')return'ts-'+p[1]+'-'+p.slice(2,-1).join('-');if(p[0]==='tp'||p[0]==='ts'||p[0]==='tq'||p[0]==='tn'){const id=nodeOfTopic(p[1],p.slice(2).join('-'));return id?'n-'+id:'ch-'+p[1]}if(p[0]==='n'){const pr=PAR[p.slice(1).join('-')];return pr?'n-'+pr:'home'}if(p[0]==='ch'&&IDX)return'home';return'home'}
 
 /* sections (tabs on the home page) */
 const SECS=()=>IDX.sections&&IDX.sections.length?IDX.sections:[{id:'all',ar:'',en:'',chapters:IDX.chapters.map(c=>c.id)}];
@@ -863,6 +866,7 @@ function route(){
   else if(h==='day')DAY.view();
   else if(h==='day-go')DAY.go();
   else if(p[0]==='mq'){MQ.show();if(p[1]==='u')setTimeout(()=>{const x=V.querySelector('h1');if(x&&location.hash.slice(1)===h){S.mq={h,n:x.textContent.slice(0,80),t:Date.now()};save()}},900)}
+  else if(p[0]==='lx')LX.show();
   else if(h==='find')findView();
   else if(p[0]==='mx')mistTopic(p[1],p.slice(2).join('-'));
   else home();

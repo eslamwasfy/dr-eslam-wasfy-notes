@@ -1,0 +1,255 @@
+{
+ "id": "l03",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Where are you from?",
+ "ar": "منين وساكن فين",
+ "icon": "🌍",
+ "goal": "تسأل وترد عن البلد والمكان، وتقلب أي جملة لسؤال.",
+ "mission": "اسأل نفسك بصوت عالي Where are you from? ورد على نفسك بجملتين. اعملها وإنت ماشي أو سايق.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "Where are you from?",
+   "say": "وير آر يو فرَم؟",
+   "ar": "إنت منين؟",
+   "icon": "🌍"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I'm from Egypt.",
+   "say": "آيم فرَم إيچِپت",
+   "ar": "أنا من مصر.",
+   "icon": "🇪🇬"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "Are you here for work?",
+   "say": "آر يو هير فور وِرك؟",
+   "ar": "إنت هنا عشان الشغل؟",
+   "icon": "💼"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "Yes, I am. I'm at the hospital.",
+   "say": "يِس، آي آم. آيم آت ذا هاسپِدِل",
+   "ar": "أيوه. أنا في المستشفى.",
+   "icon": "🏥"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "Is it far from here?",
+   "say": "إز إت فار فرَم هير؟",
+   "ar": "هي بعيدة عن هنا؟",
+   "icon": "🗺️"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "No, it isn't. It's very close.",
+   "say": "نو، إت إزنت. إتس ڤيري كلوس",
+   "ar": "لأ، قريبة جدًا.",
+   "icon": "📍"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "And you? Where are you from?",
+   "say": "أند يو؟ وير آر يو فرَم؟",
+   "ar": "وإنتِ منين؟",
+   "icon": "❓"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "I'm from Chicago. It's cold there!",
+   "say": "آيم فرَم شِكاجو. إتس كولد ذير",
+   "ar": "أنا من شيكاغو. الجو هناك برد!",
+   "icon": "🥶"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "Wow, I'm not ready for that!",
+   "say": "واو، آيم نات رِدي فور ذات",
+   "ar": "يا سلام، أنا مش مستعد لده!",
+   "icon": "😅"
+  }
+ ],
+ "words": [
+  {
+   "text": "hospital",
+   "say": "هاسپِدِل",
+   "ar": "مستشفى",
+   "icon": "🏥"
+  },
+  {
+   "text": "home",
+   "say": "هوم",
+   "ar": "البيت",
+   "icon": "🏠"
+  },
+  {
+   "text": "city",
+   "say": "سيدي",
+   "ar": "مدينة",
+   "icon": "🏙️"
+  },
+  {
+   "text": "far",
+   "say": "فار",
+   "ar": "بعيد",
+   "icon": "🗺️"
+  },
+  {
+   "text": "close",
+   "say": "كلوس",
+   "ar": "قريب",
+   "icon": "📍"
+  },
+  {
+   "text": "cold",
+   "say": "كولد",
+   "ar": "برد",
+   "icon": "🥶"
+  },
+  {
+   "text": "hot",
+   "say": "هات",
+   "ar": "حر",
+   "icon": "🥵"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "السؤال مع am / is / are: اقلب أول كلمتين",
+   "from": "s3",
+   "why": "الجملة العادية You are here. عشان تبقى سؤال، بدّل مكان أول كلمتين: Are you here? بالعربي بنسأل بنبرة الصوت بس، أما هنا القلب نفسه هو علامة السؤال، والسامع يعرف من أول كلمة إنك بتسأل.",
+   "not": [
+    {
+     "wrong": "You are here for work?",
+     "why": "بتتقال في الكلام للاستغراب، بس السؤال العادي بالقلب."
+    },
+    {
+     "wrong": "Do you are here?",
+     "why": "مع are مفيش do. فعل be بيقلب نفسه بنفسه."
+    }
+   ],
+   "pattern": "You are → Are you ...?\nIt is → Is it ...?\nWhere + are you from?",
+   "more": [
+    "s5",
+    "s1"
+   ]
+  },
+  {
+   "title": "النفي: زوّد not وخلاص",
+   "from": "s6",
+   "why": "بعد am أو is أو are حط not: I'm not، it isn't، you aren't. مش محتاج أي حاجة تانية.",
+   "not": [
+    {
+     "wrong": "It no far.",
+     "why": "no لوحدها مابتنفيش جملة، لازم is not."
+    }
+   ],
+   "pattern": "I'm not\nit isn't / he isn't / she isn't\nyou aren't / they aren't",
+   "more": [
+    "s9"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "___ you from Egypt?",
+   "options": [
+    "Are",
+    "Do",
+    "Is"
+   ],
+   "answer": 0,
+   "why": "الجملة أصلها You are from Egypt، فالقلب يدي Are you."
+  },
+  {
+   "type": "choose",
+   "q": "«هي بعيدة؟» (عن المستشفى)",
+   "options": [
+    "It is far?",
+    "Does it far?",
+    "Is it far?"
+   ],
+   "answer": 2,
+   "why": "اقلب It is تبقى Is it."
+  },
+  {
+   "type": "fill",
+   "text": "No, it ___ far.",
+   "options": [
+    "no",
+    "isn't",
+    "not"
+   ],
+   "answer": 1,
+   "why": "محتاجين is و not مع بعض: isn't."
+  },
+  {
+   "type": "choose",
+   "q": "Where are you from? أنهي رد مناسب؟",
+   "options": [
+    "I'm from Egypt.",
+    "I'm a doctor.",
+    "Yes, I am."
+   ],
+   "answer": 0,
+   "why": "Where بتسأل عن المكان، فالرد مكان."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l01-s7",
+  "l02-s1"
+ ]
+}

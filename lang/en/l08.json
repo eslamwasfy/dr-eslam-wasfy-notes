@@ -1,0 +1,259 @@
+{
+ "id": "l08",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "I have, she has",
+ "ar": "نفك عقدة have و has",
+ "icon": "🔑",
+ "goal": "تقول عندك إيه وعنده إيه من غير تفكير.",
+ "mission": "بص حواليك وقول ٥ حاجات عندك: I have a phone, I have a car... وبعدها حوّلهم على أخوك أو صاحبك: He has...",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Omar",
+   "text": "I have a question.",
+   "say": "آي هاڤ أ كوِستشن",
+   "ar": "عندي سؤال.",
+   "icon": "🙋"
+  },
+  {
+   "id": "s2",
+   "who": "Emma",
+   "text": "Sure. I have five minutes.",
+   "say": "شور. آي هاڤ فايڤ مِنِتس",
+   "ar": "اتفضل. عندي خمس دقايق.",
+   "icon": "⏱️"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "My patient has a headache.",
+   "say": "ماي پِيشِنت هاز أ هِديك",
+   "ar": "المريض بتاعي عنده صداع.",
+   "icon": "🤕"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "He has a fever too.",
+   "say": "هي هاز أ فيڤر تو",
+   "ar": "وعنده حرارة كمان.",
+   "icon": "🌡️"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "We have a doctor for that!",
+   "say": "وي هاڤ أ دَكتُر فور ذات",
+   "ar": "عندنا دكتور للحكاية دي!",
+   "icon": "😄"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "I have an idea.",
+   "say": "آي هاڤ أن آيديا",
+   "ar": "عندي فكرة.",
+   "icon": "💡"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "Good, because I have a meeting now.",
+   "say": "جود، بيكَز آي هاڤ أ ميدينج ناو",
+   "ar": "كويس، عشان عندي اجتماع دلوقتي.",
+   "icon": "📊"
+  },
+  {
+   "id": "s8",
+   "who": "Omar",
+   "text": "OK. Have a good day!",
+   "say": "أوكِي. هاڤ أ جود دِي",
+   "ar": "تمام. يومك سعيد!",
+   "icon": "☀️"
+  }
+ ],
+ "words": [
+  {
+   "text": "question",
+   "say": "كوِستشن",
+   "ar": "سؤال",
+   "icon": "🙋"
+  },
+  {
+   "text": "idea",
+   "say": "آيديا",
+   "ar": "فكرة",
+   "icon": "💡"
+  },
+  {
+   "text": "headache",
+   "say": "هِديك",
+   "ar": "صداع",
+   "icon": "🤕"
+  },
+  {
+   "text": "fever",
+   "say": "فيڤر",
+   "ar": "حرارة / سخونية",
+   "icon": "🌡️"
+  },
+  {
+   "text": "patient",
+   "say": "پِيشِنت",
+   "ar": "مريض",
+   "icon": "🛌"
+  },
+  {
+   "text": "meeting",
+   "say": "ميدينج",
+   "ar": "اجتماع",
+   "icon": "📊"
+  },
+  {
+   "text": "car",
+   "say": "كار",
+   "ar": "عربية",
+   "icon": "🚗"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Omar",
+   "ref": "s1"
+  },
+  {
+   "who": "Emma",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Omar",
+   "ref": "s8"
+  }
+ ],
+ "rules": [
+  {
+   "title": "have و has نفس الكلمة بالظبط",
+   "from": "s3",
+   "why": "الاتنين معناهم «عنده». الفرق الوحيد هو نفس ختم الـ s بتاع الدرس ٦: she works، she loves، و she has. كان المفروض تبقى haves، بس اللسان كسّل فيها وقالها has. يعني إنت مش قدام قاعدة جديدة، دي نفس القاعدة اللي عرفتها.",
+   "not": [
+    {
+     "wrong": "He have a fever.",
+     "why": "he واحد غايب، يبقى has."
+    },
+    {
+     "wrong": "I am have a question.",
+     "why": "have نفسها فعل، فمفيش مكان لـ am."
+    },
+    {
+     "wrong": "It is with me a question.",
+     "why": "ترجمة حرفية من «معايا سؤال». الإنجليزي بيقول I have."
+    }
+   ],
+   "pattern": "I / you / we / they → have\nhe / she / it → has",
+   "more": [
+    "s1",
+    "s4",
+    "s5"
+   ]
+  },
+  {
+   "title": "have بتشيل أكتر من «عندي»",
+   "from": "s8",
+   "why": "في الكلام اليومي have بتيجي في جمل جاهزة: have a meeting، have lunch يعني يتغدى، و Have a good day يعني يومك سعيد. احفظها كتلة واحدة ومتترجمهاش كلمة كلمة.",
+   "not": [
+    {
+     "wrong": "Take a good day!",
+     "why": "الجملة الجاهزة بـ have، مش take."
+    }
+   ],
+   "pattern": "have lunch\nhave a meeting\nHave a good day!",
+   "more": [
+    "s7"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "She ___ two kids.",
+   "options": [
+    "have",
+    "is",
+    "has"
+   ],
+   "answer": 2,
+   "why": "she واحدة غايبة، يبقى has."
+  },
+  {
+   "type": "fill",
+   "text": "They ___ a big house.",
+   "options": [
+    "has",
+    "have",
+    "are"
+   ],
+   "answer": 1,
+   "why": "they جمع، يبقى have."
+  },
+  {
+   "type": "choose",
+   "q": "المريض عنده صداع:",
+   "options": [
+    "The patient has a headache.",
+    "The patient have a headache.",
+    "The patient is a headache."
+   ],
+   "answer": 0,
+   "why": "the patient يعني he أو she، يبقى has. ولو قلت is كأنك بتقول إن المريض نفسه صداع!"
+  },
+  {
+   "type": "fill",
+   "text": "I ___ an idea!",
+   "options": [
+    "am",
+    "has",
+    "have"
+   ],
+   "answer": 2,
+   "why": "I دايمًا معاها have."
+  },
+  {
+   "type": "choose",
+   "q": "قبل ما تسيب حد الصبح تقوله:",
+   "options": [
+    "Has a good day!",
+    "Have a good day!",
+    "You are good day!"
+   ],
+   "answer": 1,
+   "why": "جملة جاهزة تتحفظ زي ما هي."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l07-s6",
+  "l06-s5"
+ ]
+}

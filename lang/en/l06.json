@@ -1,0 +1,241 @@
+{
+ "id": "l06",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "She works nights",
+ "ar": "حرف الـ s اللي بيتنسي",
+ "icon": "🌙",
+ "goal": "تتكلم عن حد تاني من غير ما تنسى الـ s.",
+ "mission": "اختار حد تعرفه واحكي يومه بصوت عالي في ٤ جمل: He gets up... He works... ودوس على الـ s بالعمد.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "Tell me about your sister.",
+   "say": "تِل مي أَباوت يور سِستر",
+   "ar": "احكيلي عن أختك.",
+   "icon": "👧"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "She works in a hospital too.",
+   "say": "شي وِركس إن أ هاسپِدِل تو",
+   "ar": "هي كمان بتشتغل في مستشفى.",
+   "icon": "🏥"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "She works nights.",
+   "say": "شي وِركس نايتس",
+   "ar": "بتشتغل بالليل.",
+   "icon": "🌙"
+  },
+  {
+   "id": "s4",
+   "who": "Emma",
+   "text": "That sounds hard.",
+   "say": "ذات ساوندز هارد",
+   "ar": "شكلها حاجة صعبة.",
+   "icon": "😮"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "It is, but she loves her job.",
+   "say": "إت إز، بَت شي لَڤز هِر چاب",
+   "ar": "فعلاً، بس بتحب شغلها.",
+   "icon": "❤️"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "She sleeps all morning.",
+   "say": "شي سليپس أول مورنينج",
+   "ar": "بتنام الصبح كله.",
+   "icon": "😴"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "And your brother?",
+   "say": "أند يور براذر؟",
+   "ar": "وأخوك؟",
+   "icon": "👦"
+  },
+  {
+   "id": "s8",
+   "who": "Omar",
+   "text": "He watches football all day!",
+   "say": "هي واتشِز فُتبول أول دِي",
+   "ar": "بيتفرج على الكورة طول اليوم!",
+   "icon": "⚽"
+  },
+  {
+   "id": "s9",
+   "who": "Emma",
+   "text": "My brother does the same thing.",
+   "say": "ماي براذر دَز ذا سِيم ثينج",
+   "ar": "أخويا بيعمل نفس الحاجة.",
+   "icon": "😂"
+  }
+ ],
+ "words": [
+  {
+   "text": "work",
+   "say": "وِرك",
+   "ar": "يشتغل",
+   "icon": "💼"
+  },
+  {
+   "text": "love",
+   "say": "لَڤ",
+   "ar": "يحب",
+   "icon": "❤️"
+  },
+  {
+   "text": "watch",
+   "say": "واتش",
+   "ar": "يتفرج على",
+   "icon": "📺"
+  },
+  {
+   "text": "live",
+   "say": "لِڤ",
+   "ar": "يسكن / يعيش",
+   "icon": "🏠"
+  },
+  {
+   "text": "eat",
+   "say": "إيت",
+   "ar": "ياكل",
+   "icon": "🍽️"
+  },
+  {
+   "text": "hard",
+   "say": "هارد",
+   "ar": "صعب",
+   "icon": "🪨"
+  },
+  {
+   "text": "job",
+   "say": "چاب",
+   "ar": "وظيفة",
+   "icon": "🧰"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Emma",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Omar",
+   "ref": "s8"
+  },
+  {
+   "who": "Emma",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "he و she و it بياخدوا s",
+   "from": "s3",
+   "why": "نفس جملة العادة، بس لو الكلام عن واحد بس غيري وغيرك، الفعل بياخد s: I work لكن she works. اعتبرها ختم «شخص واحد غايب». بعد أصوات زي ch و sh و s بنزود es عشان تتنطق: watches. و do تبقى does، و go تبقى goes.",
+   "not": [
+    {
+     "wrong": "She work nights.",
+     "why": "مفهومة، بس الـ s الناقصة أول حاجة بتبيّن إن اللغة لسه بتتبني."
+    },
+    {
+     "wrong": "She is works nights.",
+     "why": "works لوحدها فعل كامل، فمفيش مكان لـ is."
+    }
+   ],
+   "pattern": "I / you / we / they → work\nhe / she / it → works\nwatch → watches\ngo → goes , do → does",
+   "more": [
+    "s5",
+    "s8",
+    "s9"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "My brother ___ in Cairo.",
+   "options": [
+    "lives",
+    "live",
+    "living"
+   ],
+   "answer": 0,
+   "why": "my brother يعني he، واحد غايب، يبقى lives."
+  },
+  {
+   "type": "fill",
+   "text": "My parents ___ in Cairo.",
+   "options": [
+    "lives",
+    "is live",
+    "live"
+   ],
+   "answer": 2,
+   "why": "parents اتنين، يعني they، من غير s."
+  },
+  {
+   "type": "choose",
+   "q": "«هي بتحب شغلها»",
+   "options": [
+    "She love her job.",
+    "She loves her job.",
+    "She is love her job."
+   ],
+   "answer": 1,
+   "why": "واحدة غايبة، فالفعل ياخد s ومن غير is."
+  },
+  {
+   "type": "fill",
+   "text": "He ___ TV every night.",
+   "options": [
+    "watches",
+    "watchs",
+    "watch"
+   ],
+   "answer": 0,
+   "why": "بعد ch بنزود es عشان الكلمة تتنطق."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l05-s2",
+  "l05-s9"
+ ]
+}

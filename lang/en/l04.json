@@ -1,0 +1,240 @@
+{
+ "id": "l04",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "This is my family",
+ "ar": "عيلتي وصحابي",
+ "icon": "👨‍👩‍👧",
+ "goal": "تعرّف حد على ناس تانية وتوصفهم بجملة.",
+ "mission": "افتح صورة على موبايلك فيها ناس، واشرحها بصوت عالي بتلات جمل: This is ... / He's ... / They're ...",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "Who is this?",
+   "say": "هو إز ذِس؟",
+   "ar": "مين ده؟",
+   "icon": "🖼️"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "This is my brother, Ali.",
+   "say": "ذِس إز ماي براذر، علي",
+   "ar": "ده أخويا علي.",
+   "icon": "👨"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "He's an engineer.",
+   "say": "هيز أن إنچينير",
+   "ar": "هو مهندس.",
+   "icon": "👷"
+  },
+  {
+   "id": "s4",
+   "who": "Emma",
+   "text": "And who are they?",
+   "say": "أند هو آر ذِي؟",
+   "ar": "ودول مين؟",
+   "icon": "👥"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "They're my parents.",
+   "say": "ذيْر ماي پيرِنتس",
+   "ar": "دول أبويا وأمي.",
+   "icon": "👫"
+  },
+  {
+   "id": "s6",
+   "who": "Emma",
+   "text": "Your mother looks so kind.",
+   "say": "يور ماذر لُكس سو كايند",
+   "ar": "شكل والدتك طيبة جدًا.",
+   "icon": "💛"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "She is. She's my best friend.",
+   "say": "شي إز. شيز ماي بِست فرِند",
+   "ar": "فعلاً. هي أقرب حد ليا.",
+   "icon": "🤗"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "Is your family big?",
+   "say": "إز يور فاميلي بِج؟",
+   "ar": "عيلتك كبيرة؟",
+   "icon": "👨‍👩‍👧‍👦"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "Yes, we're a big family.",
+   "say": "يِس، وير أ بِج فاميلي",
+   "ar": "أيوه، إحنا عيلة كبيرة.",
+   "icon": "🏡"
+  }
+ ],
+ "words": [
+  {
+   "text": "brother",
+   "say": "براذر",
+   "ar": "أخ",
+   "icon": "👦"
+  },
+  {
+   "text": "sister",
+   "say": "سِستر",
+   "ar": "أخت",
+   "icon": "👧"
+  },
+  {
+   "text": "mother",
+   "say": "ماذر",
+   "ar": "أم",
+   "icon": "👩"
+  },
+  {
+   "text": "father",
+   "say": "فاذر",
+   "ar": "أب",
+   "icon": "👨"
+  },
+  {
+   "text": "parents",
+   "say": "پيرِنتس",
+   "ar": "الأب والأم",
+   "icon": "👫"
+  },
+  {
+   "text": "kind",
+   "say": "كايند",
+   "ar": "طيب",
+   "icon": "💛"
+  },
+  {
+   "text": "big",
+   "say": "بِج",
+   "ar": "كبير",
+   "icon": "🐘"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Emma",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Emma",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "he ولا she ولا it ولا they؟",
+   "from": "s3",
+   "why": "he لراجل واحد، she لست واحدة، it لأي حاجة مش بني آدم، they لأي جمع، ناس أو حاجات. بالعربي كل حاجة مذكر أو مؤنث، إنما هنا الكرسي والمستشفى والعربية كلهم it.",
+   "not": [
+    {
+     "wrong": "The hospital, she is big.",
+     "why": "المستشفى مش بني آدم، يبقى it is big."
+    },
+    {
+     "wrong": "My brother is engineer.",
+     "why": "قبل المهنة المفردة لازم a، ولو أول صوت متحرك تبقى an: an engineer."
+    }
+   ],
+   "pattern": "my brother → he\nmy sister → she\nthe hospital → it\nmy parents → they",
+   "more": [
+    "s5",
+    "s7"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "My sister is a nurse. ___ is at work.",
+   "options": [
+    "He",
+    "She",
+    "It"
+   ],
+   "answer": 1,
+   "why": "sister ست واحدة، يبقى she."
+  },
+  {
+   "type": "fill",
+   "text": "My parents ___ in Egypt.",
+   "options": [
+    "are",
+    "is",
+    "am"
+   ],
+   "answer": 0,
+   "why": "parents اتنين، يعني they، ومعاها are."
+  },
+  {
+   "type": "choose",
+   "q": "العربية بتاعتي كبيرة. My car... أنهي تكملة صح؟",
+   "options": [
+    "She is big.",
+    "He is big.",
+    "It is big."
+   ],
+   "answer": 2,
+   "why": "أي حاجة مش بني آدم تبقى it."
+  },
+  {
+   "type": "fill",
+   "text": "He is ___ engineer.",
+   "options": [
+    "a",
+    "an",
+    "the"
+   ],
+   "answer": 1,
+   "why": "engineer بتبدأ بصوت إ متحرك، فاللسان محتاج an عشان مايتلخبطش."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l03-s1",
+  "l03-s6"
+ ]
+}

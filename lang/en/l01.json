@@ -1,0 +1,231 @@
+{
+ "id": "l01",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Nice to meet you",
+ "ar": "أول تعارف",
+ "icon": "👋",
+ "goal": "تعرّف نفسك لأي حد في نص دقيقة من غير ما تقف.",
+ "mission": "قف قدام المراية وقول: Hi, I'm ... وبعدها I'm a doctor. قولها ٥ مرات بصوت عالي، وفي المرة الخامسة ابتسم. مفيش حد سامعك، والغلط مجاني.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "Hi, I'm Emma.",
+   "say": "هاي، آيم إيما",
+   "ar": "أهلاً، أنا إيما.",
+   "icon": "👋"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "Hi Emma, I'm Omar.",
+   "say": "هاي إيما، آيم عُمَر",
+   "ar": "أهلاً يا إيما، أنا عمر.",
+   "icon": "🙂"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "Nice to meet you, Omar.",
+   "say": "نايس تو ميت يو، عُمَر",
+   "ar": "فرصة سعيدة يا عمر.",
+   "icon": "🤝"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "Nice to meet you too.",
+   "say": "نايس تو ميت يو تو",
+   "ar": "أنا أسعد.",
+   "icon": "😊"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "Are you a doctor?",
+   "say": "آر يو أ دَكتُر؟",
+   "ar": "إنت دكتور؟",
+   "icon": "🩺"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "Yes, I'm a doctor.",
+   "say": "يِس، آيم أ دَكتُر",
+   "ar": "أيوه، أنا دكتور.",
+   "icon": "👨‍⚕️"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "And you? What do you do?",
+   "say": "أند يو؟ وَت دو يو دو؟",
+   "ar": "وإنتِ؟ بتشتغلي إيه؟",
+   "icon": "❓"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "I'm a teacher.",
+   "say": "آيم أ تيتشر",
+   "ar": "أنا مدرّسة.",
+   "icon": "👩‍🏫"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "That's great!",
+   "say": "ذاتس جريت",
+   "ar": "حلو جدًا!",
+   "icon": "👍"
+  }
+ ],
+ "words": [
+  {
+   "text": "doctor",
+   "say": "دَكتُر",
+   "ar": "دكتور",
+   "icon": "👨‍⚕️"
+  },
+  {
+   "text": "teacher",
+   "say": "تيتشر",
+   "ar": "مدرّس",
+   "icon": "👩‍🏫"
+  },
+  {
+   "text": "nurse",
+   "say": "نيرس",
+   "ar": "ممرضة",
+   "icon": "👩‍⚕️"
+  },
+  {
+   "text": "student",
+   "say": "ستودنت",
+   "ar": "طالب",
+   "icon": "🎓"
+  },
+  {
+   "text": "engineer",
+   "say": "إنچينير",
+   "ar": "مهندس",
+   "icon": "👷"
+  },
+  {
+   "text": "friend",
+   "say": "فرِند",
+   "ar": "صديق",
+   "icon": "🧑‍🤝‍🧑"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه I'm a doctor مش I doctor؟",
+   "from": "s6",
+   "why": "في العربي بنقول «أنا دكتور» كلمتين وخلاص. الإنجليزي مايعرفش جملة من غير فعل، فلما مفيش حركة في الجملة بيحط فعل بمعنى «يكون»: am مع I، و is مع he و she و it، و are مع you و we و they. تخيّلها علامة يساوي: أنا = دكتور.",
+   "not": [
+    {
+     "wrong": "I doctor.",
+     "why": "ناقص علامة اليساوي am، ودي أشهر غلطة عند العرب."
+    },
+    {
+     "wrong": "I'm doctor.",
+     "why": "المهنة المفردة لازم قبلها a، يعني «واحد من الدكاترة»."
+    }
+   ],
+   "pattern": "I am → I'm\nyou are → you're\nhe is / she is → he's / she's\nwe are / they are → we're / they're",
+   "more": [
+    "s1",
+    "s8"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "I ___ a doctor.",
+   "options": [
+    "is",
+    "am",
+    "are"
+   ],
+   "answer": 1,
+   "why": "مع I دايمًا am. مفيش غيرها."
+  },
+  {
+   "type": "choose",
+   "q": "عايز تقول «أنا مدرّس». أنهي جملة صح؟",
+   "options": [
+    "I'm a teacher.",
+    "I teacher.",
+    "I'm teacher."
+   ],
+   "answer": 0,
+   "why": "محتاجين علامة اليساوي (am) وقبل المهنة a."
+  },
+  {
+   "type": "fill",
+   "text": "You ___ a nurse.",
+   "options": [
+    "am",
+    "is",
+    "are"
+   ],
+   "answer": 2,
+   "why": "مع you دايمًا are، سواء بتكلم واحد أو عشرة."
+  },
+  {
+   "type": "choose",
+   "q": "واحد قالك Nice to meet you. ترد بإيه؟",
+   "options": [
+    "Yes, I am.",
+    "Nice to meet you too.",
+    "Good night."
+   ],
+   "answer": 1,
+   "why": "too يعني «أنا كمان». بترجّع له نفس الجملة وتزوّد too."
+  }
+ ],
+ "writing": null,
+ "review": []
+}

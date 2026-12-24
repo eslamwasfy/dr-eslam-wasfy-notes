@@ -1,0 +1,241 @@
+{
+ "id": "l05",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "My day",
+ "ar": "يومي العادي",
+ "icon": "⏰",
+ "goal": "تحكي يومك من الصبح لليل.",
+ "mission": "وإنت بتعمل حاجة كل يوم (تصحى، تشرب قهوة، تنزل) قول جملتها بالإنجليزي في نفس اللحظة. تلات جمل النهارده.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "What time do you get up?",
+   "say": "وَت تايم دو يو جِت أَپ؟",
+   "ar": "بتصحى الساعة كام؟",
+   "icon": "⏰"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I get up at six.",
+   "say": "آي جِت أَپ آت سِكس",
+   "ar": "بصحى الساعة ستة.",
+   "icon": "🌅"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "I drink coffee and I read a little.",
+   "say": "آي درِنك كوفي أند آي ريد أ لِدِل",
+   "ar": "بشرب قهوة وبقرا شوية.",
+   "icon": "☕"
+  },
+  {
+   "id": "s4",
+   "who": "Emma",
+   "text": "When do you go to work?",
+   "say": "وِن دو يو جو تو وِرك؟",
+   "ar": "بتروح الشغل إمتى؟",
+   "icon": "🚗"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "I start work at eight.",
+   "say": "آي ستارت وِرك آت إيت",
+   "ar": "ببدأ الشغل الساعة تمانية.",
+   "icon": "🏥"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "I usually finish at four.",
+   "say": "آي يوچوالي فِنِش آت فور",
+   "ar": "بخلّص عادةً الساعة أربعة.",
+   "icon": "🕓"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "And in the evening?",
+   "say": "أند إن ذي إيڤنينج؟",
+   "ar": "وبالليل؟",
+   "icon": "🌙"
+  },
+  {
+   "id": "s8",
+   "who": "Omar",
+   "text": "I call my family every night.",
+   "say": "آي كول ماي فاميلي إڤري نايت",
+   "ar": "بكلم أهلي كل ليلة.",
+   "icon": "📞"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "I never sleep early!",
+   "say": "آي نِڤر سليپ إرلي",
+   "ar": "عمري ما بنام بدري!",
+   "icon": "🦉"
+  }
+ ],
+ "words": [
+  {
+   "text": "get up",
+   "say": "جِت أَپ",
+   "ar": "يصحى ويقوم",
+   "icon": "🛏️"
+  },
+  {
+   "text": "drink",
+   "say": "درِنك",
+   "ar": "يشرب",
+   "icon": "🥤"
+  },
+  {
+   "text": "start",
+   "say": "ستارت",
+   "ar": "يبدأ",
+   "icon": "▶️"
+  },
+  {
+   "text": "finish",
+   "say": "فِنِش",
+   "ar": "يخلّص",
+   "icon": "🏁"
+  },
+  {
+   "text": "call",
+   "say": "كول",
+   "ar": "يتصل بـ",
+   "icon": "📞"
+  },
+  {
+   "text": "sleep",
+   "say": "سليپ",
+   "ar": "ينام",
+   "icon": "😴"
+  },
+  {
+   "text": "every day",
+   "say": "إڤري دِي",
+   "ar": "كل يوم",
+   "icon": "📅"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Emma",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Omar",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "Present simple: للعادة مش لدلوقتي",
+   "from": "s2",
+   "why": "انسى اسم القاعدة. اسأل سؤال واحد: دي عادة بتتكرر؟ لو أيوه، قول الفعل سادة: I get up, I drink, I work. حرف الباء في «بصحى» هو بالظبط المعنى ده. وعشان كده مايقولش I am get up، لأن get up نفسها فعل، والجملة مش محتاجة فعلين.",
+   "not": [
+    {
+     "wrong": "I am get up at six.",
+     "why": "am فعل و get up فعل. الجملة العادية فعل واحد يكفيها."
+    },
+    {
+     "wrong": "I getting up at six every day.",
+     "why": "ing لحاجة بتحصل دلوقتي، ودي عادة."
+    }
+   ],
+   "pattern": "I / you / we / they + get up\nI usually + finish at four\nI never + sleep early",
+   "more": [
+    "s3",
+    "s5",
+    "s8"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "choose",
+   "q": "«بشرب قهوة كل يوم»",
+   "options": [
+    "I am drink coffee every day.",
+    "I drinking coffee every day.",
+    "I drink coffee every day."
+   ],
+   "answer": 2,
+   "why": "عادة، يبقى الفعل سادة لوحده."
+  },
+  {
+   "type": "fill",
+   "text": "I ___ work at eight.",
+   "options": [
+    "am start",
+    "start",
+    "starting"
+   ],
+   "answer": 1,
+   "why": "فعل واحد كفاية."
+  },
+  {
+   "type": "fill",
+   "text": "I start work ___ eight.",
+   "options": [
+    "at",
+    "in",
+    "on"
+   ],
+   "answer": 0,
+   "why": "الساعة دايمًا معاها at. اليوم معاه on، والشهر معاه in."
+  },
+  {
+   "type": "choose",
+   "q": "أنهي كلمة بتقول لك إن الجملة عادة؟",
+   "options": [
+    "now",
+    "yesterday",
+    "every night"
+   ],
+   "answer": 2,
+   "why": "every و usually و never علامات العادة، ومعاها الفعل السادة."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l02-s3",
+  "l04-s3"
+ ]
+}

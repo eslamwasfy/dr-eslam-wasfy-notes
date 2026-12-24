@@ -1,0 +1,233 @@
+{
+ "id": "l02",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Rescue phrases",
+ "ar": "جمل الإنقاذ لما تتزنق",
+ "icon": "🛟",
+ "goal": "لما ماتفهمش أو تنسى كلمة، تكمّل كلام من غير ما تتوتر.",
+ "mission": "افتح أي فيديو إنجليزي، ولما كلمة تفوتك وقّفه وقول بصوت عالي: Sorry, could you say that again? الهدف إن الجملة دي تطلع منك لوحدها.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Omar",
+   "text": "Sorry, could you say that again?",
+   "say": "سوري، كود يو سِي ذات أَجِن؟",
+   "ar": "معلش، ممكن تقولها تاني؟",
+   "icon": "🔁"
+  },
+  {
+   "id": "s2",
+   "who": "Emma",
+   "text": "Sure, no problem.",
+   "say": "شور، نو پرابلِم",
+   "ar": "أكيد، مفيش مشكلة.",
+   "icon": "👌"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "Could you speak more slowly, please?",
+   "say": "كود يو سپيك مور سلولي، پليز؟",
+   "ar": "ممكن تتكلمي أبطأ شوية لو سمحتِ؟",
+   "icon": "🐢"
+  },
+  {
+   "id": "s4",
+   "who": "Emma",
+   "text": "Of course. Is this better?",
+   "say": "أوف كورس. إز ذِس بِتَر؟",
+   "ar": "طبعًا. كده أحسن؟",
+   "icon": "🙂"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "Yes, thank you. My English is still new.",
+   "say": "يِس، ثانك يو. ماي إنجلش إز ستيل نيو",
+   "ar": "أيوه شكرًا. الإنجليزي بتاعي لسه جديد.",
+   "icon": "🌱"
+  },
+  {
+   "id": "s6",
+   "who": "Emma",
+   "text": "Your English is good!",
+   "say": "يور إنجلش إز جود",
+   "ar": "الإنجليزي بتاعك حلو!",
+   "icon": "⭐"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "How do you say this in English?",
+   "say": "هاو دو يو سِي ذِس إن إنجلش؟",
+   "ar": "بتقولوا دي إزاي بالإنجليزي؟",
+   "icon": "🗣️"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "It's called a stethoscope.",
+   "say": "إتس كولد أ ستِثَسكوپ",
+   "ar": "اسمها سماعة طبية.",
+   "icon": "🩺"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "Let me think for a second.",
+   "say": "لِت مي ثينك فور أ سِكِند",
+   "ar": "سيبني أفكر ثانية.",
+   "icon": "🤔"
+  }
+ ],
+ "words": [
+  {
+   "text": "again",
+   "say": "أَجِن",
+   "ar": "تاني / مرة كمان",
+   "icon": "🔁"
+  },
+  {
+   "text": "slowly",
+   "say": "سلولي",
+   "ar": "ببطء",
+   "icon": "🐢"
+  },
+  {
+   "text": "word",
+   "say": "وِرد",
+   "ar": "كلمة",
+   "icon": "🔤"
+  },
+  {
+   "text": "please",
+   "say": "پليز",
+   "ar": "لو سمحت",
+   "icon": "🙏"
+  },
+  {
+   "text": "think",
+   "say": "ثينك",
+   "ar": "يفكر",
+   "icon": "🤔"
+  },
+  {
+   "text": "problem",
+   "say": "پرابلِم",
+   "ar": "مشكلة",
+   "icon": "⚠️"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Omar",
+   "ref": "s1"
+  },
+  {
+   "who": "Emma",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Emma",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Emma",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "ليه بدأ بـ Could you؟",
+   "from": "s3",
+   "why": "لو قلت Speak slowly بس، ده أمر، وبيطلع ناشف. لما تبدأ بـ Could you بتقلب الأمر لسؤال: «ممكن حضرتك؟». بعدها الفعل ييجي سادة زي ما هو في القاموس: say, speak, help.",
+   "not": [
+    {
+     "wrong": "Speak slowly!",
+     "why": "مفهومة، بس كأنك بتدي أمر."
+    },
+    {
+     "wrong": "Could you to say that again?",
+     "why": "بعد could الفعل ييجي على طول من غير to."
+    }
+   ],
+   "pattern": "Could you + say that again?\nCould you + speak more slowly?\nCould you + help me, please?",
+   "more": [
+    "s1"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "choose",
+   "q": "الراجل بيتكلم بسرعة ومش فاهم. أحسن رد؟",
+   "options": [
+    "تهز راسك وتقول Yes",
+    "تسكت وتمشي",
+    "Could you speak more slowly, please?"
+   ],
+   "answer": 2,
+   "why": "الأمريكاني نفسه بيقولها. طلب الإعادة عادي جدًا ومش عيب."
+  },
+  {
+   "type": "fill",
+   "text": "Could you ___ that again?",
+   "options": [
+    "to say",
+    "say",
+    "saying"
+   ],
+   "answer": 1,
+   "why": "بعد could الفعل سادة من غير to ومن غير ing."
+  },
+  {
+   "type": "choose",
+   "q": "نسيت الكلمة ومحتاج وقت. تقول إيه بدل ما تسكت؟",
+   "options": [
+    "Let me think for a second.",
+    "I am sleep.",
+    "Goodbye."
+   ],
+   "answer": 0,
+   "why": "الجملة دي بتشتري لك وقت، والطرف التاني يستناك وهو مرتاح."
+  },
+  {
+   "type": "fill",
+   "text": "How do you ___ this in English?",
+   "options": [
+    "speak",
+    "talk",
+    "say"
+   ],
+   "answer": 2,
+   "why": "say للكلمة أو الجملة نفسها. speak للغة نفسها: I speak English."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l01-s3",
+  "l01-s6"
+ ]
+}

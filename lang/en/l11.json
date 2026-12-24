@@ -1,0 +1,245 @@
+{
+ "id": "l11",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "What are you doing?",
+ "ar": "بيحصل دلوقتي",
+ "icon": "🎬",
+ "goal": "توصف اللي بيحصل قدامك دلوقتي.",
+ "mission": "اعمل مذيع مباراة لمدة دقيقة: I'm walking. I'm opening the door. اوصف كل حاجة بتعملها وإنت بتعملها.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "Hey, what are you doing?",
+   "say": "هِي، وَت آر يو دووينج؟",
+   "ar": "إنت بتعمل إيه؟",
+   "icon": "📞"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I'm cooking dinner.",
+   "say": "آيم كُكينج دِنَر",
+   "ar": "بطبخ العشا.",
+   "icon": "🍳"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "You? You never cook!",
+   "say": "يو؟ يو نِڤر كُك",
+   "ar": "إنت؟ ده إنت عمرك ما بتطبخ!",
+   "icon": "😲"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "I know! I'm learning.",
+   "say": "آي نو! آيم لِرنينج",
+   "ar": "عارف! بتعلم.",
+   "icon": "📖"
+  },
+  {
+   "id": "s5",
+   "who": "Emma",
+   "text": "What's that noise?",
+   "say": "وَتس ذات نويز؟",
+   "ar": "إيه الصوت ده؟",
+   "icon": "🔊"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "The kids are playing.",
+   "say": "ذا كِدز آر پلِيينج",
+   "ar": "العيال بيلعبوا.",
+   "icon": "🧒"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "Are you working now?",
+   "say": "آر يو وِركينج ناو؟",
+   "ar": "إنتِ بتشتغلي دلوقتي؟",
+   "icon": "💻"
+  },
+  {
+   "id": "s8",
+   "who": "Emma",
+   "text": "No, I'm not. I'm watching a movie.",
+   "say": "نو، آيم نات. آيم واتشينج أ موڤي",
+   "ar": "لأ، بتفرج على فيلم.",
+   "icon": "🎬"
+  },
+  {
+   "id": "s9",
+   "who": "Omar",
+   "text": "OK, I'm coming over!",
+   "say": "أوكِي، آيم كَمينج أوڤر",
+   "ar": "تمام، أنا جايلك!",
+   "icon": "🏃"
+  }
+ ],
+ "words": [
+  {
+   "text": "cook",
+   "say": "كُك",
+   "ar": "يطبخ",
+   "icon": "🍳"
+  },
+  {
+   "text": "play",
+   "say": "پلِي",
+   "ar": "يلعب",
+   "icon": "🧸"
+  },
+  {
+   "text": "learn",
+   "say": "لِرن",
+   "ar": "يتعلم",
+   "icon": "📖"
+  },
+  {
+   "text": "movie",
+   "say": "موڤي",
+   "ar": "فيلم",
+   "icon": "🎬"
+  },
+  {
+   "text": "kids",
+   "say": "كِدز",
+   "ar": "أطفال",
+   "icon": "🧒"
+  },
+  {
+   "text": "dinner",
+   "say": "دِنَر",
+   "ar": "العشا",
+   "icon": "🍽️"
+  },
+  {
+   "text": "noise",
+   "say": "نويز",
+   "ar": "دوشة / صوت",
+   "icon": "🔊"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Emma",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  },
+  {
+   "who": "Emma",
+   "ref": "s8"
+  },
+  {
+   "who": "Omar",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "نفس الكلمة بالعربي، وجملتين بالإنجليزي",
+   "from": "s2",
+   "why": "إحنا بنقول «بطبخ» للعادة وللي بيحصل دلوقتي. الإنجليزي فصلهم: I cook يعني دي عادتي، و I'm cooking يعني الحلة على النار دلوقتي. إيما ضحكت على ده بالظبط: You never cook عادة، لكن هو I'm cooking دلوقتي. محتاجين حتتين مع بعض: am و ing.",
+   "not": [
+    {
+     "wrong": "I cooking dinner.",
+     "why": "ناقص am. الـ ing لوحدها مش فعل كامل."
+    },
+    {
+     "wrong": "I cook dinner now.",
+     "why": "now يعني دلوقتي، يبقى I'm cooking."
+    },
+    {
+     "wrong": "I'm knowing.",
+     "why": "أفعال المخ زي know و want و like مابتاخدش ing عادةً."
+    }
+   ],
+   "pattern": "every day → I cook\nnow → I'm cooking\nnow → she is cooking / they are cooking",
+   "more": [
+    "s6",
+    "s7",
+    "s8"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "choose",
+   "q": "التليفون رن وإنت بتاكل. تقول:",
+   "options": [
+    "I eat.",
+    "I'm eating.",
+    "I eating."
+   ],
+   "answer": 1,
+   "why": "بيحصل دلوقتي، يبقى am + ing."
+  },
+  {
+   "type": "fill",
+   "text": "She ___ to work every day.",
+   "options": [
+    "drives",
+    "is driving",
+    "driving"
+   ],
+   "answer": 0,
+   "why": "every day عادة، و she معاها s."
+  },
+  {
+   "type": "fill",
+   "text": "Shh! The baby ___.",
+   "options": [
+    "sleeps",
+    "sleep",
+    "is sleeping"
+   ],
+   "answer": 2,
+   "why": "دلوقتي حالًا، يبقى is sleeping."
+  },
+  {
+   "type": "choose",
+   "q": "«إنتوا بتعملوا إيه؟» دلوقتي",
+   "options": [
+    "What do you do?",
+    "What are you doing?",
+    "What you doing are?"
+   ],
+   "answer": 1,
+   "why": "What do you do? معناها «بتشتغل إيه؟». فرق كبير!"
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l10-s2",
+  "l05-s8"
+ ]
+}

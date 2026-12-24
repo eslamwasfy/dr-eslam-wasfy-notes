@@ -1,0 +1,259 @@
+{
+ "id": "l12",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "What did you do yesterday?",
+ "ar": "حكايات امبارح",
+ "icon": "📖",
+ "goal": "تحكي حصل إيه بالترتيب.",
+ "mission": "احكي لحد (أو لتسجيل صوتي على موبايلك) عملت إيه امبارح في ٥ جمل. ماتوقفش تصلّح، كمّل للآخر.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Emma",
+   "text": "What did you do yesterday?",
+   "say": "وَت دِد يو دو يِستَردي؟",
+   "ar": "عملت إيه امبارح؟",
+   "icon": "📆"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I went to the beach.",
+   "say": "آي وِنت تو ذا بيتش",
+   "ar": "رحت البحر.",
+   "icon": "🏖️"
+  },
+  {
+   "id": "s3",
+   "who": "Emma",
+   "text": "Nice! Who did you go with?",
+   "say": "نايس! هو دِد يو جو وِذ؟",
+   "ar": "حلو! رحت مع مين؟",
+   "icon": "👥"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "I went with my friends.",
+   "say": "آي وِنت وِذ ماي فرِندز",
+   "ar": "رحت مع أصحابي.",
+   "icon": "🧑‍🤝‍🧑"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "We ate fish and talked for hours.",
+   "say": "وي إِيت فِش أند تُوكت فور آورز",
+   "ar": "أكلنا سمك واتكلمنا بالساعات.",
+   "icon": "🐟"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "Then I lost my phone.",
+   "say": "ذِن آي لوست ماي فون",
+   "ar": "وبعدين ضيّعت موبايلي.",
+   "icon": "📵"
+  },
+  {
+   "id": "s7",
+   "who": "Emma",
+   "text": "Oh no! Did you find it?",
+   "say": "أو نو! دِد يو فايند إت؟",
+   "ar": "يا خبر! لقيته؟",
+   "icon": "😱"
+  },
+  {
+   "id": "s8",
+   "who": "Omar",
+   "text": "Yes! It was in my shoe.",
+   "say": "يِس! إت وَز إن ماي شو",
+   "ar": "أيوه! كان في الجزمة.",
+   "icon": "👟"
+  },
+  {
+   "id": "s9",
+   "who": "Emma",
+   "text": "That's a great story!",
+   "say": "ذاتس أ جريت ستوري",
+   "ar": "دي حكاية جامدة!",
+   "icon": "😂"
+  }
+ ],
+ "words": [
+  {
+   "text": "went",
+   "say": "وِنت",
+   "ar": "راح (ماضي go)",
+   "icon": "🚶"
+  },
+  {
+   "text": "ate",
+   "say": "إِيت",
+   "ar": "أكل (ماضي eat)",
+   "icon": "🍽️"
+  },
+  {
+   "text": "saw",
+   "say": "سو",
+   "ar": "شاف (ماضي see)",
+   "icon": "👀"
+  },
+  {
+   "text": "lost",
+   "say": "لوست",
+   "ar": "ضيّع (ماضي lose)",
+   "icon": "📵"
+  },
+  {
+   "text": "found",
+   "say": "فاوند",
+   "ar": "لقى (ماضي find)",
+   "icon": "🔎"
+  },
+  {
+   "text": "talked",
+   "say": "تُوكت",
+   "ar": "اتكلم",
+   "icon": "💬"
+  },
+  {
+   "text": "then",
+   "say": "ذِن",
+   "ar": "وبعدين",
+   "icon": "➡️"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Emma",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Emma",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Emma",
+   "ref": "s7"
+  },
+  {
+   "who": "Omar",
+   "ref": "s8"
+  },
+  {
+   "who": "Emma",
+   "ref": "s9"
+  }
+ ],
+ "rules": [
+  {
+   "title": "الماضي: ed أو كلمة تتحفظ في جملة",
+   "from": "s5",
+   "why": "الجملة دي فيها النوعين: talked فعل عادي خد ed، و ate فعل عنيد غيّر شكله. الأفعال العنيدة هي اللي بنستخدمها كل يوم، فمتحفظهاش في جدول. احفظ الجملة نفسها: I went to the beach، وهتلاقي went طلعت لوحدها.",
+   "not": [
+    {
+     "wrong": "I goed to the beach.",
+     "why": "go فعل عنيد، ماضيه went."
+    },
+    {
+     "wrong": "I was go to the beach.",
+     "why": "went لوحدها كفاية. was لوصف: I was tired."
+    }
+   ],
+   "pattern": "talk → talked , work → worked\ngo → went , eat → ate\nlose → lost , find → found",
+   "more": [
+    "s2",
+    "s6"
+   ]
+  },
+  {
+   "title": "في السؤال الفعل يرجع لأصله",
+   "from": "s7",
+   "why": "قال I lost، لكن السؤال Did you find it? عشان did هي اللي شايلة الماضي. زي ما عملنا في Did you have.",
+   "not": [
+    {
+     "wrong": "Did you found it?",
+     "why": "الماضي اتكرر مرتين."
+    },
+    {
+     "wrong": "I didn't went.",
+     "why": "بعد didn't الفعل سادة: go."
+    }
+   ],
+   "pattern": "I went\nDid you go?\nI didn't go",
+   "more": [
+    "s3"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "We ___ to Cairo last week.",
+   "options": [
+    "go",
+    "goed",
+    "went"
+   ],
+   "answer": 2,
+   "why": "last week ماضي، وماضي go هو went."
+  },
+  {
+   "type": "fill",
+   "text": "I didn't ___ the movie.",
+   "options": [
+    "saw",
+    "see",
+    "seen"
+   ],
+   "answer": 1,
+   "why": "didn't شالت الماضي، فالفعل see."
+  },
+  {
+   "type": "fill",
+   "text": "She ___ with her mother yesterday.",
+   "options": [
+    "talked",
+    "talks",
+    "talk"
+   ],
+   "answer": 0,
+   "why": "yesterday ماضي، و talk عادي فياخد ed."
+  },
+  {
+   "type": "choose",
+   "q": "«رحت فين؟»",
+   "options": [
+    "Where did you went?",
+    "Where you went?",
+    "Where did you go?"
+   ],
+   "answer": 2,
+   "why": "did ومعاها go سادة."
+  }
+ ],
+ "writing": null,
+ "review": [
+  "l11-s2",
+  "l10-s5"
+ ]
+}

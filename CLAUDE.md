@@ -19,6 +19,8 @@ The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ig
 | ECG of the day and reminders | `daily.js`, end of `sw.js` |
 | ترتيباتي (private, encrypted on the device) | `tartib.*`, `finance.js` |
 | Maqamat | `maqamat.*` |
+| Languages: player | `lang.js`, `lang.css` (no language content inside) |
+| Languages: English, German | `lang/en/`, `lang/de/` |
 | ملفاتي: aspirin, warfarin, euglycemic DKA, ABG | `content/drugs.json`, images in `social/` |
 | مكتبة اهتمام من القلب: published posts, scripts, designs | `content/social.json`, `social/` |
 

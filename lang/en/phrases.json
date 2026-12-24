@@ -1,0 +1,233 @@
+{
+ "groups": [
+  {
+   "id": "p1",
+   "title": "جمل الإنقاذ",
+   "icon": "🛟",
+   "sentences": [
+    {
+     "id": "p1-1",
+     "text": "Could you say that again, please?",
+     "say": "كُد يو سِي ذات أَجين، پليز؟",
+     "ar": "ممكن تعيد؟"
+    },
+    {
+     "id": "p1-2",
+     "text": "Could you speak a little slower?",
+     "say": "كُد يو سپيك أَ ليتل سلوار؟",
+     "ar": "أبطأ شوية لو سمحت"
+    },
+    {
+     "id": "p1-3",
+     "text": "I'm still learning English.",
+     "say": "آيم ستيل ليرنِنج إنجلِش",
+     "ar": "لسه بتعلم"
+    },
+    {
+     "id": "p1-4",
+     "text": "Let me think for a second.",
+     "say": "لِت مي ثينك فور أَ سِكند",
+     "ar": "ثانية أفكر"
+    },
+    {
+     "id": "p1-5",
+     "text": "What does that word mean?",
+     "say": "وات دَز ذات ورد مين؟",
+     "ar": "يعني إيه الكلمة دي؟"
+    },
+    {
+     "id": "p1-6",
+     "text": "How do you say this in English?",
+     "say": "هاو دو يو سِي ذِس إن إنجلِش؟",
+     "ar": "بتتقال إزاي؟"
+    },
+    {
+     "id": "p1-7",
+     "text": "Do you mean tomorrow?",
+     "say": "دو يو مين تومورو؟",
+     "ar": "قصدك بكرة؟"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "تفتح كلام",
+   "icon": "👋",
+   "sentences": [
+    {
+     "id": "p2-1",
+     "text": "Hi, I'm Omar. Nice to meet you.",
+     "say": "هاي، آيم عمر. نايس تو ميت يو",
+     "ar": "أهلًا، أنا عمر"
+    },
+    {
+     "id": "p2-2",
+     "text": "How's your day going?",
+     "say": "هاوز يور داي جوينج؟",
+     "ar": "يومك عامل إيه؟"
+    },
+    {
+     "id": "p2-3",
+     "text": "Where are you from?",
+     "say": "وير آر يو فروم؟",
+     "ar": "انت منين؟"
+    },
+    {
+     "id": "p2-4",
+     "text": "What do you do?",
+     "say": "وات دو يو دو؟",
+     "ar": "بتشتغل إيه؟"
+    },
+    {
+     "id": "p2-5",
+     "text": "Is this your first time here?",
+     "say": "إز ذِس يور فيرست تايم هير؟",
+     "ar": "أول مرة هنا؟"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "تخلي الكلام يكمل",
+   "icon": "💬",
+   "sentences": [
+    {
+     "id": "p3-1",
+     "text": "How about you?",
+     "say": "هاو أَباوت يو؟",
+     "ar": "وانت؟"
+    },
+    {
+     "id": "p3-2",
+     "text": "Really?",
+     "say": "ريلي؟",
+     "ar": "بجد؟"
+    },
+    {
+     "id": "p3-3",
+     "text": "Tell me more about that.",
+     "say": "تِل مي مور أَباوت ذات",
+     "ar": "احكيلي أكتر"
+    },
+    {
+     "id": "p3-4",
+     "text": "That sounds great.",
+     "say": "ذات ساوندز جريت",
+     "ar": "شكله حلو"
+    },
+    {
+     "id": "p3-5",
+     "text": "I know how you feel.",
+     "say": "آي نو هاو يو فيل",
+     "ar": "فاهمك"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "رأي واختلاف بأدب",
+   "icon": "🤔",
+   "sentences": [
+    {
+     "id": "p4-1",
+     "text": "I think it's a good idea.",
+     "say": "آي ثينك إتس أَ جود آيديا",
+     "ar": "أنا شايف إنها فكرة كويسة"
+    },
+    {
+     "id": "p4-2",
+     "text": "I see your point, but I disagree.",
+     "say": "آي سي يور پوينت، بَت آي دِساجري",
+     "ar": "فاهم وجهة نظرك، بس مش موافق"
+    },
+    {
+     "id": "p4-3",
+     "text": "You're right.",
+     "say": "يور رايت",
+     "ar": "عندك حق"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "تطلب وترفض بلطف",
+   "icon": "🙏",
+   "sentences": [
+    {
+     "id": "p5-1",
+     "text": "Could you help me, please?",
+     "say": "كُد يو هِلپ مي، پليز؟",
+     "ar": "ممكن تساعدني؟"
+    },
+    {
+     "id": "p5-2",
+     "text": "I'd like a coffee, please.",
+     "say": "آيد لايك أَ كوفي، پليز",
+     "ar": "عايز قهوة لو سمحت"
+    },
+    {
+     "id": "p5-3",
+     "text": "I'm sorry, I can't today.",
+     "say": "آيم سوري، آي كانت توداي",
+     "ar": "للأسف مش هقدر النهارده"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "تنهي الكلام من غير إحراج",
+   "icon": "🚪",
+   "sentences": [
+    {
+     "id": "p6-1",
+     "text": "It was nice talking to you.",
+     "say": "إت واز نايس توكينج تو يو",
+     "ar": "اتبسطت بالكلام معاك"
+    },
+    {
+     "id": "p6-2",
+     "text": "I have to go now.",
+     "say": "آي هاڤ تو جو ناو",
+     "ar": "لازم أمشي"
+    },
+    {
+     "id": "p6-3",
+     "text": "Talk to you later.",
+     "say": "توك تو يو ليتَر",
+     "ar": "نتكلم بعدين"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "title": "مع مريض",
+   "icon": "🩺",
+   "sentences": [
+    {
+     "id": "p7-1",
+     "text": "What brings you in today?",
+     "say": "وات برينجز يو إن توداي؟",
+     "ar": "إيه اللي جابك النهارده؟"
+    },
+    {
+     "id": "p7-2",
+     "text": "How long have you had this?",
+     "say": "هاو لونج هاڤ يو هاد ذِس؟",
+     "ar": "من إمتى؟"
+    },
+    {
+     "id": "p7-3",
+     "text": "Where does it hurt?",
+     "say": "وير دَز إت هيرت؟",
+     "ar": "بيوجعك فين؟"
+    },
+    {
+     "id": "p7-4",
+     "text": "Do you have any questions?",
+     "say": "دو يو هاڤ إني كويستشنز؟",
+     "ar": "عندك أي أسئلة؟"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "id": "l15",
+ "lang": "en",
+ "tts": "en-US",
+ "level": "a1",
+ "title": "Tell your first story",
+ "ar": "إزاي تكتب وتحكي قصة",
+ "icon": "📚",
+ "goal": "تبني قصة من ٥ جمل وتحكيها لأي حد.",
+ "mission": "احكي قصتك اللي كتبتها بصوت عالي من غير ما تبص، وبعدها احكيها لحد أو سجّلها. القصة الواحدة دي هتنفعك في كل تعارف.",
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "Omar",
+   "text": "One night, I was at the hospital.",
+   "say": "وان نايت، آي وَز آت ذا هاسپِدِل",
+   "ar": "في ليلة، كنت في المستشفى.",
+   "icon": "🌙"
+  },
+  {
+   "id": "s2",
+   "who": "Omar",
+   "text": "I was tired, and it was very quiet.",
+   "say": "آي وَز تايرد، أند إت وَز ڤيري كوايِت",
+   "ar": "كنت تعبان، وكان الجو هادي جدًا.",
+   "icon": "🤫"
+  },
+  {
+   "id": "s3",
+   "who": "Omar",
+   "text": "Suddenly, I heard a noise.",
+   "say": "سَدِنلي، آي هِرد أ نويز",
+   "ar": "فجأة، سمعت صوت.",
+   "icon": "⚡"
+  },
+  {
+   "id": "s4",
+   "who": "Omar",
+   "text": "I opened the door slowly.",
+   "say": "آي أوپِند ذا دور سلولي",
+   "ar": "فتحت الباب بالراحة.",
+   "icon": "🚪"
+  },
+  {
+   "id": "s5",
+   "who": "Omar",
+   "text": "It was a small cat!",
+   "say": "إت وَز أ سمول كات",
+   "ar": "طلعت قطة صغيرة!",
+   "icon": "🐱"
+  },
+  {
+   "id": "s6",
+   "who": "Omar",
+   "text": "I laughed and gave her some milk.",
+   "say": "آي لافت أند جِيڤ هِر سَم مِلك",
+   "ar": "ضحكت وإديتها شوية لبن.",
+   "icon": "🥛"
+  },
+  {
+   "id": "s7",
+   "who": "Omar",
+   "text": "Now she visits me every night.",
+   "say": "ناو شي ڤِزِتس مي إڤري نايت",
+   "ar": "دلوقتي بتزورني كل ليلة.",
+   "icon": "😻"
+  }
+ ],
+ "words": [
+  {
+   "text": "one night",
+   "say": "وان نايت",
+   "ar": "في ليلة",
+   "icon": "🌙"
+  },
+  {
+   "text": "suddenly",
+   "say": "سَدِنلي",
+   "ar": "فجأة",
+   "icon": "⚡"
+  },
+  {
+   "text": "quiet",
+   "say": "كوايِت",
+   "ar": "هادي",
+   "icon": "🤫"
+  },
+  {
+   "text": "heard",
+   "say": "هِرد",
+   "ar": "سمع (ماضي hear)",
+   "icon": "👂"
+  },
+  {
+   "text": "opened",
+   "say": "أوپِند",
+   "ar": "فتح",
+   "icon": "🚪"
+  },
+  {
+   "text": "laughed",
+   "say": "لافت",
+   "ar": "ضحك",
+   "icon": "😂"
+  },
+  {
+   "text": "in the end",
+   "say": "إن ذي إند",
+   "ar": "في الآخر",
+   "icon": "🏁"
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "Omar",
+   "ref": "s1"
+  },
+  {
+   "who": "Omar",
+   "ref": "s2"
+  },
+  {
+   "who": "Omar",
+   "ref": "s3"
+  },
+  {
+   "who": "Omar",
+   "ref": "s4"
+  },
+  {
+   "who": "Omar",
+   "ref": "s5"
+  },
+  {
+   "who": "Omar",
+   "ref": "s6"
+  },
+  {
+   "who": "Omar",
+   "ref": "s7"
+  }
+ ],
+ "rules": [
+  {
+   "title": "أي قصة في الدنيا ٥ خطوات",
+   "from": "s3",
+   "why": "محدش بيألّف من الهوا. كل قصة بترد على ٥ أسئلة: ١) إمتى وفين؟ ٢) كان الحال إيه؟ ٣) إيه اللي حصل فجأة؟ ٤) عملت إيه؟ ٥) خلصت على إيه، ودلوقتي إيه؟ كلمة Suddenly هي قلب القصة، من غيرها يبقى تقرير مش قصة.",
+   "not": [
+    {
+     "wrong": "I went. I ate. I slept.",
+     "why": "دي قائمة أفعال. مفيش حاجة حصلت، يبقى مفيش قصة."
+    }
+   ],
+   "pattern": "1. One night, I was at ...\n2. I was tired / happy / late.\n3. Suddenly, ...\n4. I opened / called / ran ...\n5. In the end, ... Now ...",
+   "more": [
+    "s1",
+    "s5",
+    "s7"
+   ]
+  },
+  {
+   "title": "was للخلفية، والماضي للأحداث",
+   "from": "s2",
+   "why": "was و were بيرسموا الصورة: كنت تعبان، كان هادي. الأحداث نفسها أفعال ماضي: heard, opened, laughed. زي الفيلم: الأول الكاميرا تلف على المكان، وبعدها الحركة تبدأ.",
+   "not": [
+    {
+     "wrong": "I was heard a noise.",
+     "why": "heard حدث كامل، ومش محتاج was."
+    },
+    {
+     "wrong": "I tired.",
+     "why": "محتاج علامة اليساوي بالماضي: I was tired."
+    }
+   ],
+   "pattern": "I / he / she / it → was\nyou / we / they → were",
+   "more": [
+    "s4",
+    "s6"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "type": "fill",
+   "text": "It ___ very quiet.",
+   "options": [
+    "were",
+    "did",
+    "was"
+   ],
+   "answer": 2,
+   "why": "it معاها was."
+  },
+  {
+   "type": "choose",
+   "q": "أنهي جملة تنفع بداية قصة؟",
+   "options": [
+    "In the end, I laughed.",
+    "One morning, I was at home.",
+    "Suddenly, the door opened."
+   ],
+   "answer": 1,
+   "why": "البداية ترد على إمتى وفين."
+  },
+  {
+   "type": "fill",
+   "text": "___, the phone rang.",
+   "options": [
+    "Suddenly",
+    "Every day",
+    "Tomorrow"
+   ],
+   "answer": 0,
+   "why": "Suddenly بتقلب المشهد. دي لحظة الحدث."
+  },
+  {
+   "type": "fill",
+   "text": "They ___ late.",
+   "options": [
+    "was",
+    "are was",
+    "were"
+   ],
+   "answer": 2,
+   "why": "they معاها were."
+  }
+ ],
+ "writing": {
+  "task": "اكتب قصة من ٥ جمل عن موقف حصل لك: ضيّعت حاجة، اتأخرت، أو قابلت حد غريب.",
+  "steps": [
+   "إمتى وفين",
+   "كان الحال إيه (was)",
+   "إيه اللي حصل فجأة",
+   "عملت إيه",
+   "خلصت على إيه"
+  ],
+  "starters": [
+   "One day, I was at ...",
+   "I was tired, and ...",
+   "Suddenly, I ...",
+   "I called ... and ...",
+   "In the end, ..."
+  ],
+  "model": "One day, I was at the airport.\nI was late, and I was very tired.\nSuddenly, I lost my passport.\nI looked in my bag and I asked everyone.\nIn the end, it was in my hand!",
+  "model_ar": "في يوم، كنت في المطار. كنت متأخر وتعبان جدًا. فجأة ضيّعت الباسبور. دورت في الشنطة وسألت كل الناس. في الآخر طلع في إيدي!"
+ },
+ "review": [
+  "l12-s5",
+  "l14-s3"
+ ]
+}
