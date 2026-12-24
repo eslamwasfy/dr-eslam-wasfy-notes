@@ -119,6 +119,7 @@ main{max-width:820px;margin:auto;padding:16px 16px 120px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;border:0;border-radius:16px;background:var(--br);color:var(--brink);font:700 1.02em/1.5 "Inter",var(--af);padding:12px 18px;text-decoration:none;text-align:center}
 .btn small{display:block;font-weight:400;font-size:.8em;opacity:.9}
 .btn.alt{background:var(--soft);color:var(--ink)}
+.ptxt{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .muted{color:var(--mute);font-size:.86em}
 .en{direction:ltr;unicode-bidi:isolate}
 .demo{display:inline-block;font-size:.72em;line-height:1.6;background:var(--hl);color:var(--hlink);border-radius:8px;padding:2px 10px;margin-inline-start:6px}
@@ -416,6 +417,10 @@ const IC=d=>'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-w
 ICONS.mrcp=IC('<path d="M18 8v18a14 14 0 0 0 28 0V8"/><path d="M14 8h8M42 8h8"/><path d="M32 40v6a10 10 0 0 0 20 0v-6"/><circle cx="52" cy="34" r="5"/>');
 ICONS.fin=FIN.icon;
 ICONS.maqam=IC('<path d="M6 32h4M54 32h4M14 26v12M22 18v28M30 10v44M38 20v24M46 26v12"/>');
+ICONS.pill=IC('<rect x="6" y="22" width="52" height="20" rx="10" transform="rotate(-45 32 32)"/><path d="M25 25l14 14"/>');
+ICONS.mega=IC('<path d="M10 26v12h10l24 12V14L20 26z"/><path d="M20 38l4 16h8l-4-13"/><path d="M52 24a11 11 0 0 1 0 16"/>');
+ICONS.family=IC('<circle cx="18" cy="16" r="7"/><circle cx="46" cy="16" r="7"/><circle cx="32" cy="34" r="5"/><path d="M6 54V40a12 12 0 0 1 16-11M58 54V40a12 12 0 0 0-16-11M22 54v-4a10 10 0 0 1 20 0v4"/>');
+ICONS.play=IC('<rect x="14" y="6" width="36" height="52" rx="7"/><path d="M27 23v18l14-9z"/>');
 ICONS.trainer=IC('<circle cx="22" cy="18" r="8"/><path d="M8 54V44a14 14 0 0 1 28 0v10"/><circle cx="46" cy="26" r="6"/><path d="M42 38a10 10 0 0 1 14 9v7"/>');
 ICONS.book=IC('<path d="M10 12h16a6 6 0 0 1 6 6v34a5 5 0 0 0-5-5H10z"/><path d="M54 12H38a6 6 0 0 0-6 6v34a5 5 0 0 1 5-5h17z"/><path d="M38 22h10M38 30h10"/>');
 ICONS.ecg=IC('<rect x="6" y="12" width="52" height="40" rx="6"/><path d="M10 34h10l4-10 6 20 5-14 3 4h16"/>');
@@ -550,6 +555,8 @@ let SEC=null;try{SEC=localStorage.getItem('notes-sec')}catch(e){}
 const TREE=()=>IDX.tree||SECS().map(s=>({id:s.id,ar:s.ar,en:s.en,icon:s.icon,kids:(s.chapters||[]).map(c=>{const ch=IDX.chapters.find(x=>x.id===c)||{};return{id:'c'+c,ar:ch.ar,en:ch.en,icon:ch.icon,src:{ch:c}}})}));
 let NODES={},PAR={};
 function indexTree(){NODES={};PAR={};const w=(a,p)=>a.forEach(n=>{NODES[n.id]=n;PAR[n.id]=p;if(n.kids)w(n.kids,n.id)});w(TREE(),null)}
+/* a top node marked "lib" in index.json holds his published posts, not lessons: no quiz tabs, not counted in study progress */
+const inLib=id=>{const p=pathTo(id)[0];return!!(p&&p.lib)};
 const nodeTopics=n=>n.src&&CH[n.src.ch]?CH[n.src.ch].topics.filter(tp=>!n.src.grp||tp.grp===n.src.grp):[];
 function nodeOfTopic(c,tpid){const tp=topic(c,tpid);for(const id in NODES){const n=NODES[id];if(n.src&&n.src.ch===c&&(!n.src.grp||(tp&&tp.grp===n.src.grp)))return id}return null}
 const pathTo=id=>{const a=[];while(id&&NODES[id]){a.unshift(NODES[id]);id=PAR[id]}return a};
@@ -558,8 +565,8 @@ const crumbOf=(c,tpid)=>{const id=nodeOfTopic(c,tpid);return id?crumbIn(id):`<a 
 const cnt=(k,a,b,m)=>k===1?t(a):k===2?t(b):NUM(k)+' '+t(LANG==='ar'&&k>10?m+'1':m);
 function nodeStats(n){let tot=0,done=0,tc=0,rd=0;const go=x=>{for(const tp of nodeTopics(x)){tc++;if(S.read[x.src.ch+'/'+tp.id])rd++;for(const id of topicQs(tp)){tot++;if(S.answers[id])done++}}(x.kids||[]).forEach(go)};go(n);return{tot,done,tc,rd}}
 const nrow=(i,href,icon,title,sub,extra,cls)=>`<a class="nrow ${cls||''}" href="${href}"><span class="nn">${NUM(i)}</span>${icon?`<span class="ni">${icon}</span>`:''}<span class="nt"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="nc">${CHEV}</span></a>`;
-function nodeList(list){list=list.filter(n=>n.app!=='fin');return`<div class="nlist">${list.map((n,i)=>{if(/^https:\/\//.test(n.url||''))return nrow(i+1,esc(n.url)+'" target="_blank" rel="noopener',ICONS[n.icon]||'',esc(nm(n)),esc(L(n,'sub')||''));const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):n.href?esc(L(n,'sub')):t('soonN')))+(st.tc?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
-  return nrow(i+1,n.href||'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.tc?pbar(progOf(allOf(n))):'',!k&&!st.tc&&!n.href?'soon':'')}).join('')}</div>`}
+function nodeList(list){list=list.filter(n=>n.app!=='fin');return`<div class="nlist">${list.map((n,i)=>{const lb=inLib(n.id);if(/^https:\/\//.test(n.url||''))return nrow(i+1,esc(n.url)+'" target="_blank" rel="noopener',ICONS[n.icon]||'',esc(nm(n)),esc(L(n,'sub')||''));const st=nodeStats(n),k=(n.kids||[]).length,sub=(k?cnt(k,'oneSec','twoSec','secs'):(st.tc?cnt(st.tc,'oneTp','twoTp','tps'):n.href?esc(L(n,'sub')):t('soonN')))+(st.tc&&!lb?` · ${t('readN')} ${NUM(st.rd)} ${t('of2')} ${NUM(st.tc)}`:'');
+  return nrow(i+1,n.href||'#n-'+n.id,ICONS[n.icon]||'',md(nm(n))+(LANG==='ar'&&n.en&&!n.ar.includes(n.en)?` <span class="nen en" dir="ltr">${esc(n.en)}</span>`:''),sub,st.tc&&!lb?pbar(progOf(allOf(n))):'',!k&&!st.tc&&!n.href?'soon':'')}).join('')}</div>`}
 /* big icon tiles, for a node with "grid": true in index.json */
 function nodeGrid(list){return`<div class="ngrid">${list.map(n=>{const st=nodeStats(n),e=!(n.kids||[]).length&&!st.tc;
   return`<a class="ntile ${e?'soon':''}" href="#n-${n.id}"><span class="nti">${ICONS[n.icon]||''}</span><b>${md(nm(n))}</b><small>${st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')}</small>${st.tc?pbar(progOf(allOf(n))):''}</a>`}).join('')}</div>`}
@@ -569,15 +576,15 @@ function nodeView(id){
   if(n.kids&&n.kids.length)body=n.grid?nodeGrid(n.kids):nodeList(n.kids);
   else if(!tps.length)body=`<div class="empty">${ICONS[n.icon]||''}<p>${t('emptyP')}</p></div>`;
   else{const c=n.src.ch,gs=(CH[c].groups||[]).filter(g=>!n.src.grp&&tps.some(tp=>tp.grp===g.id));let i=0;
-    const one=tp=>{const ids=topicQs(tp),d=ids.filter(x=>S.answers[x]).length,o=ids.filter(x=>S.answers[x]&&S.answers[x].ok).length,rd=S.read[c+'/'+tp.id];i++;
+    const one=tp=>{if(CH[c].lib)return nrow(++i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),esc(tp.sub||''),'','');const ids=topicQs(tp),d=ids.filter(x=>S.answers[x]).length,o=ids.filter(x=>S.answers[x]&&S.answers[x].ok).length,rd=S.read[c+'/'+tp.id];i++;
       return nrow(i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),'',`<span class="nchips">${tp.pending?`<span class="chip">${t('pending')}</span>`:`<span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d&&d===ids.length?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>`}${tp.stars?`<span class="stars">${'★'.repeat(tp.stars)}</span>`:''}</span>${tp.pending?'':pbar(tpProg(c,tp).p)}`,tp.pending?'soon':(rd?'rd':''))};
     body=(gs.length>1?gs.map(g=>`<h3 class="grp">${md(nm(g))}</h3><div class="nlist">${tps.filter(tp=>tp.grp===g.id).map(one).join('')}</div>`).join(''):`<div class="nlist">${tps.map(one).join('')}</div>`)}
-  V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+(l=>l.length?nodeProgCard(l):'')(allOf(n))+body;
+  V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+(l=>l.length&&!inLib(id)?nodeProgCard(l):'')(allOf(n))+body;
   scrollTo(0,0);
 }
 /* views */
 function home(){
-  const l=allOf(TREE()),r0=contOf(l),mq=S.mq&&/^mq/.test(S.mq.h||'')?`<a class="cont" href="#${esc(S.mq.h)}"><span class="ci">${CHEV}</span><span class="ct"><b>${t('contHere')}: ${t('maqam')}</b><small>${esc(S.mq.n)}</small></span></a>`:'';
+  const l=allOf(TREE().filter(n=>!n.lib)),r0=contOf(l),mq=S.mq&&/^mq/.test(S.mq.h||'')?`<a class="cont" href="#${esc(S.mq.h)}"><span class="ci">${CHEV}</span><span class="ct"><b>${t('contHere')}: ${t('maqam')}</b><small>${esc(S.mq.n)}</small></span></a>`:'';
   const c0=nodeProgCard(l,'home'),cont=`<a class="sbar" href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>${t('searchP')}</span></a>`+(mq&&S.mq.t>((r0&&r0.t)||0)?mq+c0:c0+mq);
   V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${DAY.card()}${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
   scrollTo(0,0);
@@ -623,6 +630,8 @@ function block(b){
   if(b.t==='traps')return`<div class="traps"><span class="lb2">${t('traps')}</span><ul>${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`;
   if(b.t==='svg')return`<figure style="margin:8px 0">${b.svg}${b.cap?`<figcaption class="figc">${md(L(b,'cap'))}</figcaption>`:''}</figure>`;
   if(b.t==='links')return`<div><p class="muted" style="margin:10px 0 0">${b.title?esc(L(b,'title')):t('photos')}</p>${b.items.map(x=>/^https:\/\//.test(x.url)?`<a class="lnk" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(L(x,'label'))}</a>`:'').join('')}</div>`;
+  if(b.t==='post')return`<div class="ptxt" dir="auto">${esc(b.x)}</div><button class="btn alt pcopy" type="button">${LANG==='en'?'Copy text':'انسخ النص'}</button>`;
+  if(b.t==='go')return/^[a-z]+-[a-z0-9-]+$/.test(b.to)?`<p style="margin:12px 0"><a class="btn alt" href="#${b.to}"><span>${md(L(b,'x'))}</span></a></p>`:'';
   if(b.t==='ul')return`<ul class="pts">${L(b,'items').map(x=>`<li>${md(x)}</li>`).join('')}</ul>`;
   if(b.t==='btn')return/^(https:\/\/|[a-z0-9\-\/]+\.html)/.test(b.url)?`<p style="margin:12px 0"><a class="btn alt" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${md(L(b,'x'))}${b.sub?`<small>${md(L(b,'sub'))}</small>`:''}</span></a></p>`:'';
   if(b.t==='det')return`<details class="det"><summary>${md(L(b,'x'))}</summary><div dir="${b.dir||'auto'}" lang="${b.lang||'ar'}">${L(b,'items').map(y=>`<p>${esc(y)}</p>`).join('')}</div></details>`;
@@ -630,6 +639,7 @@ function block(b){
   if(b.t==='img')return`<figure><img src="${esc(b.src)}" alt="${esc(L(b,'cap')||'')}" style="max-width:100%;border-radius:12px"><figcaption class="muted">${md(L(b,'cap')||'')}</figcaption></figure>`;
   return'';
 }
+document.addEventListener('click',async e=>{const b=e.target.closest('.pcopy');if(!b)return;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);toast(LANG==='en'?'Copied':'اتنسخ')}catch(x){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const g=getSelection();g.removeAllRanges();g.addRange(r)}});
 /* filter kinds for the explanation blocks */
 const KIND=b=>b.t==='note'?({star:'star',trap:'trap',warn:'trap',new:'new'}[b.k]||''):b.t==='traps'?'trap':b.t==='table'?'tbl':(b.t==='svg'||b.t==='img')?'fig':'';
 const bk=(b,i)=>`<div class="bk" data-i="${i}"${KIND(b)?` data-k="${KIND(b)}"`:''}${b.t==='h'?' data-h="1"':''}>${block(b)}</div>`;
@@ -640,6 +650,7 @@ function topicView(c,tpid,tab){
   const ids=topicQs(tp);
   const head=`<div class="crumb">${crumbOf(c,tpid)}</div>
   <div class="thead"><h1>${md(nm(tp))}</h1>${nm2(tp)?`<div class="sub en">${esc(nm2(tp))}</div>`:''}<span class="stars">${'★'.repeat(tp.stars||0)}</span>${tp.demo?`<span class="demo">${t('demoLong')}</span>`:''}</div>`;
+  if(ch.lib){JUMP=null;V.innerHTML=head+(tp.sub?`<p class="muted" style="margin:0 2px 10px">${esc(tp.sub)}</p>`:'')+`<article class="card">${tp.card.map(block).join('')}</article>`;scrollTo(0,0);return}
   const info=tp.info?`<div class="card" style="padding:10px 18px"><h3 style="margin:8px 0 4px">${t('bySrc')}</h3>${Object.entries(tp.info.by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${esc(k)}: ${NUM(v)}</span>`).join('')}<p class="muted" style="margin:6px 0 0">${NUM(tp.info.total)} ${t('qTotal')} · ${t('part2')}: ${NUM(tp.info.part2)}</p></div>`:'';
   if(tp.pending){V.innerHTML=head+`<div class="card"><p>${t('pendingP')}</p></div>`+info;scrollTo(0,0);return}
   const tl=(S.tpLast||{})[c+'/'+tpid];

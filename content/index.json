@@ -18,7 +18,8 @@
         "cardio",
         "echo",
         "tte",
-        "ecg"
+        "ecg",
+        "drugs"
       ]
     }
   ],
@@ -57,6 +58,20 @@
       "en": "ECG",
       "ar": "رسم القلب (ECG)",
       "icon": "ecg"
+    },
+    {
+      "id": "drugs",
+      "file": "content/drugs.json",
+      "en": "My files: drugs and emergencies",
+      "ar": "ملفاتي: الأدوية والطوارئ",
+      "icon": "pill"
+    },
+    {
+      "id": "social",
+      "file": "content/social.json",
+      "en": "Heartfelt Care library",
+      "ar": "مكتبة اهتمام من القلب",
+      "icon": "mega"
     }
   ],
   "tree": [
@@ -137,6 +152,34 @@
               "src": {
                 "ch": "cardio",
                 "grp": "pulm"
+              }
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "ar": "ملفاتي: الأدوية والطوارئ",
+          "en": "My files",
+          "icon": "pill",
+          "kids": [
+            {
+              "id": "files-meds",
+              "ar": "الأدوية: أسبرين ووارفارين",
+              "en": "Drugs",
+              "icon": "pill",
+              "src": {
+                "ch": "drugs",
+                "grp": "meds"
+              }
+            },
+            {
+              "id": "files-emerg",
+              "ar": "الطوارئ والعناية",
+              "en": "Emergency",
+              "icon": "lungs",
+              "src": {
+                "ch": "drugs",
+                "grp": "emerg"
               }
             }
           ]
@@ -515,6 +558,91 @@
           "en": "Cath lab",
           "icon": "cath",
           "kids": []
+        }
+      ]
+    },
+    {
+      "id": "lib",
+      "lib": true,
+      "ar": "مكتبة اهتمام من القلب: الدعاية والسوشيال",
+      "en": "Content library",
+      "icon": "mega",
+      "kids": [
+        {
+          "id": "lib-c",
+          "ar": "للمجتمع",
+          "en": "Community",
+          "icon": "family",
+          "kids": [
+            {
+              "id": "lib-c1",
+              "ar": "صحة القلب",
+              "en": "Heart health",
+              "icon": "heart",
+              "src": {
+                "ch": "social",
+                "grp": "c-heart"
+              }
+            },
+            {
+              "id": "lib-c2",
+              "ar": "عادات وحياة يومية",
+              "en": "Lifestyle",
+              "icon": "family",
+              "src": {
+                "ch": "social",
+                "grp": "c-life"
+              }
+            },
+            {
+              "id": "lib-c3",
+              "ar": "مناسبات وأدعية وخواطر",
+              "en": "Occasions and prayers",
+              "icon": "book",
+              "src": {
+                "ch": "social",
+                "grp": "c-dua"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lib-m",
+          "ar": "للفريق الطبي",
+          "en": "Medical team",
+          "icon": "mrcp",
+          "kids": [
+            {
+              "id": "lib-m1",
+              "ar": "بوستات وأدلة",
+              "en": "Posts and guides",
+              "icon": "book",
+              "src": {
+                "ch": "social",
+                "grp": "m-post"
+              }
+            },
+            {
+              "id": "lib-m2",
+              "ar": "فيديوهات وسكريبتات",
+              "en": "Videos and scripts",
+              "icon": "play",
+              "src": {
+                "ch": "social",
+                "grp": "m-vid"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lib-b",
+          "ar": "الهوية البصرية",
+          "en": "Visual identity",
+          "icon": "mega",
+          "src": {
+            "ch": "social",
+            "grp": "brand"
+          }
         }
       ]
     },

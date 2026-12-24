@@ -19,5 +19,9 @@ The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ig
 | ECG of the day and reminders | `daily.js`, end of `sw.js` |
 | ترتيباتي (private, encrypted on the device) | `tartib.*`, `finance.js` |
 | Maqamat | `maqamat.*` |
+| ملفاتي: aspirin, warfarin, euglycemic DKA, ABG | `content/drugs.json`, images in `social/` |
+| مكتبة اهتمام من القلب: published posts, scripts, designs | `content/social.json`, `social/` |
 
 Reminders: `daily.js` stores settings and dates in the cache `ewz-day`. `sw.js` must never delete that cache or `mq-inbox`.
+
+Library: a top node with `"lib": true` in `content/index.json`, and a chapter with `"lib": true`, show posts without quizzes or study progress. Its topics keep `"sets": []`. Block types used there: `post` (text with a copy button) and `go` (link to another topic, `to: "tp-drugs-aspirin"`). Add only posts that are already published, or his own text with no names in it.

@@ -1,0 +1,2063 @@
+{
+ "id": "drugs",
+ "en": "My files: drugs and emergencies",
+ "ar": "ملفاتي: الأدوية والطوارئ",
+ "groups": [
+  {
+   "id": "meds",
+   "ar": "الأدوية",
+   "en": "Drugs"
+  },
+  {
+   "id": "emerg",
+   "ar": "الطوارئ والعناية",
+   "en": "Emergency and critical care"
+  }
+ ],
+ "topics": [
+  {
+   "id": "aspirin",
+   "grp": "meds",
+   "en": "Aspirin in acute chest pain",
+   "ar": "الأسبرين في ألم الصدر الحاد",
+   "stars": 3,
+   "cats": [
+    [
+     "fig",
+     "الدليل بالصور",
+     "The guide"
+    ],
+    [
+     "when",
+     "إمتى نديه وليه",
+     "When and why"
+    ],
+    [
+     "chk",
+     "تقييم الدقيقة الواحدة",
+     "The 1-minute check"
+    ],
+    [
+     "path",
+     "المسار حسب الاحتمال",
+     "Pathway"
+    ],
+    [
+     "p2y",
+     "الـ P2Y12: ماتستعجلش",
+     "P2Y12"
+    ],
+    [
+     "talk",
+     "كلّم المريض",
+     "Talk to the patient"
+    ],
+    [
+     "prev",
+     "الأسبرين للوقاية",
+     "Primary prevention"
+    ],
+    [
+     "traps",
+     "فخاخ",
+     "Traps"
+    ],
+    [
+     "srcs",
+     "المصادر",
+     "Sources"
+    ]
+   ],
+   "quick": [
+    {
+     "t": "idea",
+     "x": "الأسبرين البدري في الـ **ACS** بينقذ حياة، وكل الجايدلاينز متفقة. بس الكلمة المفتاح هي **Suspected ACS** مش Chest pain. يعني دقيقة تقييم الأول: الألم ممكن يكون قلبي؟ وفيه احتمال **dissection**؟ وفيه مانع؟"
+    },
+    {
+     "t": "table",
+     "head": [
+      "النقطة",
+      "اللي لازم تفتكره"
+     ],
+     "rows": [
+      [
+       "إمتى",
+       "اشتباه حقيقي في ACS، من غير ما تستنى troponin"
+      ],
+      [
+       "الجرعة",
+       "150–300 mg (ESC والسعودي) أو 162–325 mg (AHA)، **يتمضغ**"
+      ],
+      [
+       "الـ ECG",
+       "خلال **10 دقايق**، هدفه يمسك الـ STEMI"
+      ],
+      [
+       "ممنوع",
+       "احتمال dissection، نزيف نشط، حساسية حقيقية، صفايح واطية جدًا"
+      ],
+      [
+       "P2Y12",
+       "مش روتيني قبل التشخيص وخطة القسطرة"
+      ],
+      [
+       "التوثيق",
+       "اكتب ليه اشتبهت، والجرعة والوقت، وإنك شرحت للمريض"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "troponin سلبي بعد أسبرين اتدّى على اشتباه موثق **مش غلطة**. أغلب ألم الصدر أصلًا مش ACS."
+    }
+   ],
+   "card": [
+    {
+     "t": "idea",
+     "x": "الأسبرين البدري في الـ **ACS** بينقذ حياة، وكل الجايدلاينز متفقة. بس الكلمة المفتاح هي **Suspected ACS** مش Chest pain. يعني دقيقة تقييم الأول: الألم ممكن يكون قلبي؟ وفيه احتمال **dissection**؟ وفيه مانع؟"
+    },
+    {
+     "t": "h",
+     "x": "دليلك المنشور: 4 صفحات",
+     "cat": "fig"
+    },
+    {
+     "t": "p",
+     "x": "دوس على أي صفحة تكبر."
+    },
+    {
+     "t": "img",
+     "src": "social/aspirin-1.jpg",
+     "cap": "1: إيه اللي بنعمله صح، وتكلم المريض إزاي"
+    },
+    {
+     "t": "img",
+     "src": "social/aspirin-2.jpg",
+     "cap": "2: الأخطاء الشائعة والمسار الموحد"
+    },
+    {
+     "t": "img",
+     "src": "social/aspirin-3.jpg",
+     "cap": "3: تقييم الدقيقة الواحدة قبل الأسبرين"
+    },
+    {
+     "t": "img",
+     "src": "social/aspirin-4.jpg",
+     "cap": "4: الـ clopidogrel والـ ticagrelor، والرسايل الأساسية"
+    },
+    {
+     "t": "links",
+     "title": "الملف الأصلي",
+     "items": [
+      {
+       "url": "https://drive.google.com/file/d/1wpm-82n5_XacGgS-gzov3OnDGm4Pi4rS/view",
+       "label": "الـ PDF على Google Drive"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "ليه بدري؟",
+     "cat": "when"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "بيقلل الوفيات في الجلطة (من أيام **ISIS-2**)، وهو **Class I** في كل الجايدلاينز.",
+      "مش محتاج تستنى troponin ولا رأي القلب. الإسعاف نفسه بيديه قبل المستشفى.",
+      "الـ NSTE-ACS مابيتأكدش ولا بيتنفي في 10 دقايق، محتاج troponin متكرر (0/1h أو 0/2h). لو استنيت التأكيد هتأخر علاج مفيد."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "المرجع",
+      "الجرعة"
+     ],
+     "rows": [
+      [
+       "ESC 2023 والمسار السعودي",
+       "150–300 mg بالفم"
+      ],
+      [
+       "AHA/ACC",
+       "162–325 mg، يتمضغ، مش enteric-coated"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الـ ECG مش شرط عشان تدي الأسبرين. الشرط هو **الاشتباه الإكلينيكي** ومفيش مانع. الـ 10 دقايق بتاعة الـ ECG هدفها الـ **STEMI**."
+    },
+    {
+     "t": "h",
+     "x": "1) الألم ممكن يكون قلبي؟",
+     "cat": "chk"
+    },
+    {
+     "t": "table",
+     "head": [
+      "أقرب للقلب",
+      "أبعد عن القلب"
+     ],
+     "rows": [
+      [
+       "ضغط أو تقل",
+       "بيزيد مع النفس أو الحركة"
+      ],
+      [
+       "بيسمّع في الدراع أو الفك",
+       "بيوجع لما تدوس على الصدر"
+      ],
+      [
+       "مع المجهود",
+       "شكّة حادة في نقطة صغيرة"
+      ],
+      [
+       "عرق، نهجان، غثيان",
+       "بعد خبطة"
+      ],
+      [
+       "عوامل خطورة أو CAD معروف",
+       "سبب تاني واضح"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2) ممكن يكون aortic dissection؟",
+     "cat": "chk"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "ألم مفاجئ زي التقطيع، رايح للضهر",
+      "فرق نبض أو ضغط بين الدراعين",
+      "diastolic murmur جديد",
+      "علامات عصبية",
+      "ضغط واطي",
+      "Marfan أو مرض أورطي معروف"
+     ]
+    },
+    {
+     "t": "note",
+     "k": "see",
+     "x": "لو شكيت في dissection: **مفيش أسبرين ولا anticoagulant** لحد ما تنفيه بـ CT aorta. في دراسة، حوالي **1 من كل 4** حالات dissection أخدوا antithrombotic بالغلط في الطوارئ."
+    },
+    {
+     "t": "h",
+     "x": "3) فيه مانع؟",
+     "cat": "chk"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "حساسية أسبرين حقيقية",
+      "نزيف نشط أو نزيف كبير قريب",
+      "صفايح واطية جدًا أو مرض نزيف",
+      "أخد جرعة التحميل فعلًا في الإسعاف أو البيت؟ ماتكررهاش"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4) اكتبها في الملف",
+     "cat": "chk"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "ليه اشتبهت (الـ HEART score بيساعد)",
+      "راجعت الموانع",
+      "الجرعة والوقت، ووقت الـ ECG",
+      "المريض عرف ليه، وعرف النتيجة قبل ما يخرج"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "المسار الموحد",
+     "cat": "path"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الاحتمال",
+      "الأسبرين",
+      "بعد كده"
+     ],
+     "rows": [
+      [
+       "**STEMI**",
+       "✅ إدّي",
+       "مسار الـ reperfusion، وكلم القلب فورًا"
+      ],
+      [
+       "**NSTE-ACS محتمل**",
+       "✅ إدّي",
+       "hs-troponin متكرر، HEART أو GRACE، كلم القلب"
+      ],
+      [
+       "**Dissection محتمل**",
+       "❌ لأ",
+       "CT aorta عاجل، ظبط الضغط والنبض، كلم الجراحة بدري"
+      ],
+      [
+       "**خطورة قليلة أو سبب تاني**",
+       "❌ مش روتيني",
+       "عالج السبب، وأعد التقييم لو حاجة اتغيرت"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "الـ clopidogrel والـ ticagrelor",
+     "cat": "p2y"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الموقف",
+      "التصرف",
+      "الدرجة"
+     ],
+     "rows": [
+      [
+       "ألم صدر من غير تشخيص",
+       "ماتديش",
+       ""
+      ],
+      [
+       "NSTE-ACS وقسطرة خلال 24 ساعة",
+       "مش روتيني",
+       "III A (ESC)"
+      ],
+      [
+       "NSTE-ACS وقسطرة بعد 24 ساعة",
+       "يتفكر فيه مع القلب",
+       "IIb"
+      ],
+      [
+       "STEMI مع primary PCI",
+       "يتفكر فيه حسب بروتوكول القسطرة",
+       "IIb"
+      ],
+      [
+       "STEMI مع thrombolysis",
+       "**clopidogrel 300 mg** مع الأسبرين، و**75 mg** لو السن 75 أو أكتر",
+       "موصى بيه"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "**ليه نستنى؟** ناس هتحتاج CABG، وناس عندها dissection، وناس قلبها سليم. دول كلهم هياخدوا خطر نزيف من غير أي فايدة."
+    },
+    {
+     "t": "h",
+     "x": "جملتين يحافظوا على الثقة",
+     "cat": "talk"
+    },
+    {
+     "t": "table",
+     "head": [
+      "وقت ما تديه",
+      "قبل ما يخرج"
+     ],
+     "rows": [
+      [
+       "«ألمك ممكن يكون من القلب. الأسبرين بيحمي القلب، ومفعوله أحسن لو بدري.»",
+       "«التحاليل ماورّتش جلطة. الأسبرين كان خطوة أمان، وجرعة واحدة صعب جدًا تضرك.»"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "من غير شرح المريض بيقول: «ادّوني دوا من غير لازمة ومشّوني»، ونخسر ثقته في الفريق كله."
+    },
+    {
+     "t": "h",
+     "x": "واحد سليم بياخد أسبرين كل يوم؟",
+     "cat": "prev"
+    },
+    {
+     "t": "p",
+     "x": "ده موضوع تاني خالص. اللي **ماعندوش** جلطة ولا ذبحة ولا دعامة، الأسبرين اليومي مش روتيني ليه، لأن خطر النزيف (المعدة والمخ) ممكن ياكل الفايدة. القرار فردي مع الدكتور."
+    },
+    {
+     "t": "go",
+     "to": "tp-social-aspirin-prev",
+     "x": "بوست المجتمع: الأسبرين مش دايمًا حارس القلب"
+    },
+    {
+     "t": "go",
+     "to": "tp-social-aspirin-post",
+     "x": "البوست اللي نزل للفريق الطبي"
+    },
+    {
+     "t": "traps",
+     "items": [
+      "أسبرين لكل ألم صدر من غير تقييم: بيضيّع التشخيص الحقيقي زي PE أو pneumothorax.",
+      "إنك تنسى الـ dissection. ده أخطر فخ.",
+      "إنك تستنى الـ troponin عشان تدي الأسبرين: تأخير من غير داعي.",
+      "P2Y12 في الطوارئ قبل ما التشخيص يوضح: نزيف أكتر وتأجيل CABG."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "المراجع",
+     "cat": "srcs"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Byrne RA, et al. 2023 ESC Guidelines for ACS. Eur Heart J 2023",
+      "Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS Guideline. Circulation 2025",
+      "AHA ACLS ACS Algorithm 2025",
+      "Saudi Heart Association: National ACS Pathway",
+      "Gulati M, et al. 2021 Chest Pain Guideline. Circulation 2021",
+      "ISIS-2. Lancet 1988",
+      "Hansen MS, et al. Am J Cardiol 2007 (misdiagnosed dissection)"
+     ]
+    }
+   ],
+   "questions": {
+    "drugs-aspirin-1": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A 60-year-old man with diabetes has 40 minutes of [[pressure-like chest pain]] with sweating. The ECG is non-diagnostic and the first troponin is pending. There is no bleeding and pulses are equal. What is the best next step regarding aspirin?",
+     "opts": [
+      "Wait for the troponin result",
+      "Wait for cardiology review",
+      "Give chewed aspirin now",
+      "Give clopidogrel alone",
+      "Withhold aspirin because the ECG is normal"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "pressure-like chest pain",
+       "n": "شكل قلبي مع عرق وسكر."
+      }
+     ],
+     "why": "اشتباه حقيقي في ACS ومفيش مانع: الأسبرين يتدّى دلوقتي. مابيستناش troponin ولا القلب.",
+     "wrong": {
+      "0": "الانتظار بيأخر علاج بيقلل الوفيات.",
+      "1": "تقييم القلب مش شرط للأسبرين.",
+      "3": "الـ P2Y12 مش بديل ومش روتيني هنا.",
+      "4": "ECG عادي مابينفيش ACS."
+     },
+     "trap": "الاشتباه الموثق كفاية للأسبرين، مش محتاج troponin.",
+     "hot": 2
+    },
+    "drugs-aspirin-2": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A 55-year-old hypertensive man has [[sudden tearing chest pain]] radiating to the back. Blood pressure is 180/100 mmHg in the right arm and 140/80 mmHg in the left. What should be done first?",
+     "opts": [
+      "Aspirin 300 mg",
+      "Aspirin and ticagrelor",
+      "Unfractionated heparin",
+      "Urgent CT aorta, no antithrombotics",
+      "Exercise stress test"
+     ],
+     "a": 3,
+     "keys": [
+      {
+       "k": "sudden tearing chest pain",
+       "n": "وصف الـ dissection الكلاسيكي."
+      }
+     ],
+     "why": "ألم تقطيع مع فرق ضغط بين الدراعين يعني dissection لحد ما يثبت العكس. CT aorta الأول، ومفيش أي antithrombotic.",
+     "wrong": {
+      "0": "بيزود النزيف ويصعّب الجراحة.",
+      "1": "أسوأ من الأسبرين لوحده.",
+      "2": "الـ anticoagulant خطر جدًا هنا.",
+      "4": "ممنوع في حالة حادة."
+     },
+     "trap": "فرق ضغط بين الدراعين = CT aorta قبل أي أسبرين.",
+     "hot": 2
+    },
+    "drugs-aspirin-3": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient with NSTE-ACS is planned for coronary angiography [[within 24 hours]] and the coronary anatomy is unknown. What does ESC 2023 say about routine P2Y12 inhibitor pre-treatment?",
+     "opts": [
+      "Recommended for all (Class I)",
+      "Should be considered (Class IIa)",
+      "Not recommended (Class III)",
+      "Recommended only with ticagrelor",
+      "Recommended only if troponin is negative"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "within 24 hours",
+       "n": "early invasive، فمفيش داعي تستعجل."
+      }
+     ],
+     "why": "لو القسطرة قريبة والشرايين لسه ماتعرفتش، الـ pre-treatment الروتيني **Class III**: نزيف زيادة من غير فايدة، وممكن المريض يحتاج CABG.",
+     "wrong": {
+      "0": "العكس.",
+      "1": "العكس.",
+      "3": "المنع لكل الـ P2Y12.",
+      "4": "مالوش علاقة."
+     },
+     "trap": "قسطرة قريبة = استنى الـ P2Y12 لحد ما تشوف الشرايين.",
+     "hot": 2
+    },
+    "drugs-aspirin-4": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient with suspected ACS received aspirin in the ED. Serial troponins are negative and he is going home. Which statement is correct?",
+     "opts": [
+      "Giving aspirin was a medical error",
+      "The indication and the result should be explained to him and documented",
+      "He must continue aspirin for life",
+      "He needs platelet transfusion",
+      "He should have waited for cardiology"
+     ],
+     "a": 1,
+     "keys": [],
+     "why": "جرعة واحدة على اشتباه حقيقي قرار سليم حتى لو troponin سلبي. المهم تتوثق وتتشرح.",
+     "wrong": {
+      "0": "أغلب ألم الصدر مش ACS وده متوقع.",
+      "2": "مفيش داعي من غير مرض قلبي.",
+      "3": "مالهاش أي لازمة.",
+      "4": "الأسبرين مابيستناش القلب."
+     },
+     "trap": "وثّق السبب واشرح للمريض قبل ما يخرج.",
+     "hot": 1
+    }
+   },
+   "sets": [
+    {
+     "g": "Aspirin in acute chest pain",
+     "t": "أسئلة الأسبرين",
+     "ids": [
+      "drugs-aspirin-1",
+      "drugs-aspirin-2",
+      "drugs-aspirin-3",
+      "drugs-aspirin-4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warfarin",
+   "grp": "meds",
+   "en": "Warfarin interactions",
+   "ar": "تداخلات الوارفارين (Marevan)",
+   "stars": 3,
+   "cats": [
+    [
+     "fig",
+     "الخريطة بالصورة",
+     "The map"
+    ],
+    [
+     "why",
+     "الفكرة: ليه 3–5 أيام",
+     "The idea"
+    ],
+    [
+     "up",
+     "بيرفعوا الـ INR: نزيف",
+     "INR up"
+    ],
+    [
+     "down",
+     "بينزّلوا الـ INR: جلطة",
+     "INR down"
+    ],
+    [
+     "norm",
+     "نزيف والـ INR طبيعي",
+     "Bleeding, normal INR"
+    ],
+    [
+     "herb",
+     "الأعشاب",
+     "Herbs"
+    ],
+    [
+     "vitk",
+     "فيتامين K والأكل",
+     "Vitamin K"
+    ],
+    [
+     "cath",
+     "وارفارين وداخل قسطرة",
+     "Warfarin and cath"
+    ],
+    [
+     "traps",
+     "فخاخ",
+     "Traps"
+    ],
+    [
+     "srcs",
+     "المصادر",
+     "Sources"
+    ]
+   ],
+   "quick": [
+    {
+     "t": "idea",
+     "x": "أي حاجة **بدأت أو وقفت** (دوا، عشب، أكل) أو مرض مفاجئ عند مريض وارفارين = **INR بعد 3–5 أيام**. اسأل سؤال واحد: ده بيزق الـ INR **لفوق** (نزيف)، ولا **لتحت** (جلطة)، ولا بيعمل نزيف **والـ INR طبيعي**؟"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الاتجاه",
+      "الأشهر",
+      "الخطر"
+     ],
+     "rows": [
+      [
+       "🔴 INR لفوق",
+       "Flagyl، Septrin، Diflucan، Daktarin gel، Cordarone",
+       "نزيف"
+      ],
+      [
+       "🔵 INR لتحت",
+       "Rifadin، Tegretol، phenobarbital، Epanutin",
+       "جلطة"
+      ],
+      [
+       "🟣 INR طبيعي",
+       "Aspirin، Plavix، NSAIDs، SSRIs",
+       "نزيف مستخبي"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الملوخية والجرجير **مش ممنوعين**. المشكلة في التغيير المفاجئ في الكمية."
+    }
+   ],
+   "card": [
+    {
+     "t": "idea",
+     "x": "أي حاجة **بدأت أو وقفت** (دوا، عشب، أكل) أو مرض مفاجئ عند مريض وارفارين = **INR بعد 3–5 أيام**. اسأل سؤال واحد: ده بيزق الـ INR **لفوق** (نزيف)، ولا **لتحت** (جلطة)، ولا بيعمل نزيف **والـ INR طبيعي**؟"
+    },
+    {
+     "t": "h",
+     "x": "الخريطة كاملة في صفحة",
+     "cat": "fig"
+    },
+    {
+     "t": "img",
+     "src": "social/warfarin-map.jpg",
+     "cap": "Warfarin Interaction Map: أزرق بينزّل، أحمر بيرفع، بنفسجي نزيف والـ INR طبيعي. دوس تكبر."
+    },
+    {
+     "t": "links",
+     "title": "للطباعة بأعلى جودة",
+     "items": [
+      {
+       "url": "https://drive.google.com/file/d/1VL29jU9kKMuzqjgWYZbcjYPzDyiEby1C/view",
+       "label": "النسخة الأصلية Ultra HD على Google Drive"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "ليه مش نفس اليوم؟",
+     "cat": "why"
+    },
+    {
+     "t": "p",
+     "x": "الوارفارين مابيأثرش على الدم مباشرة. هو بيقلل **تصنيع** عوامل التجلط في الكبد، والعوامل القديمة بتاخد أيام عشان تخلص. فلو المريض بدأ Flagyl النهارده وعملت INR بكرة هيطلع طبيعي وتطمن غلط."
+    },
+    {
+     "t": "note",
+     "k": "see",
+     "x": "**الوقف** مهم زي البداية. مريض على Rifadin وعلّينا له الوارفارين، لما الـ Rifadin يقف الـ INR هيطلع جامد لو مانزلناش الجرعة."
+    },
+    {
+     "t": "p",
+     "x": "والمريض نفسه ممكن يكون هو السبب: سخونية، إسهال، أكل قليل، أو هبوط قلب بيرفعوا الـ INR من غير أي دوا جديد."
+    },
+    {
+     "t": "h",
+     "x": "تأثير قوي: تجنّب، أو قلل الوارفارين من 25 لـ 50%",
+     "cat": "up"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الدوا",
+      "الاسم التجاري",
+      "خلّي بالك"
+     ],
+     "rows": [
+      [
+       "**Metronidazole**",
+       "Flagyl",
+       "الفخ الكلاسيكي، الـ INR ممكن يتضاعف"
+      ],
+      [
+       "**Co-trimoxazole**",
+       "Septrin، Bactrim",
+       "اختار مضاد تاني لالتهاب البول"
+      ],
+      [
+       "**Fluconazole**",
+       "Diflucan",
+       "جرعة واحدة: فوّت جرعة وارفارين. كورس: قلل"
+      ],
+      [
+       "**Miconazole gel**",
+       "Daktarin",
+       "حتى جل الفم بيتمص"
+      ],
+      [
+       "**Amiodarone**",
+       "Cordarone",
+       "بيبني على 6–8 أسابيع وبيفضل شهور"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "تأثير متوسط: تابع الـ INR",
+     "cat": "up"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الدوا",
+      "الاسم التجاري",
+      "خلّي بالك"
+     ],
+     "rows": [
+      [
+       "Clarithromycin",
+       "Klacid",
+       "الـ azithromycin أأمن"
+      ],
+      [
+       "Ciprofloxacin، levofloxacin",
+       "Ciprobay، Tavanic",
+       "أكتر لو المريض سخن"
+      ],
+      [
+       "Paracetamol",
+       "Panadol، Adol",
+       "بس لو أكتر من 2 g في اليوم لأكتر من 3 أيام"
+      ],
+      [
+       "Tramadol",
+       "Tramal",
+       "أكتر في كبار السن"
+      ],
+      [
+       "Allopurinol",
+       "Zyloric",
+       "بعد البداية أو تغيير الجرعة"
+      ],
+      [
+       "Rosuvastatin",
+       "Crestor",
+       "الـ atorvastatin تقريبًا مابيأثرش"
+      ],
+      [
+       "Levothyroxine (زيادة الجرعة)",
+       "Eltroxin",
+       "عوامل التجلط بتتكسر أسرع"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "ممكن يحتاج جرعة وارفارين أعلى",
+     "cat": "down"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الدوا",
+      "الاسم التجاري",
+      "خلّي بالك"
+     ],
+     "rows": [
+      [
+       "**Rifampicin**",
+       "Rifadin، Rimactane",
+       "الأقوى: ممكن يحتاج 2–5 أضعاف الجرعة"
+      ],
+      [
+       "Carbamazepine",
+       "Tegretol",
+       "بيبني على أسبوع لأسبوعين"
+      ],
+      [
+       "Phenobarbital",
+       "Sominaletta، Luminal",
+       "افتكر تقلل الوارفارين لما يقف"
+      ],
+      [
+       "Phenytoin",
+       "Epanutin",
+       "بيرفع في الأول وبعدين ينزّل"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "التحليل بيطمنك والمريض بينزف",
+     "cat": "norm"
+    },
+    {
+     "t": "p",
+     "x": "دول مابيغيروش الـ INR. بيشتغلوا على **الصفايح** أو بيجرحوا **المعدة**. فـ INR طبيعي مش معناه أمان."
+    },
+    {
+     "t": "table",
+     "head": [
+      "الدوا",
+      "الاسم التجاري",
+      "التصرف"
+     ],
+     "rows": [
+      [
+       "Aspirin",
+       "Aspocid",
+       "بس بسبب واضح زي دعامة قريبة"
+      ],
+      [
+       "Clopidogrel",
+       "Plavix",
+       "أقصر مدة ممكنة، وضيف PPI"
+      ],
+      [
+       "NSAIDs",
+       "Brufen، Voltaren، Cataflam، وCelebrex كمان",
+       "تجنّب، وخد paracetamol بداله"
+      ],
+      [
+       "SSRIs",
+       "Cipralex، Lustral، Prozac",
+       "راقب نزيف المعدة"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "الأعشاب اللي مرضانا بياخدوها",
+     "cat": "herb"
+    },
+    {
+     "t": "table",
+     "head": [
+      "العشب",
+      "الاتجاه",
+      "قوة الدليل"
+     ],
+     "rows": [
+      [
+       "الجنسنج",
+       "🔵 لتحت",
+       "دراسة على متطوعين"
+      ],
+      [
+       "نبتة سانت جون",
+       "🔵 لتحت",
+       "بتنشط إنزيمات الكبد"
+      ],
+      [
+       "المُر",
+       "🔵 لتحت",
+       "تقرير حالة"
+      ],
+      [
+       "شاي أخضر بكثرة",
+       "🔵 لتحت",
+       "فيه vitamin K"
+      ],
+      [
+       "الحلبة",
+       "🔴 لفوق",
+       "فيها coumarins، تقارير حالات"
+      ],
+      [
+       "البابونج",
+       "🔴 لفوق",
+       "تقرير حالة، الـ INR وصل 7.9"
+      ],
+      [
+       "زيت حبة البركة",
+       "🔴 لفوق",
+       "ضعيف: معمل وحيوانات. المقصود الكبسولات مش التابل"
+      ],
+      [
+       "رمان وتوت بري وجريب فروت بكميات كبيرة",
+       "🔴 لفوق",
+       "تقارير حالات"
+      ],
+      [
+       "جنكة، كبسولات ثوم، زنجبيل، كركم، أوميجا 3 بجرعات عالية",
+       "🟣 نزيف",
+       "الـ INR طبيعي"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "see",
+     "x": "المريض نادرًا هيقولك من نفسه. **اسأل عن الأعشاب في كل زيارة.**"
+    },
+    {
+     "t": "h",
+     "x": "Vitamin K هو ترياق الوارفارين",
+     "cat": "vitk"
+    },
+    {
+     "t": "table",
+     "head": [
+      "اللي حصل",
+      "الـ INR",
+      "الخطر"
+     ],
+     "rows": [
+      [
+       "أكل ورقيات **أكتر بكتير** من عادته",
+       "بينزل",
+       "جلطة"
+      ],
+      [
+       "**بطّلها فجأة** (صيام، مرض، أكل مستشفى)",
+       "بيطلع",
+       "نزيف"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**القاعدة: كمية ثابتة، مش منع.** الغني بيه: ملوخية، سبانخ، بقدونس، جرجير، بروكلي، خس، كيوي، أفوكادو."
+    },
+    {
+     "t": "note",
+     "k": "see",
+     "x": "الرعاية المنزلية: التغذية الأنبوبية والفيتامينات فيها vitamin K. ثبّتها، واعمل INR لو بدأت أو اتغيرت أو وقفت."
+    },
+    {
+     "t": "h",
+     "x": "نوقفه ولا لأ؟",
+     "cat": "cath"
+    },
+    {
+     "t": "p",
+     "x": "سؤال زميل على البوست. في أغلب الحالات **مش لازم نوقفه**، خصوصًا من الـ radial."
+    },
+    {
+     "t": "table",
+     "head": [
+      "العامل",
+      "التصرف"
+     ],
+     "rows": [
+      [
+       "**Radial**",
+       "كمّل الوارفارين من غير توقف، واعمل INR يوم القسطرة، والمهم مايكونش فوق 3"
+      ],
+      [
+       "**Femoral**",
+       "غالبًا يقف 3–5 أيام لحد ما الـ INR ينزل (مراكز كتير تحت 1.8)"
+      ],
+      [
+       "السبب AF",
+       "لو وقف، غالبًا مش محتاج bridging"
+      ],
+      [
+       "صمام ميكانيكي أو جلطة حديثة",
+       "كمّل واعملها radial. لو لازم يقف يبقى bridging"
+      ],
+      [
+       "هيتعمل PCI",
+       "كمّل، ومعاه heparin إضافي لو الـ INR أقل من 2.5"
+      ],
+      [
+       "STEMI أو خطورة عالية",
+       "ماتستناش وماتعكسش، radial على طول"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "في دراسة Airaksinen: مضاعفات مكان الدخول كانت **9.1%** لما الـ INR فوق 3، مقابل **1.5%** في المدى العلاجي. يعني المشكلة في الـ INR العالي، مش في الوارفارين نفسه."
+    },
+    {
+     "t": "p",
+     "x": "البروتوكول بيختلف بين المراكز، فنسّق مع فريق القسطرة قبلها بأيام."
+    },
+    {
+     "t": "go",
+     "to": "tp-social-warfarin-post",
+     "x": "البوستات اللي نزلت عن الوارفارين"
+    },
+    {
+     "t": "traps",
+     "items": [
+      "INR في نفس يوم بداية المضاد الحيوي: هيطلع طبيعي ويطمنك غلط.",
+      "تنسى تقلل الوارفارين لما Rifadin أو Tegretol يقفوا.",
+      "INR طبيعي مع NSAID أو أسبرين: مش أمان.",
+      "تمنع الخضار خالص: الـ INR بيتلخبط أكتر."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "المراجع",
+     "cat": "srcs"
+    },
+    {
+     "t": "p",
+     "x": "القايمة مش شاملة. راجع interaction checker المستشفى."
+    },
+    {
+     "t": "links",
+     "title": "مصادر",
+     "items": [
+      {
+       "url": "https://health.ucsd.edu/for-health-care-professionals/anticoagulation-guidelines/warfarin/drug-interactions",
+       "label": "UCSD: Warfarin drug interactions"
+      },
+      {
+       "url": "https://www.cmaj.ca/content/174/9/1281",
+       "label": "CMAJ 2006: chamomile case"
+      },
+      {
+       "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/myrrh",
+       "label": "MSKCC: Myrrh"
+      },
+      {
+       "url": "https://eurointervention.pcronline.com/article/how-to-manage-antithrombotic-treatment-during-percutaneous-coronary-interventions-in-patients-receiving-long-term-oral-anticoagulation-to-bridge-or-not-to-bridge",
+       "label": "EuroIntervention: to bridge or not to bridge"
+      }
+     ]
+    }
+   ],
+   "questions": {
+    "drugs-warfarin-1": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient with stable INR 2.5 on warfarin is started on [[metronidazole]] and cannot use an alternative. What is the best plan?",
+     "opts": [
+      "No change, INR in 4 weeks",
+      "INR the next morning only",
+      "Reduce the warfarin dose and check INR in 3–5 days",
+      "Increase the warfarin dose",
+      "Give vitamin K prophylactically"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "metronidazole",
+       "n": "بيوقف CYP2C9 اللي بيكسر الـ S-warfarin."
+      }
+     ],
+     "why": "الـ metronidazole من أقوى اللي بيرفعوا الـ INR. قلل من 25 لـ 50% وأعد الـ INR بعد 3–5 أيام.",
+     "wrong": {
+      "0": "متأخر جدًا، المريض ممكن ينزف.",
+      "1": "هيطلع طبيعي لأن التأثير لسه ماظهرش.",
+      "3": "عكس المطلوب.",
+      "4": "هيلخبط الـ INR وممكن يعمل جلطة."
+     },
+     "trap": "Flagyl مع وارفارين: قلل وأعد بعد 3–5 أيام.",
+     "hot": 2
+    },
+    "drugs-warfarin-2": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient on warfarin has melaena. His [[INR is 2.4]]. Which recently added drug best explains the bleeding?",
+     "opts": [
+      "Rifampicin",
+      "Carbamazepine",
+      "Diclofenac",
+      "Atorvastatin",
+      "Azithromycin"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "INR is 2.4",
+       "n": "في المدى، يبقى المشكلة مش في الـ INR."
+      }
+     ],
+     "why": "INR في المدى ومع ذلك فيه نزيف: دور على حاجة بتشتغل على الصفايح أو المعدة، زي الـ NSAIDs.",
+     "wrong": {
+      "0": "بينزّل الـ INR.",
+      "1": "بينزّل الـ INR.",
+      "3": "تقريبًا مابيأثرش.",
+      "4": "تأثيره قليل، ولو أثّر هيرفع الـ INR."
+     },
+     "trap": "INR طبيعي مش معناه أمان مع NSAID.",
+     "hot": 2
+    },
+    "drugs-warfarin-3": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient needed a high warfarin dose while taking rifampicin. [[Rifampicin is now stopped]]. What is expected over the next weeks?",
+     "opts": [
+      "INR falls, increase warfarin",
+      "INR rises, reduce warfarin and monitor",
+      "No change",
+      "INR rises only if diet changes",
+      "Immediate INR rise the same day"
+     ],
+     "a": 1,
+     "keys": [],
+     "why": "التنشيط بتاع الإنزيمات بيروح تدريجي، فالوارفارين بيتكسر أبطأ والـ INR يطلع. لازم تقلل وتتابع.",
+     "wrong": {
+      "0": "العكس.",
+      "2": "غلطة خطيرة.",
+      "3": "الدوا لوحده كفاية.",
+      "4": "بياخد أيام لأسابيع."
+     },
+     "trap": "وقف الدوا زي بدايته: لازم INR.",
+     "hot": 1
+    },
+    "drugs-warfarin-4": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient with AF on warfarin needs elective [[transradial]] coronary angiography. INR today is 2.3. What is the most appropriate approach?",
+     "opts": [
+      "Stop warfarin 5 days and bridge with LMWH",
+      "Give vitamin K then proceed",
+      "Proceed on uninterrupted warfarin",
+      "Switch permanently to aspirin",
+      "Cancel the procedure"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "transradial",
+       "n": "مكان سهل الضغط عليه."
+      }
+     ],
+     "why": "Radial مع INR في المدى العلاجي: كمّل الوارفارين. والـ bridging في الـ AF بيزود نزيف من غير فايدة واضحة.",
+     "wrong": {
+      "0": "نزيف زيادة من غير فايدة.",
+      "1": "مفيش داعي، وبيلخبط الـ INR بعدها.",
+      "3": "الأسبرين مش بديل للحماية من السكتة.",
+      "4": "مفيش سبب."
+     },
+     "trap": "Radial وINR مش فوق 3: كمّل من غير توقف.",
+     "hot": 1
+    }
+   },
+   "sets": [
+    {
+     "g": "Warfarin interactions",
+     "t": "أسئلة الوارفارين",
+     "ids": [
+      "drugs-warfarin-1",
+      "drugs-warfarin-2",
+      "drugs-warfarin-3",
+      "drugs-warfarin-4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eudka",
+   "grp": "emerg",
+   "en": "Euglycemic DKA with SGLT2 inhibitors",
+   "ar": "الـ Euglycemic DKA مع الـ SGLT2i",
+   "stars": 3,
+   "cats": [
+    [
+     "case",
+     "الحالة",
+     "The case"
+    ],
+    [
+     "phys",
+     "ليه السكر طبيعي؟",
+     "Physiology"
+    ],
+    [
+     "dx",
+     "التشخيص",
+     "Diagnosis"
+    ],
+    [
+     "tx",
+     "العلاج",
+     "Treatment"
+    ],
+    [
+     "prev",
+     "الوقاية",
+     "Prevention"
+    ],
+    [
+     "traps",
+     "فخاخ",
+     "Traps"
+    ]
+   ],
+   "quick": [
+    {
+     "t": "idea",
+     "x": "مريض على **SGLT2 inhibitor** وتعبان أو مش بياكل، والسكر **168**. ماتستبعدش الـ DKA. اطلب **blood ketones** و**VBG** مهما كان السكر."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**التعريف:** DKA والسكر أقل من حوالي 250 mg/dL.",
+      "**السبب:** insulin قليل وglucagon عالي، فالجسم فاكر إنه صايم، والكلية بترمي السكر.",
+      "**العلاج:** وقف الدوا، محاليل، insulin ومعاه **dextrose من الأول**.",
+      "**قبل العمليات:** وقف 3 أيام (ertugliflozin 4 أيام).",
+      "مش معتمد في **Type 1**، وخلي بالك من الـ **LADA**."
+     ]
+    }
+   ],
+   "card": [
+    {
+     "t": "idea",
+     "x": "مريض على **SGLT2 inhibitor** وتعبان أو مش بياكل، والسكر **168**. ماتستبعدش الـ DKA. اطلب **blood ketones** و**VBG** مهما كان السكر."
+    },
+    {
+     "t": "h",
+     "x": "حالة تعليمية (الأرقام توضيحية)",
+     "cat": "case"
+    },
+    {
+     "t": "p",
+     "x": "راجل 54 سنة، heart failure والـ EF 30%، وعنده **Type 1 diabetes** على insulin. من 3 أسابيع اتضاف له **empagliflozin** عشان القلب. جه بينهج وبيرجّع وبطنه بتوجعه."
+    },
+    {
+     "t": "table",
+     "head": [
+      "القياس",
+      "النتيجة",
+      "معناها"
+     ],
+     "rows": [
+      [
+       "النبض والتنفس",
+       "118 و32",
+       "تعبان جدًا"
+      ],
+      [
+       "الضغط",
+       "95/60",
+       "جفاف"
+      ],
+      [
+       "الصدر والأكسجين",
+       "نضيف، 97% على هوا الأوضة",
+       "النهجان **مش** مية على الرئة"
+      ],
+      [
+       "السكر",
+       "**168**",
+       "الفخ"
+      ],
+      [
+       "pH وHCO3",
+       "7.08 و8",
+       "حماض شديد"
+      ],
+      [
+       "Anion gap",
+       "26",
+       "high AG"
+      ],
+      [
+       "Ketones",
+       "6.2",
+       "DKA"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "اتشخص decompensated HF واتداله **furosemide**، فالجفاف زاد وحالته ساءت. النهجان كان **Kussmaul breathing**: الجسم بيطرد الحمض."
+    },
+    {
+     "t": "h",
+     "x": "الجسم فاكر إنه صايم",
+     "cat": "phys"
+    },
+    {
+     "t": "steps",
+     "items": [
+      "الدوا بيرمي السكر في البول طول الوقت.",
+      "سكر الدم يقل، فالبنكرياس يقلل الـ **insulin** والـ **glucagon** يعلى.",
+      "الـ insulin هو **الفرامل** على تكسير الدهون. الفرامل اتشالت، فالدهون تتكسر وتروح للكبد.",
+      "الـ glucagon يفتح الباب في الكبد (CPT-1)، فالدهون تتحول لـ **ketones**، ودي أحماض.",
+      "أي سكر زيادة الكلية بترميه، فالرقم يفضل شكله طبيعي."
+     ]
+    },
+    {
+     "t": "note",
+     "k": "pic",
+     "x": "جهاز الإنذار اللي متعودين عليه في الـ DKA هو السكر العالي. هنا **الإنذار اتقفل** والحمض بيزيد في صمت."
+    },
+    {
+     "t": "p",
+     "x": "ومريض **Type 1** أصلًا ماعندوش احتياطي insulin، فالميزان بيتقلب عنده بسرعة. وفي الحالة دي كمان قلل الـ insulin بنفسه عشان مش بياكل."
+    },
+    {
+     "t": "h",
+     "x": "اطلب إيه؟",
+     "cat": "dx"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Blood ketones** (β-hydroxybutyrate).",
+      "**VBG** واحسب الـ **anion gap**.",
+      "شريط البول بيقيس الـ acetoacetate بس، فممكن يطلع قليل أو سلبي ويخدعك."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "تعمل إيه؟",
+     "cat": "tx"
+    },
+    {
+     "t": "steps",
+     "items": [
+      "وقف الـ SGLT2i.",
+      "محاليل، بحذر ومتابعة قريبة لو فيه heart failure.",
+      "Insulin infusion **ومعاه dextrose من الأول** لأن السكر أصلًا مش عالي. الهدف تقفل الـ ketones مش تنزل السكر.",
+      "راقب الـ **potassium** قبل ومع الـ insulin."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "مين معرض وإزاي نمنعها",
+     "cat": "prev"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الموقف",
+      "التصرف"
+     ],
+     "rows": [
+      [
+       "Type 1 diabetes",
+       "مش معتمد. خطر الـ DKA عالي"
+      ],
+      [
+       "LADA متشخص غلط على إنه Type 2",
+       "اشك فيه لو نحيف أو احتاج insulin بدري"
+      ],
+      [
+       "عملية كبيرة أو متوسطة",
+       "وقف 3 أيام قبلها (ertugliflozin 4 أيام)"
+      ],
+      [
+       "ترجيع، قلة أكل، صيام طويل",
+       "Sick day rules: يوقف الدوا مؤقتًا ويتصل بدكتوره"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "الـ SGLT2i لسه من أهم أعمدة علاج الـ heart failure. الرسالة مش «ماتكتبوش»، الرسالة «اعرف الفخ»."
+    },
+    {
+     "t": "go",
+     "to": "tp-social-dka-video",
+     "x": "سكريبت الفيديو والبوست اللي نزل"
+    },
+    {
+     "t": "traps",
+     "items": [
+      "سكر طبيعي فتستبعد الـ DKA.",
+      "نهجان عند مريض HF فتدي diuretic على طول، والصدر نضيف.",
+      "insulin من غير dextrose: hypoglycaemia والـ ketones لسه عالية.",
+      "شريط بول سلبي فتطمن."
+     ]
+    }
+   ],
+   "questions": {
+    "drugs-eudka-1": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient with HFrEF on [[empagliflozin]] has vomiting for 2 days and tachypnoea. Lungs are clear, SpO2 98%, glucose 160 mg/dL. Which test is most important now?",
+     "opts": [
+      "HbA1c",
+      "Blood ketones and venous blood gas",
+      "Chest CT",
+      "Urine culture",
+      "Repeat glucose in 6 hours"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "empagliflozin",
+       "n": "بيخبي السكر العالي."
+      }
+     ],
+     "why": "SGLT2i مع ترجيع ونهجان وصدر نضيف: euglycemic DKA لحد ما تنفيه بـ ketones وVBG.",
+     "wrong": {
+      "0": "مش هيفيد في الحالة الحادة.",
+      "2": "الصدر نضيف والأكسجين تمام.",
+      "3": "مش الأولوية.",
+      "4": "السكر هيفضل يخدعك."
+     },
+     "trap": "SGLT2i وتعبان = ketones وVBG مهما كان السكر.",
+     "hot": 2
+    },
+    "drugs-eudka-2": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "Euglycemic DKA is confirmed; glucose is [[170 mg/dL]]. Which fluid and insulin strategy is correct?",
+     "opts": [
+      "Withhold insulin until glucose exceeds 250 mg/dL",
+      "Insulin alone without dextrose",
+      "Insulin infusion with dextrose from the start",
+      "Dextrose alone",
+      "Oral hypoglycaemics"
+     ],
+     "a": 2,
+     "keys": [
+      {
+       "k": "170 mg/dL",
+       "n": "مش هيستحمل insulin لوحده."
+      }
+     ],
+     "why": "محتاج insulin عشان توقف الـ ketones، والسكر أصلًا مش عالي، فالـ dextrose معاه من الأول.",
+     "wrong": {
+      "0": "الحماض هيزيد.",
+      "1": "hypoglycaemia.",
+      "3": "مش هيوقف الـ ketogenesis كفاية.",
+      "4": "مالهاش دور."
+     },
+     "trap": "الهدف تقفل الـ ketones، فالـ dextrose من الأول.",
+     "hot": 2
+    },
+    "drugs-eudka-3": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A patient taking dapagliflozin is scheduled for major elective surgery. When should the drug be stopped?",
+     "opts": [
+      "On the morning of surgery",
+      "At least 3 days before",
+      "2 weeks before",
+      "It should never be stopped",
+      "Only if glucose is high"
+     ],
+     "a": 1,
+     "keys": [],
+     "why": "3 أيام على الأقل (ertugliflozin 4 أيام)، ويرجع لما ياكل ويشرب طبيعي.",
+     "wrong": {
+      "0": "متأخر، التأثير لسه موجود.",
+      "2": "أطول من اللازم.",
+      "3": "خطر DKA بعد العملية.",
+      "4": "السكر مش هو المقياس."
+     },
+     "trap": "SGLT2i قبل العملية: 3 أيام.",
+     "hot": 1
+    }
+   },
+   "sets": [
+    {
+     "g": "Euglycemic DKA with SGLT2 inhibitors",
+     "t": "أسئلة الـ euglycemic DKA",
+     "ids": [
+      "drugs-eudka-1",
+      "drugs-eudka-2",
+      "drugs-eudka-3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abg",
+   "grp": "emerg",
+   "en": "ABG in seven steps",
+   "ar": "قراءة الـ ABG في 7 خطوات",
+   "stars": 3,
+   "cats": [
+    [
+     "idea",
+     "الفكرة والأرقام",
+     "The idea"
+    ],
+    [
+     "ox",
+     "1: الأكسجين",
+     "Oxygenation"
+    ],
+    [
+     "prim",
+     "2 و3: الـ pH والسبب",
+     "pH and primary disorder"
+    ],
+    [
+     "comp",
+     "4: التعويض",
+     "Compensation"
+    ],
+    [
+     "ag",
+     "5 و6: الـ AG والـ delta",
+     "Anion gap and delta"
+    ],
+    [
+     "clin",
+     "7: اربطها بالمريض",
+     "Clinical context"
+    ],
+    [
+     "card",
+     "نقاط القلب",
+     "Cardiac pearls"
+    ],
+    [
+     "nurse",
+     "أخطاء العينة",
+     "Sampling errors"
+    ],
+    [
+     "cases",
+     "5 حالات محلولة",
+     "Solved cases"
+    ],
+    [
+     "traps",
+     "فخاخ",
+     "Traps"
+    ]
+   ],
+   "quick": [
+    {
+     "t": "idea",
+     "x": "الجسم ميزان بين **CO2** (حمض، بتتحكم فيه الرئة في دقايق) و**HCO3** (قاعدة، بتتحكم فيها الكلية في أيام). الـ pH هو نتيجة النسبة بينهم. احفظ نقطة النص: **7.40 و40 و24**."
+    },
+    {
+     "t": "steps",
+     "items": [
+      "**الأكسجين:** PaO2 وP/F ratio.",
+      "**pH:** أقل من 7.35 acidemia، أعلى من 7.45 alkalemia.",
+      "**السبب:** ROME. Respiratory opposite، Metabolic equal.",
+      "**التعويض:** المتوقع قصاد المقاس.",
+      "**Anion gap** لو metabolic acidosis.",
+      "**Delta ratio:** اضطراب مستخبي؟",
+      "**المريض:** ليه حصل؟"
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "المعادلة",
+      "الحساب"
+     ],
+     "rows": [
+      [
+       "Winter",
+       "1.5 × HCO3 + 8 ± 2"
+      ],
+      [
+       "Metabolic alkalosis",
+       "0.7 × HCO3 + 21 ± 2"
+      ],
+      [
+       "Anion gap",
+       "Na − (Cl + HCO3)، الطبيعي 12 ± 2"
+      ],
+      [
+       "Delta ratio",
+       "(AG − 12) ÷ (24 − HCO3)"
+      ]
+     ]
+    }
+   ],
+   "card": [
+    {
+     "t": "idea",
+     "x": "الجسم ميزان بين **CO2** (حمض، بتتحكم فيه الرئة في دقايق) و**HCO3** (قاعدة، بتتحكم فيها الكلية في أيام). الـ pH هو نتيجة النسبة بينهم. احفظ نقطة النص: **7.40 و40 و24**."
+    },
+    {
+     "t": "h",
+     "x": "القيم الطبيعية",
+     "cat": "idea"
+    },
+    {
+     "t": "table",
+     "head": [
+      "القيمة",
+      "الطبيعي",
+      "معناها"
+     ],
+     "rows": [
+      [
+       "pH",
+       "7.35–7.45",
+       "المحصلة"
+      ],
+      [
+       "PaCO2",
+       "35–45 mmHg",
+       "التنفس"
+      ],
+      [
+       "HCO3",
+       "22–26 mEq/L",
+       "الأيض"
+      ],
+      [
+       "PaO2",
+       "80–100 mmHg",
+       "الأكسجين"
+      ],
+      [
+       "Lactate",
+       "أقل من 2",
+       "التروية"
+      ],
+      [
+       "Anion gap",
+       "12 ± 2",
+       "أحماض مستخبية"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "star",
+     "x": "**ROME:** الـ **R**espiratory **O**pposite (الـ pH عكس الـ CO2)، والـ **M**etabolic **E**qual (الـ pH مع الـ HCO3)."
+    },
+    {
+     "t": "h",
+     "x": "ابدأ بالأخطر",
+     "cat": "ox"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "PaO2 أقل من **60** = hypoxemia مهمة.",
+      "**P/F ratio** = PaO2 ÷ FiO2. مثال: 90 على 0.6 = **150**، يعني مشكلة متوسطة مع إن الرقم شكله حلو.",
+      "200–300 خفيف، 100–200 متوسط، أقل من 100 شديد (تصنيف ARDS مع PEEP 5 على الأقل).",
+      "**A-a gradient** على هوا الأوضة: 150 − (PaCO2 ÷ 0.8) − PaO2. الطبيعي حوالي (العمر ÷ 4) + 4."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "الـ A-a",
+      "المشكلة"
+     ],
+     "rows": [
+      [
+       "طبيعي مع hypoxemia",
+       "Hypoventilation، الرئة سليمة"
+      ],
+      [
+       "عالي",
+       "PE، pulmonary edema، pneumonia"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "مين المسؤول؟",
+     "cat": "prim"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الـ pH",
+      "لو السبب CO2",
+      "لو السبب HCO3"
+     ],
+     "rows": [
+      [
+       "واطي",
+       "CO2 عالي: respiratory acidosis",
+       "HCO3 واطي: metabolic acidosis"
+      ],
+      [
+       "عالي",
+       "CO2 واطي: respiratory alkalosis",
+       "HCO3 عالي: metabolic alkalosis"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "لو الاتنين بيزقوا في نفس الاتجاه، ده **mixed** من الأول، زي الـ cardiac arrest."
+    },
+    {
+     "t": "note",
+     "k": "trap",
+     "x": "pH طبيعي **مش** معناه ABG طبيعي. ممكن اضطرابين لاغيين بعض، شوف الحالة 5."
+    },
+    {
+     "t": "h",
+     "x": "المتوقع قصاد المقاس",
+     "cat": "comp"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الاضطراب",
+      "المتوقع"
+     ],
+     "rows": [
+      [
+       "Metabolic acidosis",
+       "PaCO2 = 1.5 × HCO3 + 8 ± 2 (Winter)"
+      ],
+      [
+       "Metabolic alkalosis",
+       "PaCO2 = 0.7 × HCO3 + 21 ± 2"
+      ],
+      [
+       "Respiratory acidosis، لكل 10 زيادة",
+       "HCO3 يزيد **1** حاد، **3.5** مزمن"
+      ],
+      [
+       "Respiratory alkalosis، لكل 10 نقص",
+       "HCO3 يقل **2** حاد، **4–5** مزمن"
+      ]
+     ]
+    },
+    {
+     "t": "ul",
+     "items": [
+      "CO2 أعلى من Winter: فيه respiratory acidosis كمان، والمريض **تعب** ومحتاج دعم تنفسي.",
+      "CO2 أقل من Winter: فيه respiratory alkalosis كمان.",
+      "التعويض تقريبًا عمره ما بيرجع الـ pH طبيعي."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "الـ Anion gap",
+     "cat": "ag"
+    },
+    {
+     "t": "p",
+     "x": "**Na − (Cl + HCO3).** والألبومين الواطي بيخبي الـ gap: ضيف 2.5 لكل 1 g/dL نقص تحت 4."
+    },
+    {
+     "t": "table",
+     "head": [
+      "High AG",
+      "Normal AG"
+     ],
+     "rows": [
+      [
+       "Lactate، ketones، renal failure، aspirin، methanol، glycols (**GOLDMARK**)",
+       "إسهال، RTA، **saline كتير**، acetazolamide"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "الـ Delta ratio",
+     "cat": "ag"
+    },
+    {
+     "t": "table",
+     "head": [
+      "النسبة",
+      "معناها"
+     ],
+     "rows": [
+      [
+       "أقل من 1",
+       "فيه normal AG acidosis كمان"
+      ],
+      [
+       "1–2",
+       "high AG لوحدها"
+      ],
+      [
+       "أكبر من 2",
+       "فيه metabolic alkalosis مستخبية"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "طريقة أسهل: **HCO3 + (AG − 12)**. أكبر من 26 فيه alkalosis، وأقل من 22 فيه normal AG acidosis."
+    },
+    {
+     "t": "h",
+     "x": "الرقم بيقولك إيه، والمريض بيقولك ليه",
+     "cat": "clin"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Respiratory acidosis:** COPD، مهدئات، أمراض أعصاب وعضلات.",
+      "**Respiratory alkalosis:** PE، sepsis في أولها، ألم، حمل، ventilator عالي.",
+      "**Metabolic alkalosis:** ترجيع، diuretics، hypokalemia."
+     ]
+    },
+    {
+     "t": "note",
+     "k": "see",
+     "x": "مريض ربو في نوبة والـ CO2 بتاعه **طبيعي أو عالي** = خطر. المفروض يكون واطي، يعني هو تعب."
+    },
+    {
+     "t": "h",
+     "x": "اللي يهم دكتور القلب",
+     "cat": "card"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "**Cardiogenic shock:** الـ lactate مراية التروية، وتابع نزوله.",
+      "**Pulmonary edema:** في الأول alkalosis. لما الـ CO2 يطلع يبقى تعب، فكر في NIV بدري.",
+      "**PE:** respiratory alkalosis مع A-a عالي وأشعة ممكن تبقى طبيعية.",
+      "**Diuretics عالية:** contraction alkalosis مع hypokalemia، يعني arrhythmia وdigoxin toxicity.",
+      "لما تصلح الـ acidosis الـ **potassium** بينزل، راقب الـ ECG."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "للتمريض: أغلب الغلط هنا",
+     "cat": "nurse"
+    },
+    {
+     "t": "table",
+     "head": [
+      "الغلطة",
+      "النتيجة الكدابة"
+     ],
+     "rows": [
+      [
+       "فقاعة هوا",
+       "PaO2 يقرب من 150 والـ CO2 ينزل"
+      ],
+      [
+       "تأخير أكتر من 15 دقيقة",
+       "PaO2 ينزل والـ CO2 يطلع"
+      ],
+      [
+       "Heparin زيادة",
+       "CO2 وHCO3 ينزلوا"
+      ],
+      [
+       "عينة وريد",
+       "PaO2 حوالي 40 وsaturation حوالي 70%"
+      ]
+     ]
+    },
+    {
+     "t": "ul",
+     "items": [
+      "اكتب الـ **FiO2** ونوع الجهاز على الطلب.",
+      "اضغط 5 دقايق على الأقل، وأكتر مع heparin أو بعد thrombolysis.",
+      "الـ **VBG** كويس للـ pH والمتابعة، بس **ماينفعش** للأكسجين."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1: Cardiogenic shock بعد STEMI",
+     "cat": "cases"
+    },
+    {
+     "t": "p",
+     "x": "pH 7.22، PaCO2 24، HCO3 10، Na 138، Cl 102."
+    },
+    {
+     "t": "p",
+     "x": "Winter = 23 فالتعويض مناسب. AG = **26**. Delta = 1. **الخلاصة:** high AG metabolic acidosis لوحدها، اطلب lactate."
+    },
+    {
+     "t": "h",
+     "x": "2: COPD نعسان",
+     "cat": "cases"
+    },
+    {
+     "t": "p",
+     "x": "pH 7.25، PaCO2 70، HCO3 30."
+    },
+    {
+     "t": "p",
+     "x": "لو حاد HCO3 يبقى 27، لو مزمن 34.5، والمقاس بينهم. **الخلاصة:** acute on chronic، فكر في NIV."
+    },
+    {
+     "t": "h",
+     "x": "3: HF على furosemide وبيرجع",
+     "cat": "cases"
+    },
+    {
+     "t": "p",
+     "x": "pH 7.52، PaCO2 48، HCO3 38."
+    },
+    {
+     "t": "p",
+     "x": "المتوقع 47.6، مناسب. **الخلاصة:** metabolic alkalosis، شوف الـ potassium والـ digoxin."
+    },
+    {
+     "t": "h",
+     "x": "4: نهجان مفاجئ بعد عملية",
+     "cat": "cases"
+    },
+    {
+     "t": "p",
+     "x": "pH 7.51، PaCO2 28، HCO3 22، PaO2 60 على هوا الأوضة."
+    },
+    {
+     "t": "p",
+     "x": "A-a = 115 − 60 = **55**، عالي جدًا. **الخلاصة:** acute respiratory alkalosis مع hypoxemia، PE لحد ما يثبت العكس."
+    },
+    {
+     "t": "h",
+     "x": "5: الفخ، سكري بيرجع من 3 أيام",
+     "cat": "cases"
+    },
+    {
+     "t": "p",
+     "x": "pH 7.40، PaCO2 40، HCO3 24، Na 140، Cl 90، سكر 450، ketones موجبة."
+    },
+    {
+     "t": "p",
+     "x": "كله شكله طبيعي، بس AG = **26**، وHCO3 المصحح = 38. **الخلاصة:** DKA مع metabolic alkalosis من الترجيع، لاغيين بعض."
+    },
+    {
+     "t": "go",
+     "to": "tp-drugs-eudka",
+     "x": "الـ euglycemic DKA بالتفصيل"
+    },
+    {
+     "t": "traps",
+     "items": [
+      "تقفل الورقة عشان الـ pH طبيعي من غير ما تحسب الـ AG.",
+      "تنسى الألبومين في مريض الـ ICU.",
+      "تحكم على الـ PaO2 من غير الـ FiO2.",
+      "مريض ربو والـ CO2 «طبيعي»: ده إنذار مش طمأنة."
+     ]
+    }
+   ],
+   "questions": {
+    "drugs-abg-1": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "ABG: pH 7.20, PaCO2 [[38 mmHg]], HCO3 14 mEq/L. Which statement is correct?",
+     "opts": [
+      "Fully compensated metabolic acidosis",
+      "Metabolic acidosis with additional respiratory acidosis",
+      "Pure respiratory acidosis",
+      "Metabolic alkalosis",
+      "Normal compensation"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "38 mmHg",
+       "n": "شكله طبيعي، بس المتوقع حوالي 29."
+      }
+     ],
+     "why": "Winter: 1.5×14 + 8 = 29 ± 2. المقاس 38 أعلى بكتير، يعني المريض مش قادر يعوض: respiratory acidosis كمان.",
+     "wrong": {
+      "0": "الـ pH واطي والـ CO2 مانزلش.",
+      "2": "الـ HCO3 الواطي هو الأساس.",
+      "3": "الـ pH واطي.",
+      "4": "المتوقع 27–31."
+     },
+     "trap": "CO2 «طبيعي» مع metabolic acidosis شديدة = المريض تعب.",
+     "hot": 2
+    },
+    "drugs-abg-2": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A diabetic with 3 days of vomiting has pH 7.40, PaCO2 40, HCO3 24, Na 140, Cl [[90]] mmol/L. What is the best interpretation?",
+     "opts": [
+      "Normal ABG",
+      "High AG metabolic acidosis with metabolic alkalosis",
+      "Respiratory alkalosis",
+      "Normal AG acidosis",
+      "Chronic respiratory acidosis"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "90",
+       "n": "chloride واطي من الترجيع."
+      }
+     ],
+     "why": "AG = 140 − 114 = 26. حمض عالي مع alkalosis من الترجيع لاغيين بعض.",
+     "wrong": {
+      "0": "الـ AG بيكشفها.",
+      "2": "الـ CO2 طبيعي.",
+      "3": "الـ AG عالي مش طبيعي.",
+      "4": "الـ CO2 طبيعي."
+     },
+     "trap": "احسب الـ AG حتى لو الـ pH طبيعي.",
+     "hot": 2
+    },
+    "drugs-abg-3": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "PaO2 is 90 mmHg on [[FiO2 0.6]]. What is the P/F ratio and what does it mean?",
+     "opts": [
+      "54, severe",
+      "150, moderate impairment",
+      "150, normal",
+      "900, normal",
+      "90, mild"
+     ],
+     "a": 1,
+     "keys": [],
+     "why": "90 ÷ 0.6 = 150، يعني متوسط. الـ PaO2 لوحده كان هيخدعك.",
+     "wrong": {
+      "0": "ضرب مش قسمة.",
+      "2": "الطبيعي أكتر من 400.",
+      "3": "حساب غلط.",
+      "4": "لازم تقسم على الـ FiO2."
+     },
+     "trap": "PaO2 من غير FiO2 مالوش معنى.",
+     "hot": 1
+    },
+    "drugs-abg-4": {
+     "src": "ملفاتي · سؤال تدريب",
+     "src_en": "My files · practice question",
+     "stem": "A young woman with acute severe asthma is tachypnoeic. PaCO2 is [[42 mmHg]]. What does this suggest?",
+     "opts": [
+      "Reassuring normal value",
+      "Impending respiratory failure",
+      "Metabolic alkalosis",
+      "Sampling error only",
+      "Hyperventilation syndrome"
+     ],
+     "a": 1,
+     "keys": [
+      {
+       "k": "42 mmHg",
+       "n": "طبيعي كرقم، غلط في السياق."
+      }
+     ],
+     "why": "مع النهجان المفروض الـ CO2 يكون واطي. إنه «طبيعي» معناه إنها بتتعب.",
+     "wrong": {
+      "0": "دي أخطر غلطة.",
+      "2": "مفيش معلومات تدعمها.",
+      "3": "ماتفترضش ده في مريض تعبان.",
+      "4": "كان الـ CO2 هيبقى واطي."
+     },
+     "trap": "CO2 طبيعي في نوبة ربو شديدة = خطر.",
+     "hot": 2
+    }
+   },
+   "sets": [
+    {
+     "g": "ABG in seven steps",
+     "t": "أسئلة الـ ABG",
+     "ids": [
+      "drugs-abg-1",
+      "drugs-abg-2",
+      "drugs-abg-3",
+      "drugs-abg-4"
+     ]
+    }
+   ]
+  }
+ ]
+}
