@@ -351,6 +351,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 
 <link rel="stylesheet" href="maqamat.css?v=20261224102354">
 <script src="maqamat.js?v=20261224102354"></script>
+<link rel="stylesheet" href="marks.css?v=20261224125823">
 <link rel="stylesheet" href="lang.css?v=20261224020053">
 <script src="lang.js?v=20261224020053"></script>
 <script>
@@ -593,7 +594,7 @@ function nodeView(id){
 function home(){
   const l=allOf(TREE().filter(n=>!n.lib)),r0=contOf(l),mq=S.mq&&/^mq/.test(S.mq.h||'')?`<a class="cont" href="#${esc(S.mq.h)}"><span class="ci">${CHEV}</span><span class="ct"><b>${t('contHere')}: ${t('maqam')}</b><small>${esc(S.mq.n)}</small></span></a>`:'';
   const c0=nodeProgCard(l,'home'),cont=`<a class="sbar" href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>${t('searchP')}</span></a>`+(mq&&S.mq.t>((r0&&r0.t)||0)?mq+c0:c0+mq);
-  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${DAY.card()}${cont}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
+  V.innerHTML=`<section class="hero2"><h1>${t('heroT')}</h1><p>${t('heroP')}</p></section>${DAY.card()}${cont}${window.MK?MK.card():'<a class="cont mkhome" href="#my" hidden></a>'}<h2 class="sec2">${t('secHint')}</h2>${nodeList(TREE())}<p class="priv">${t('priv')}</p>`;
   scrollTo(0,0);
 }
 function homeOld(sid){
@@ -744,7 +745,7 @@ function qRender(){
   V.innerHTML=`<div class="crumb">${meta.crumb()}</div>
   <div class="qtop"><span class="qno">${t('q')} ${NUM(base+i+1)}</span><span class="qzb"><button id="qzm" aria-label="${LANG==='en'?'Smaller question text':'صغّر كلام السؤال'}">A−</button><button id="qzp" aria-label="${LANG==='en'?'Larger question text':'كبّر كلام السؤال'}">A+</button></span><span>${NUM(i+1)}${t('of')}${NUM(ids.length)}</span></div><div class="qchips">${dots}</div>${qlist}
   <div class="meta">${q.src?`<span class="bdg">${esc(L(q,'src'))}</span>`:''}${q.part?`<span class="bdg ${q.part===2?'p2':''}">${q.part===2?t('part2'):t('part1')}</span>`:''}${q.hot===2?`<span class="bdg hot">${t('hot2')}</span>`:q.hot===1?`<span class="bdg h1">${t('hot1')}</span>`:''}</div>
-  <div class="qzw">${q.fig?`<figure class="qfig">${q.fig}</figure>`:''}
+  <div class="qzw" data-q="${id}">${q.fig?`<figure class="qfig">${q.fig}</figure>`:''}
   <div class="stem" lang="en">${stem}</div>
   <div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="fb"></div></div>
@@ -871,6 +872,7 @@ function route(){
   else if(p[0]==='qz')quizSet(p[1],p.slice(2,-1).join('-'),+p[p.length-1]);
   else if(p[0]==='qq'){const c=p[1],tpid=p.slice(2,-1).join('-'),n=+p[p.length-1],tp=topic(c,tpid);if(!tp)return home();let k=n-1,s=1;for(const x of tp.sets){const L2=setIds(x).length;if(k<L2)break;k-=L2;s++}quizSet(c,tpid,s,k)}
   else if(h==='mistakes')mistakesView();
+  else if(h==='my')window.MK?MK.page():0;
   else if(h==='day')DAY.view();
   else if(h==='day-go')DAY.go();
   else if(p[0]==='mq'){MQ.show();if(p[1]==='u')setTimeout(()=>{const x=V.querySelector('h1');if(x&&location.hash.slice(1)===h){S.mq={h,n:x.textContent.slice(0,80),t:Date.now()};save()}},900)}
@@ -879,7 +881,7 @@ function route(){
   else if(p[0]==='mx')mistTopic(p[1],p.slice(2).join('-'));
   else home();
 }
-window.EWZ={esc,md,block,toast,ICONS};
+window.EWZ={esc,md,block,toast,ICONS,NUM,V,nm,setIds,CH:()=>CH,en:()=>LANG==='en'};{const x=document.createElement('script');x.src='marks.js?v=20261224125823';document.head.appendChild(x)}
 function fitT(){document.querySelectorAll('.tw:not([data-f])').forEach(w=>{if(!w.clientWidth)return;w.dataset.f=1;for(const k of ['t1','t2'])if(w.scrollWidth>w.clientWidth+1)w.classList.add(k);if(w.scrollWidth>w.clientWidth+1){const h=document.createElement('div');h.className='swh';h.textContent=LANG==='en'?'Swipe the table sideways':'اسحب الجدول بالجنب تشوف الباقي';w.before(h)}})}
 new MutationObserver(()=>requestAnimationFrame(fitT)).observe(V,{childList:true,subtree:true});addEventListener('toggle',()=>requestAnimationFrame(fitT),true);
 addEventListener('hashchange',()=>{depth++;PARTY.stop();$('#sheet').hidden=true;route()});
