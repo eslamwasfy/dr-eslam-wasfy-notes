@@ -74,6 +74,36 @@ async function hydrate(root){for(const h of root.querySelectorAll('[data-ref]'))
   for(const h of root.querySelectorAll('[data-now]')){const b=await blobOf(h.dataset.now);if(b)player(h,b)}}
 /* note + recording cards */
 const noteLi=n=>`<li class="mqn ${n.done?'done':''}"><div><b>${esc(n.text)}</b><small>${n.done?'اتصلحت يوم '+dshort(n.done):'الشيخ قالها '+times(n.hits.length)}</small>${n.audio?`<div class="nau"><button class="mqb" data-act="play" data-id="${n.id}">${I.play}اسمع تعليق الشيخ</button></div>`:''}</div><button class="mqb ${n.done?'':'ok'}" data-act="${n.done?'reopen':'fix'}" data-id="${n.id}">${n.done?'رجّعها':'✓ اتصلحت'}</button></li>`;
+/* pronunciation corrections: the word, what he said, what is right, and the sheikh's voice */
+const bare=t=>String(t).replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED﴿﴾]/g,'').replace(/[أإآٱ]/g,'ا').replace(/\s+/g,' ').trim();
+const words=f=>all('word',w=>!f||f(w)).sort((a,b)=>b.hits.length-a.hits.length||b.t-a.t);
+const wOpen=(mq,u)=>words(w=>!w.done&&(!u||!w.unit||(w.unit===u&&w.mq===mq)));
+const nword=n=>cn(n,'كلمة واحدة','كلمتين','كلمات','كلمة');
+const wCard=w=>{const u=w.unit&&unit(w.mq,w.unit);return`<article class="mqr mqword ${w.done?'done':''}" id="r-${w.id}"><b class="mqwd">${esc(w.word)}</b><small>${[u?u.ar:'في أي سورة',w.done?'اتقنتها يوم '+dshort(w.done):'اتصلحت لك '+times(w.hits.length)].map(esc).join(' · ')}</small>
+  ${w.bad?`<p class="wl bad"><span>كنت بتقولها</span>${esc(w.bad)}</p>`:''}<p class="wl good"><span>الصح</span>${esc(w.good)}</p>
+  ${w.audio?`<div class="mqp"><button class="mqb" data-act="play" data-id="${w.id}">${I.play}اسمع الشيخ</button></div>`:''}
+  <div class="mqa"><button class="mqb ${w.done?'':'ok'}" data-act="${w.done?'reopen':'fix'}" data-id="${w.id}">${w.done?'رجّعها للتدريب':'✓ اتقنتها'}</button>${w.done?'':`<button class="mqb" data-act="again" data-id="${w.id}">غلطت فيها تاني</button>`}<button class="mqb" data-act="word" data-id="${w.id}">عدّل</button><button class="mqb" data-act="del" data-id="${w.id}" aria-label="امسح الكلمة">${I.bin}</button></div></article>`};
+function vWords(){const o=words(w=>!w.done),d=words(w=>w.done);wrap([HOME],`<div class="thead"><h1>تصليحات النطق</h1><div class="sub">الكلمات اللي الشيخ صلّحها لك، والأكتر تكرارًا فوق</div></div>
+  <button class="btn" data-act="word">${I.plus}أضف كلمة</button>${o.length>1?`<button class="btn alt gap" data-act="drill">راجع ${nword(o.length)}</button>`:''}
+  ${o.map(wCard).join('')||`<div class="empty"><p>${d.length?'مفيش كلمات مفتوحة، ما شاء الله.':'أول ما الشيخ يصلّح لك كلمة، سجّلها هنا، وهتطلع لك قبل كل تسجيل.'}</p></div>`}
+  ${d.length?`<details class="det"><summary>كلمات اتقنتها (${N(d.length)})</summary>${d.map(wCard).join('')}</details>`:''}`)}
+function wordSheet(o){const w=o.w||{},mq=w.mq||o.mq||'bayati',cu=w.id?(w.unit||''):(o.unit||'');
+  const s=sheet(`<h2>${w.id?'عدّل الكلمة':'كلمة الشيخ صلّحها'}</h2><form class="mqform"><label>الكلمة<input name="word" required value="${esc(w.word||'')}" placeholder="اكتبها زي ما هي في المصحف"></label>
+  <label>كنت بتقولها إزاي؟<input name="bad" value="${esc(w.bad||'')}" placeholder="مثلًا: بفخّم الحرف"></label><label>الصح إيه؟<textarea name="good" rows="2" required placeholder="مثلًا: أرقّقه، وما أطوّلش المد">${esc(w.good||'')}</textarea></label>
+  <label>السورة<select name="unit"><option value="">في أي سورة</option>${C.maqamat.flatMap(m=>units(m.id).map(u=>`<option value="${m.id}|${u.id}" ${u.id===cu&&m.id===mq?'selected':''}>${esc(u.ar)} (${esc(m.ar)})</option>`)).join('')}</select></label>
+  <label>صوت الشيخ وهو بيصلّحها${w.audio?' (موجود، اختار ملف لو عايز تغيّره)':' (لو عندك)'}<input type="file" name="file" accept="audio/*,video/*,.m4a,.opus,.ogg,.mp3"></label><p class="ferr" role="alert"></p><button class="btn">احفظ</button><button type="button" class="btn alt gap x">إلغاء</button></form>`);
+  const f=s.querySelector('form'),g=n=>f.elements[n].value.trim();s.querySelector('.x').onclick=shut;
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.btn'),er=s.querySelector('.ferr');if(!g('word')||!g('good')){er.textContent='اكتب الكلمة والصح.';return}b.disabled=true;
+    try{const now=Date.now(),[m,u]=g('unit')?g('unit').split('|'):[mq,''],file=f.elements.file.files[0]||null;
+      const old=w.id?IT[w.id]:words(x=>bare(x.word)===bare(g('word'))&&(x.unit||'')===u)[0];
+      const n={...(old||{id:'w'+uid(),type:'word',t:now,hits:[]}),u:0,mq:m,unit:u,word:old&&!w.id&&bare(g('word'))===g('word')?old.word:g('word'),bad:g('bad')||(old&&!w.id?old.bad:''),good:g('good')};
+      if(!w.id){n.hits=[...n.hits,now];delete n.done}if(file)n.audio=1;await put(n,file);shut();toast(old&&!w.id?'الكلمة دي عندك، زوّدت عليها مرة':'اتحفظت');view()}
+    catch(x){console.error(x);b.disabled=false;er.textContent=x&&x.name==='QuotaExceededError'?'المساحة على الجهاز خلصت. خد نسخة احتياطية وامسح تسجيلات قديمة.':'ما اتحفظش. جرّب تاني.'}}}
+function drill(){const q=wOpen();let i=0;const step=async()=>{if(i>=q.length){shut();toast('خلصت المراجعة');view();return}const w=q[i],b=w.audio?await blobOf(w.id):null;
+    const s=sheet(`<h2>كلمة ${N(i+1)} من ${N(q.length)}</h2><p class="mqwd big">${esc(w.word)}</p><p class="muted">قولها بصوتك الأول، وبعدين شوف الصح.</p><div class="ans" hidden>${w.bad?`<p class="wl bad"><span>كنت بتقولها</span>${esc(w.bad)}</p>`:''}<p class="wl good"><span>الصح</span>${esc(w.good)}</p><div class="mqp au"></div></div><button class="btn sh">ورّيني الصح</button><div class="two" hidden><button class="btn yes">قلتها صح</button><button class="btn alt no">لسه</button></div><button class="btn alt gap x">كفاية كده</button>`);
+    const $s=c=>s.querySelector(c);$s('.x').onclick=()=>{shut();view()};$s('.sh').onclick=()=>{$s('.ans').hidden=false;$s('.two').hidden=false;$s('.sh').hidden=true;if(b)player($s('.au'),b)};
+    const nx=ok=>async()=>{const n={...IT[w.id],u:0,streak:ok?(w.streak||0)+1:0};if(n.streak>=3){n.done=Date.now();n.streak=0;toast('قلتها صح ٣ مراجعات، نقلتها لـ«اتقنتها»')}await put(n);i++;step()};$s('.yes').onclick=nx(1);$s('.no').onclick=nx(0)};step()}
+const warnW=(mq,u)=>{const o=wOpen(mq,u);return`<section class="mqw wds"><h2>كلمات خد بالك من نطقها</h2>${o.length?`<ul>${o.slice(0,4).map(w=>`<li class="mqn"><div><b>${esc(w.word)}</b><small>${esc(w.good)}</small></div>${w.audio?`<div class="nau"><button class="mqb" data-act="play" data-id="${w.id}" aria-label="اسمع الشيخ">${I.play}</button></div>`:''}</li>`).join('')}</ul>`:'<p class="muted">لسه مفيش كلمات للسورة دي.</p>'}<div class="mqa"><button class="mqb" data-act="word" data-mq="${mq}" data-unit="${u}">${I.plus}أضف كلمة</button>${words().length?'<a class="mqb" href="#mq-n">كل الكلمات</a>':''}</div></section>`};
 const warn=mq=>{const o=open(mq);return o.length?`<section class="mqw"><h2>خلّي بالك</h2><p class="muted">ملاحظات الشيخ اللي لسه مفتوحة، والأكتر تكرارًا فوق.</p><ul>${o.slice(0,2).map(noteLi).join('')}</ul>${o.length>2?`<details><summary>${cn(o.length-2,'وملاحظة كمان','وملاحظتين كمان','ملاحظات كمان','ملاحظة كمان')}</summary><ul>${o.slice(2).map(noteLi).join('')}</ul></details>`:''}</section>`:''};
 function recCard(r,where){const ns=all('note',n=>(n.recs||[]).includes(r.id));
   return`<article class="mqr" id="r-${r.id}"><header><b>${day(r.t)}</b><small>${clock(r.t)}${r.dur?' · المدة '+mmss(r.dur):''}${where?' · '+esc(where):''}</small></header>
@@ -91,7 +121,7 @@ async function vHome(){const inb=await inbox(),rs=recs(),days=new Set(rs.map(r=>
   <a class="cont" href="${go[0]}"><span class="ci">${CHEV}</span><span><b>${go[1]}</b><small>${esc(go[2])}</small></span></a>
   <div class="stats"><a class="stat" href="#mq-log"><b>${N(rs.length)}</b><span>تسجيلاتي</span></a><div class="stat"><b>${N(days)}</b><span>أيام تدريب</span></div><div class="stat"><b>${N(fixed)}</b><span>ملاحظات اتصلحت</span></div></div>
   <h2 class="sec2">المقامات</h2><div class="nlist">${C.maqamat.map((m,i)=>{const u=units(m.id).length,k=recs(r=>r.mq===m.id).length;return row(i+1,'#mq-m-'+m.id,m.ar,u?cn(u,'درس واحد','درسين','دروس','درس')+' · '+nrec(k):'فاضي لحد ما الشيخ يبدأه معاك')}).join('')}</div>
-  <h2 class="sec2">الأرشيف</h2><div class="nlist">${row(1,'#mq-log','تطوري: كل تسجيلاتي بالتاريخ',nrec(rs.length))}${row(2,'#mq-bak','النسخة الاحتياطية',IT.meta.bak?'آخر نسخة: '+dshort(IT.meta.bak):'لسه ما أخدتش نسخة')}</div>
+  <h2 class="sec2">الأرشيف</h2><div class="nlist">${row(1,'#mq-log','تطوري: كل تسجيلاتي بالتاريخ',nrec(rs.length))}${row(2,'#mq-n','تصليحات النطق',wOpen().length?nword(wOpen().length)+' محتاجة تدريب':words().length?'كل الكلمات اتقنتها':'سجّل أول كلمة صلّحها الشيخ')}${row(3,'#mq-bak','النسخة الاحتياطية',IT.meta.bak?'آخر نسخة: '+dshort(IT.meta.bak):'لسه ما أخدتش نسخة')}</div>
   <p class="priv">تسجيلاتك محفوظة على الجهاز ده بس، ومش بتترفع على النت.</p>`)}
 function vMaqam(mq){const m=M(mq);if(!m)return vHome();const us=units(mq),st=us.filter(u=>u.built),ls=us.filter(u=>!u.built);
   const sub=u=>[u.range,refs(u.id).length?cn(refs(u.id).length,'فيديو واحد للشيخ','فيديوهين للشيخ','فيديوهات للشيخ','فيديو للشيخ'):'',nrec(recs(r=>r.unit===u.id).length)].filter(Boolean).join(' · ');
@@ -107,6 +137,7 @@ function vUnit(mq,id){const u=M(mq)&&unit(mq,id);if(!u)return M(mq)?vMaqam(mq):v
   const f=rs[rs.length-1],l=rs[0];
   wrap([HOME,['#mq-m-'+mq,M(mq).ar]],`<div class="thead"><h1>${md(u.ar)}</h1>${u.range?`<div class="sub">${esc(u.range)}</div>`:''}</div>
   ${warn(mq)}
+  ${warnW(mq,id)}
   ${u.built?'':(u.text?`<div class="card"><h3>شرح الشيخ</h3>${u.text.split(/\n+/).map(x=>`<p>${md(x)}</p>`).join('')}</div>`:'')}
   <h2 class="sec">١. فيديوهات الشيخ</h2>
   ${rf.map(r=>`<div class="mqr"><b>${esc(r.name||'تسجيل الشيخ')}</b><small data-pl="${r.id}">${r.plays?'سمعته '+times(r.plays):'لسه ما سمعتوش للآخر'}</small><div class="mqp" data-ref="${r.id}"></div><div class="mqa" data-tools="${r.id}"><button class="mqb bk5">ارجع ٥ ثواني</button><button class="mqb ab" aria-pressed="false">كرّر حتة</button><button class="mqb sl" aria-pressed="false">أبطأ</button><button class="mqb lp" aria-pressed="false">كرّره كله</button><button class="mqb" data-act="del" data-id="${r.id}" aria-label="امسح تسجيل الشيخ">${I.bin}</button></div></div>`).join('')||'<p class="muted">لسه مفيش فيديوهات. الـ screen recording من الموبايل بيشتغل هنا عادي.</p>'}
@@ -168,8 +199,8 @@ function addSheet(o){const k=o.kind,ttl={ref:'درس أو تسجيل من الش
     }catch(x){console.error(x);b.disabled=false;er.textContent=x&&x.name==='QuotaExceededError'?'المساحة على الجهاز خلصت. خد نسخة احتياطية وامسح تسجيلات قديمة.':'ما اتحفظش. جرّب تاني.'}}}
 /* recording */
 let R=null;
-function gate(mq,u){const o=open(mq);if(!o.length)return startRec(mq,u);
-  const s=sheet(`<h2>قبل ما تسجّل، خلّي بالك</h2><ol class="gate">${o.map((n,i)=>`<li class="${i?'':'top1'}"><b>${esc(n.text)}</b>${n.hits.length>1?`<small>الشيخ قالها ${times(n.hits.length)}</small>`:''}</li>`).join('')}</ol><button class="btn rec go">${I.mic}تمام، ابدأ التسجيل</button><button class="btn alt gap x">لسه</button>`);
+function gate(mq,u){const o=open(mq),ws=wOpen(mq,u).slice(0,6);if(!o.length&&!ws.length)return startRec(mq,u);
+  const s=sheet(`<h2>قبل ما تسجّل، خلّي بالك</h2><ol class="mqgate">${o.map((n,i)=>`<li class="${i?'':'top1'}"><b>${esc(n.text)}</b>${n.hits.length>1?`<small>الشيخ قالها ${times(n.hits.length)}</small>`:''}</li>`).join('')}</ol>${ws.length?`<h3>كلمات النطق</h3><ul class="gw">${ws.map(w=>`<li><b>${esc(w.word)}</b><span>${esc(w.good)}</span></li>`).join('')}</ul>`:''}<button class="btn rec go">${I.mic}تمام، ابدأ التسجيل</button><button class="btn alt gap x">لسه</button>`);
   s.querySelector('.x').onclick=shut;s.querySelector('.go').onclick=()=>startRec(mq,u)}
 async function startRec(mq,u){
   if(R)return;R={};
@@ -207,7 +238,7 @@ async function backup(){let tot=0;for(const x of Object.values(IT)){const b=awai
   const add=async(name,blob)=>{const u=new Uint8Array(await blob.arrayBuffer()),n=te.encode(name),c=crc(u),mk=(z)=>{const h=new DataView(new ArrayBuffer(z?46:30));let o=0;const w=(v,s)=>{s===4?h.setUint32(o,v,true):h.setUint16(o,v,true);o+=s};
       w(z?0x02014b50:0x04034b50,4);if(z)w(20,2);w(20,2);w(0x800,2);w(0,2);w(0,2);w(0x21,2);w(c,4);w(u.length,4);w(u.length,4);w(n.length,2);w(0,2);if(z){w(0,2);w(0,2);w(0,2);w(0,4);w(off,4)}return h.buffer};
     const ce=mk(1);parts.push(mk(0),n,blob);cen.push(ce,n);cs+=46+n.length;off+=30+n.length+u.length;k++};
-  const files={};for(const x of Object.values(IT)){const b=await blobOf(x.id);if(!b)continue;const base=x.type==='note'?'تعليق الشيخ '+iso(x.t)+'.'+ext(b):fname(x,b);const p=`${M(x.mq).ar}/${x.type==='rec'?'تسجيلاتي':'الشيخ'}/${base.replace(/(\.\w+)$/,' '+x.id.slice(-4)+'$1')}`;files[x.id]={p,type:b.type};await add(p,b)}
+  const files={};for(const x of Object.values(IT)){const b=await blobOf(x.id);if(!b)continue;const base=x.type==='note'?'تعليق الشيخ '+iso(x.t)+'.'+ext(b):x.type==='word'?clean('نطق '+bare(x.word))+'.'+ext(b):fname(x,b);const p=`${M(x.mq).ar}/${x.type==='rec'?'تسجيلاتي':'الشيخ'}/${base.replace(/(\.\w+)$/,' '+x.id.slice(-4)+'$1')}`;files[x.id]={p,type:b.type};await add(p,b)}
   await add('data.json',new Blob([JSON.stringify({v:1,items:Object.values(IT),files})]));
   const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,k,true);e.setUint16(10,k,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
@@ -230,11 +261,14 @@ async function act(e){const b=e.target.closest('[data-act]');if(!b)return;const 
     case'share':share(d.id);break;
     case'rec':gate(d.mq,d.unit);break;
     case'add':addSheet({kind:d.kind,mq:d.mq,unit:d.unit,fresh:d.new});break;
+    case'word':wordSheet({w:x,mq:d.mq,unit:d.unit});break;
+    case'again':await put({...x,u:0,streak:0,hits:[...x.hits,Date.now()]});toast('زوّدتها مرة، وهتطلع لك فوق');view();break;
+    case'drill':drill();break;
     case'comment':addSheet({kind:'note',mq:x.mq,rec:x.id});break;
-    case'fix':case'reopen':{const n={...x,u:0};d.act==='fix'?n.done=Date.now():delete n.done;await put(n);toast(n.done?'مبروك، الملاحظة اتقفلت':'الملاحظة رجعت مفتوحة');view();break}
+    case'fix':case'reopen':{const n={...x,u:0};d.act==='fix'?n.done=Date.now():delete n.done;await put(n);toast(x.type==='word'?(n.done?'مبروك، كلمة اتقنتها':'رجعت للتدريب'):n.done?'مبروك، الملاحظة اتقفلت':'الملاحظة رجعت مفتوحة');view();break}
     case'ok':{const k='ok-'+d.id;IT[k]?await del(k):await put({id:k,type:'ok',t:Date.now()});view();break}
     case'yt':{const h=b.parentNode;h.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.id}?autoplay=1&rel=0" title="فيديو" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="mqb" href="https://www.youtube.com/watch?v=${d.id}" target="_blank" rel="noopener">افتحه في يوتيوب</a>`;break}
-    case'del':{const kids=x.type==='lesson'?[...recs(r=>r.unit===x.id),...refs(x.id)]:[];const s=sheet(`<h2>تمسح ده؟</h2><p>${x.type==='lesson'?`الدرس «${esc(x.title)}» وكل اللي جواه (${N(kids.length)} ملفات)`:x.type==='rec'?'تسجيلك يوم '+day(x.t):'تسجيل الشيخ «'+esc(x.name)+'»'}. مش هينفع يرجع إلا من نسخة احتياطية.</p><button class="btn y">امسح</button><button class="btn alt gap x">سيبه</button>`);
+    case'del':{const kids=x.type==='lesson'?[...recs(r=>r.unit===x.id),...refs(x.id)]:[];const s=sheet(`<h2>تمسح ده؟</h2><p>${x.type==='lesson'?`الدرس «${esc(x.title)}» وكل اللي جواه (${N(kids.length)} ملفات)`:x.type==='rec'?'تسجيلك يوم '+day(x.t):x.type==='word'?'الكلمة «'+esc(x.word)+'»':'تسجيل الشيخ «'+esc(x.name)+'»'}. مش هينفع يرجع إلا من نسخة احتياطية.</p><button class="btn y">امسح</button><button class="btn alt gap x">سيبه</button>`);
       s.querySelector('.x').onclick=shut;s.querySelector('.y').onclick=async()=>{for(const q of kids)await del(q.id);await del(x.id);shut();toast('اتمسح');if(x.type==='lesson')location.hash='mq-m-'+x.mq;else view()};break}
     case'in':{const q=INB[d.i];addSheet({kind:d.kind,blob:q.blob,name:q.name,text:q.text,t:q.name?fileTime({name:q.name}):0,done:()=>inDel(q)});break}
     case'indel':await inDel(INB[d.i]);view();break;
@@ -244,7 +278,7 @@ async function act(e){const b=e.target.closest('[data-act]');if(!b)return;const 
 async function show(){const p=location.hash.slice(1).split('-');
   try{await boot()}catch(e){console.error(e);$('#view').innerHTML='<p>القسم ده محتاج مساحة تخزين في المتصفح. افتحه من Chrome العادي، مش التصفح المتخفي.</p>';return}
   if(p[0]!=='mq'||location.hash.slice(1).split('-')[0]!=='mq')return;
-  if(p[1]==='m')vMaqam(p[2]);else if(p[1]==='u')vUnit(p[2],p[3]);else if(p[1]==='log')vLog();else if(p[1]==='in')await vIn();else if(p[1]==='bak')vBak();else await vHome()}
+  if(p[1]==='m')vMaqam(p[2]);else if(p[1]==='u')vUnit(p[2],p[3]);else if(p[1]==='log')vLog();else if(p[1]==='n')vWords();else if(p[1]==='in')await vIn();else if(p[1]==='bak')vBak();else await vHome()}
 /* leaving the page while recording keeps what was recorded */
 addEventListener('hashchange',()=>{if(R&&R.mr&&R.mr.state!=='inactive')R.mr.stop()});
 document.addEventListener('click',e=>{if(R&&R.mr&&e.target.id==='sheet'){e.stopPropagation();e.preventDefault()}},true);
