@@ -1,1 +1,9 @@
 carm.gz: coronary arteries, aorta, heart, spine, ribs, sternum, liver, stomach and skin surface derived from BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Simplified, centrelines added; the catheter and the narrowings are drawn. Shared under the same licence. The X-ray picture is computed from these surfaces.
+
+cath/img (all cropped and resized; numbers added on lab, wire, sheath and radial):
+lab: "Herzkatheterlabor modern", Neoflash, Wikimedia Commons, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Herzkatheterlabor_modern.jpeg
+sheath: "Introducer sheaths"; wire: "PTFE guide wire"; guides: "Guiding catheters"; band: "Radial Compression Device". Maryam seyfikar, Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Introducer_sheaths.jpg
+syringe: "Syringe and hypodermic", William Rafti of the William Rafti Institute, Wikimedia Commons, attribution licence. https://commons.wikimedia.org/wiki/File:Syringe_and_hypodermic.jpg
+stent: U.S. Food and Drug Administration, public domain. https://commons.wikimedia.org/wiki/File:Taxus_stent_FDA.jpg
+radial: Wang Y, et al. Front Cardiovasc Med 2022;9:1071575, Figure 2, panels A, D-H. doi:10.3389/fcvm.2022.1071575. CC BY.
+The edited CC BY-SA pictures are shared under the same licences.
