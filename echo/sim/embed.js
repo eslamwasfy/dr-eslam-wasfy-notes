@@ -7,7 +7,7 @@
 .simh:focus-visible,.simb:focus-visible,#simfab:focus-visible{outline:3px solid #b98c3f;outline-offset:2px}@media print{#simfab,.simh,.simb{display:none!important}}`;
 const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5"/><circle cx="12" cy="8.5" r="1.8" fill="currentColor"/><path d="M12 9 4 18a12 12 0 0 0 16 0z"/></svg>';
 const W=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const APPS={tee:{src:'echo/tee-sim.html?embed=1&v=3',ti:'محاكي الـ TEE',ic:IC},carm:{src:'cath/carm.html?embed=1&v=1',ti:'محاكي الـ C-arm',ic:W('<path d="M17 4a9 9 0 1 0 0 16"/><path d="M13 2.5h8M14 21.5h6"/><circle cx="16.5" cy="12" r="1.6" fill="currentColor"/>')},hands:{src:'cath/hands.html?embed=1&v=1',ti:'محاكي الإيد',ic:W('<path d="M3 3l9 9M12 12l8 8M9 9l3-3 6 6-3 3z"/><path d="M2 6l4-4"/>')}};
+const APPS={tee:{src:'echo/tee-sim.html?embed=1&v=3',ti:'محاكي الـ TEE',ic:IC},carm:{src:'cath/carm.html?embed=1&v=1',ti:'محاكي الـ C-arm',ic:W('<path d="M17 4a9 9 0 1 0 0 16"/><path d="M13 2.5h8M14 21.5h6"/><circle cx="16.5" cy="12" r="1.6" fill="currentColor"/>')},hands:{src:'cath/hands.html?embed=1&v=1',ti:'محاكي الإيد',ic:W('<path d="M3 3l9 9M12 12l8 8M9 9l3-3 6 6-3 3z"/><path d="M2 6l4-4"/>')},rhc:{src:'cath/rhc.html?embed=1&v=1',ti:'محاكي الـ right heart',ic:W('<path d="M2 14h4l2-8 4 13 3-9 2 4h5"/>')}};
 const app=d=>APPS[d&&d.app]?d.app:'tee';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const st=document.createElement('style');st.textContent=css;document.head.append(st);
