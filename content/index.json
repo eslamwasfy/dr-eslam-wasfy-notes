@@ -635,6 +635,16 @@
           ]
         },
         {
+          "id": "lib-i",
+          "ar": "أفكار البوستات الجاية",
+          "en": "Next ideas",
+          "icon": "book",
+          "src": {
+            "ch": "social",
+            "grp": "ideas"
+          }
+        },
+        {
           "id": "lib-b",
           "ar": "الهوية البصرية",
           "en": "Visual identity",

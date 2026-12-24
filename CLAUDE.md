@@ -26,4 +26,4 @@ The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ig
 
 Reminders: `daily.js` stores settings and dates in the cache `ewz-day`. `sw.js` must never delete that cache or `mq-inbox`.
 
-Library: a top node with `"lib": true` in `content/index.json`, and a chapter with `"lib": true`, show posts without quizzes or study progress. Its topics keep `"sets": []`. Block types used there: `post` (text with a copy button) and `go` (link to another topic, `to: "tp-drugs-aspirin"`). Add only posts that are already published, or his own text with no names in it.
+Library: a top node with `"lib": true` in `content/index.json`, and a chapter with `"lib": true`, show posts without quizzes or study progress. Its topics keep `"sets": []`. Block types used there: `post` (text with a copy button) and `go` (link to another topic, `to: "tp-drugs-aspirin"`). Add only posts that are already published, or his own text with no names in it. The `ideas` group holds ideas for next posts: when one is published, add it to its section with its image and remove the idea.
