@@ -34,3 +34,5 @@ Library: a top node with `"lib": true` in `content/index.json`, and a chapter wi
 Marks: `marks.js` finds each block by its text and keeps notes on the device only (IndexedDB `ewz-marks`). It needs `window.EWZ`, `data-q` on `.qzw`, and the classes `.bk`, `.idea`, `.stem`, `#fb .fb`: keep them when you edit the shell. Editing a paragraph's text can leave an old note without a place, so change text only when it is needed.
 
 Sync: `sync.js` keeps `mrcp-state-v1` (through `EWZ.state`), `ewz-lang-v1` and the notes (through `MK`) in the hidden app folder of the owner's own Google Drive, file `ewz-data.json` and recordings `ewz-v-*`. A new key added to the state `S` must be added to `SK` or `SO` there, or it will not travel. Never send `tartib`, `finance` or the maqamat recordings.
+
+Exam weight: `blueprint` in `content/index.json` holds the official MRCP(UK) question counts out of 200 for every specialty: `[Part 1, Part 2 up to diet 2027.2, Part 2 from 2027.3]`. A new MRCP chapter only needs `"exam": "<specialty>"` in its `chapters` entry, and `examCard` shows the weight at the top of the chapter.

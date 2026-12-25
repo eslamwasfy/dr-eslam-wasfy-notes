@@ -27,14 +27,14 @@
   ],
   "chapters": [
     {
-      "id": "endo",
+      "id": "endo", "exam": "endocrinology",
       "file": "content/endo.json",
       "en": "Endocrinology",
       "ar": "الغدد الصماء",
       "icon": "thyroid"
     },
     {
-      "id": "mcardio",
+      "id": "mcardio", "exam": "cardiology",
       "file": "content/mcardio.json",
       "en": "Cardiology (MRCP)",
       "ar": "أمراض القلب (MRCP)",
@@ -775,5 +775,4 @@
       "sub": "المتدربين والمواد والمستندات، بيفتح بحسابك في Claude",
       "sub_en": "Trainees, materials and papers; opens with your Claude account"
     }
-  ]
-}
+  ], "blueprint": {"cardiology": [14, 19, 20], "pharmacology": [15, 18, 12], "sciences": [25, 0, 0], "dermatology": [8, 9, 10], "endocrinology": [14, 19, 20], "gastroenterology": [14, 19, 20], "geriatrics": [8, 9, 10], "haematology": [10, 9, 10], "infectious": [14, 19, 16], "neurology": [14, 17, 16], "oncology": [5, 6, 6], "ophthalmology": [4, 3, 4], "palliative": [4, 3, 4], "psychiatry": [9, 3, 2], "renal": [14, 19, 20], "respiratory": [14, 19, 20], "rheumatology": [14, 9, 10]}}

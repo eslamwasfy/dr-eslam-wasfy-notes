@@ -100,7 +100,7 @@ if(((h[0]<<8|h[1])>>4)===3684){try{localStorage.setItem('ewz-open','1')}catch(y)
 .tb{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:inherit;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 9px;font:700 15px/1 "Inter",var(--af);position:relative;white-space:nowrap}
 .tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 [dir=ltr] .tb.back svg{transform:scaleX(-1)}
-.tb .n{min-width:20px;height:20px;border-radius:10px;background:#ffe27a;color:#1c1518;font:700 12px/20px "Inter";padding:0 5px}
+.tb .n{min-width:20px;height:20px;border-radius:10px;background:#ffe27a;color:#1c1518;font:700 12px/20px "Inter";padding:0 5px;position:absolute;top:-6px;inset-inline-end:-6px;box-shadow:0 0 0 2px var(--top);pointer-events:none}
 .tb[hidden]{display:none}
 .tb:focus-visible,.btn:focus-visible,.opt:focus-visible,.row:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
@@ -170,6 +170,7 @@ h2.sec{font-size:1.2em;margin:24px 0 8px}
 .nbar{display:block;height:5px;background:var(--soft);border-radius:3px;margin-top:5px;max-width:200px;overflow:hidden}.nbar i{display:block;height:100%;background:var(--acc)}
 .nchips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:2px}.nchips .chip{margin:0}
 .nhead{display:flex;align-items:center;gap:12px;margin:4px 0 6px}.nhi svg{width:46px;height:46px;color:var(--br);display:block}.nhead h1{font-size:clamp(24px,6vw,32px);color:var(--br)}.nhead .sub{color:var(--mute);font-size:.82em}
+.exw{padding:12px 14px}.exw h3{margin:0 0 8px}.exg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exg .stat{line-height:1.6}.exg .stat>*{display:block}.exg i{font-style:normal;white-space:nowrap;font-size:.75em;color:var(--mute)}.exg b{color:var(--br);font-size:1.15em}.exw p{margin:8px 0 0;font-size:.82em;line-height:1.7}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
 .ntile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:18px 10px 14px;background:var(--card);border:1.5px solid var(--line);border-bottom:3.5px solid color-mix(in srgb,var(--br) 35%,var(--line));border-radius:20px;text-decoration:none;color:inherit}
 .ntile:hover{border-color:var(--br)}.ntile:active{transform:translateY(2px)}.ntile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -351,7 +352,7 @@ details.qlist{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;ba
 
 <link rel="stylesheet" href="maqamat.css?v=20261224102354">
 <script src="maqamat.js?v=20261224102354"></script>
-<link rel="stylesheet" href="marks.css?v=20261224125823">
+<link rel="stylesheet" href="marks.css?v=20261225050000">
 <link rel="stylesheet" href="lang.css?v=20261224020053">
 <script src="lang.js?v=20261224020053"></script>
 <script>
@@ -579,6 +580,12 @@ function nodeList(list){list=list.filter(n=>n.app!=='fin');return`<div class="nl
 /* big icon tiles, for a node with "grid": true in index.json */
 function nodeGrid(list){return`<div class="ngrid">${list.map(n=>{const st=nodeStats(n),e=!(n.kids||[]).length&&!st.tc;
   return`<a class="ntile ${e?'soon':''}" href="#n-${n.id}"><span class="nti">${ICONS[n.icon]||''}</span><b>${md(nm(n))}</b><small>${st.tc?cnt(st.tc,'oneTp','twoTp','tps'):t('soonN')}</small>${st.tc?pbar(progOf(allOf(n))):''}</a>`}).join('')}</div>`}
+// How much of the real exam this chapter is: official blueprint counts out of 200 (content/index.json, "blueprint").
+function examCard(c){
+  const x=(IDX.chapters.find(y=>y.id===c)||{}).exam,b=x&&(IDX.blueprint||{})[x];if(!b)return'';
+  const en=LANG==='en',pc=n=>NUM(n/2)+PC(),q=n=>n?`<b>${NUM(n)} ${en?'questions':n<11?'أسئلة':'سؤال'}</b><span>${pc(n)} ${en?'of the exam':'من الامتحان'}</span>`:`<b>${en?'None':'مفيش'}</b><span>${en?'not a separate topic':'مش باب لوحده'}</span>`;
+  return`<section class="card exw"><h3>${en?'Weight in the exam':'وزن الشابتر في الامتحان'}</h3><div class="exg"><div class="stat"><i>MRCP Part 1</i>${q(b[0])}</div><div class="stat"><i>MRCP Part 2</i>${q(b[1])}</div></div><p class="muted">${en?`Each part has 200 questions. The numbers are approximate, from the official MRCP(UK) blueprint.`:`كل Part فيه ${NUM(200)} سؤال. الأرقام تقريبية، من الـ blueprint الرسمي لـ MRCP(UK).`}${b[2]!==b[1]?' '+(en?`From diet 2027/3, Part 2 changes to ${b[2]} questions (${pc(b[2])}).`:`ومن دورة ${NUM(2027).replace(/[٬,]/g,'')}/${NUM(3)} الـ Part 2 هيبقى ${NUM(b[2])} ${b[2]<11?'أسئلة':'سؤال'} (${pc(b[2])}).`):''}</p></section>`;
+}
 function nodeView(id){
   const n=NODES[id];if(!n)return home();
   let body;const tps=nodeTopics(n);
@@ -588,7 +595,7 @@ function nodeView(id){
     const one=tp=>{if(CH[c].lib)return nrow(++i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),esc(tp.sub||''),'','');const ids=topicQs(tp),d=ids.filter(x=>S.answers[x]).length,o=ids.filter(x=>S.answers[x]&&S.answers[x].ok).length,rd=S.read[c+'/'+tp.id];i++;
       return nrow(i,'#tp-'+c+'-'+tp.id,'',md(nm(tp)),'',`<span class="nchips">${tp.pending?`<span class="chip">${t('pending')}</span>`:`<span class="chip ${rd?'ok':''}">${rd?t('expRead'):t('expl')}</span><span class="chip ${d&&d===ids.length?'ok':''}">${t('qs')} ${NUM(d)}/${NUM(ids.length)}${d?' · '+t('ok')+' '+NUM(o):''}</span>`}${tp.stars?`<span class="stars">${'★'.repeat(tp.stars)}</span>`:''}</span>${tp.pending?'':pbar(tpProg(c,tp).p)}`,tp.pending?'soon':(rd?'rd':''))};
     body=(gs.length>1?gs.map(g=>`<h3 class="grp">${md(nm(g))}</h3><div class="nlist">${tps.filter(tp=>tp.grp===g.id).map(one).join('')}</div>`).join(''):`<div class="nlist">${tps.map(one).join('')}</div>`)}
-  V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+(l=>l.length&&!inLib(id)?nodeProgCard(l):'')(allOf(n))+body;
+  V.innerHTML=`<div class="crumb">${crumbIn(PAR[id])}</div><div class="nhead">${ICONS[n.icon]?`<span class="nhi">${ICONS[n.icon]}</span>`:''}<div><h1>${md(nm(n))}</h1>${nm2(n)&&!n.ar.includes(n.en)?`<div class="sub en">${esc(nm2(n))}</div>`:''}</div></div>`+(n.src&&!n.src.grp?examCard(n.src.ch):'')+(l=>l.length&&!inLib(id)?nodeProgCard(l):'')(allOf(n))+body;
   scrollTo(0,0);
 }
 /* views */
@@ -883,7 +890,7 @@ function route(){
   else if(p[0]==='mx')mistTopic(p[1],p.slice(2).join('-'));
   else home();
 }
-window.EWZ={state:o=>{if(o){for(const k of Object.keys(S))delete S[k];Object.assign(S,{answers:{},read:{},last:null,chLast:{},tpLast:{}},o);save()}return S},esc,md,block,toast,ICONS,NUM,V,nm,setIds,CH:()=>CH,en:()=>LANG==='en'};for(const f of['marks','sync']){const x=document.createElement('script');x.async=false;x.src=f+'.js?v=20261224143241';document.head.appendChild(x)}
+window.EWZ={state:o=>{if(o){for(const k of Object.keys(S))delete S[k];Object.assign(S,{answers:{},read:{},last:null,chLast:{},tpLast:{}},o);save()}return S},esc,md,block,toast,ICONS,NUM,V,nm,setIds,CH:()=>CH,en:()=>LANG==='en'};for(const f of['marks','sync']){const x=document.createElement('script');x.async=false;x.src=f+'.js?v=20261225050000';document.head.appendChild(x)}
 function fitT(){document.querySelectorAll('.tw:not([data-f])').forEach(w=>{if(!w.clientWidth)return;w.dataset.f=1;for(const k of ['t1','t2'])if(w.scrollWidth>w.clientWidth+1)w.classList.add(k);if(w.scrollWidth>w.clientWidth+1){const h=document.createElement('div');h.className='swh';h.textContent=LANG==='en'?'Swipe the table sideways':'اسحب الجدول بالجنب تشوف الباقي';w.before(h)}})}
 new MutationObserver(()=>requestAnimationFrame(fitT)).observe(V,{childList:true,subtree:true});addEventListener('toggle',()=>requestAnimationFrame(fitT),true);
 addEventListener('hashchange',()=>{depth++;PARTY.stop();$('#sheet').hidden=true;route()});
