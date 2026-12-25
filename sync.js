@@ -13,7 +13,7 @@ function login(hint,silent){const n=Array.from(crypto.getRandomValues(new Uint8A
 const op=(s,m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('ewz-sync',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
 const base={g:e=>op('b','readonly',s=>s.get(e)),s:(e,v)=>op('b','readwrite',s=>s.put(v,e))};
 // ---- read and write this device
-const SK=['answers','read','sec','chLast','tpLast','day'],SO=['last','mq'];
+const SK=['answers','read','sec','chLast','tpLast','day'],SO=['last','mq','bkp'];
 function read(){const a=E.state(),o={v:1,s:{},one:{},lang:ls.g(LN,{})||{},mk:{}};SK.forEach(k=>o.s[k]=a[k]||{});SO.forEach(k=>{if(a[k])o.one[k]=a[k]});const D=window.MK?MK.data():{};for(const k in D){const{t,...d}=D[k];o.mk[k]=JSON.parse(JSON.stringify(d))}return JSON.parse(JSON.stringify(o))}
 async function write(o){const a={...E.state()};SK.forEach(k=>a[k]=o.s[k]||{});SO.forEach(k=>{if(o.one[k])a[k]=o.one[k]});E.state(a);ls.s(LN,o.lang||{});await MK.replace(o.mk||{})}
 // ---- three-way merge: a change on any device stays, and a deletion stays deleted

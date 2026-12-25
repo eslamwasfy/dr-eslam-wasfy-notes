@@ -1,5 +1,5 @@
 // Network first, cache as fallback, so the notes open without internet after one visit.
-const C='notes-v9-20261225083158';
+const C='notes-v9-20261225105235';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='mq-inbox'&&x!=='ewz-day').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Audio or text shared from another app (WhatsApp) waits in 'mq-inbox' until it is filed in the maqamat section.
@@ -18,6 +18,7 @@ const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 async function remind(){const c=await rd('cfg',null),n=new Date(),t=dstr(n);if(!c||!c.on||n.getHours()<c.h||n.getHours()>=23)return;const l=await rd('last',{});
   const o=(tag,body,url)=>self.registration.showNotification('Dr EWZ Notes',{body,tag,icon:'icon-192.png',badge:'icons/notes-v3-20261224053946.png',lang:'ar',dir:'rtl',data:{url}});
   if(c.done!==t&&l.day!==t){await o('ewz-day','رسمة اليوم مستنياك. دقيقة واحدة.','./#day-go');l.day=t;await wr('last',l)}
+  const bk=await rd('bk','');if(bk&&t>=bk&&l.bk!==t){await o('ewz-bk','عدّى أسبوعين. احفظ نسخة من خادم القرآن على درايف.','./#home');l.bk=t;await wr('last',l)}
   if(c.fin&&l.fin!==t){const m=new Date(n);m.setDate(m.getDate()+1);const f=await rd('fin',[]),a=f.includes(t),b=f.includes(dstr(m));if(a||b){await o('ewz-fin',a?'عندك ميعاد النهارده.':'عندك ميعاد بكرة.','./tartib.html');l.fin=t;await wr('last',l)}}}
 self.addEventListener('periodicsync',e=>{if(e.tag==='ewz-day')e.waitUntil(remind())});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data||{}).url||'./',self.registration.scope).href;

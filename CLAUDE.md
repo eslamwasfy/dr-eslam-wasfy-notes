@@ -21,6 +21,7 @@ The live app is branch `main`, served by GitHub Pages. It is the ONLY source. Ig
 | Google sign-in and sync of progress, languages and notes | `sync.js`, `login.html` |
 | ECG of the day and reminders | `daily.js`, end of `sw.js` |
 | ترتيباتي (private, encrypted on the device) | `tartib.*`, `finance.js` |
+| Two-weekly reminder to save a copy of Khadim al-Quran to Drive (date in `S.bkp`, synced) | `backup.js`, end of `sw.js` |
 | Maqamat | `maqamat.*` |
 | Languages: player | `lang.js`, `lang.css` (no language content inside) |
 | Languages: English, German | `lang/en/`, `lang/de/` |
