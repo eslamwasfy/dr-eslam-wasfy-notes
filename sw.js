@@ -1,5 +1,5 @@
 // Network first, cache as fallback, so the notes open without internet after one visit.
-const C='notes-v9-20261225202548';
+const C='notes-v9-20261230013147';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='mq-inbox'&&x!=='ewz-day').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Audio or text shared from another app (WhatsApp) waits in 'mq-inbox' until it is filed in the maqamat section.
@@ -19,6 +19,10 @@ async function remind(){const c=await rd('cfg',null),n=new Date(),t=dstr(n);if(!
   const o=(tag,body,url)=>self.registration.showNotification('Dr EWZ Notes',{body,tag,icon:'icon-192.png',badge:'icons/notes-v3-20261224053946.png',lang:'ar',dir:'rtl',data:{url}});
   if(c.done!==t&&l.day!==t){await o('ewz-day','رسمة اليوم مستنياك. دقيقة واحدة.','./#day-go');l.day=t;await wr('last',l)}
   const bk=await rd('bk','');if(bk&&t>=bk&&l.bk!==t){await o('ewz-bk','عدّى أسبوعين. احفظ نسخة من خادم القرآن على درايف.','./#home');l.bk=t;await wr('last',l)}
+  // Duty roster (duty.js): his own shifts, kept on this device only; also says when a new roster is out.
+  const du=await rd('duty',null);if(du&&!du.off){const m=new Date(n);m.setDate(m.getDate()+1);const W={M:'صباح ٨ ص',A:'أفتر نون ٤ م',N:'نايت ١٢ بالليل',R:'تحويلات'},S=x=>[...x].map(k=>W[k]).join(' و'),a=(du.d[t]||'').replace('M',n.getHours()<16?'M':''),b=du.d[dstr(m)]||'';
+    if((a||b)&&l.du!==t){await o('ewz-duty',[a&&'النهارده: '+S(a),b&&'بكرة: '+S(b)].filter(Boolean).join('. ')+'.','./#duty');l.du=t;await wr('last',l)}
+    try{const j=await(await fetch('content/duty.json',{cache:'no-store'})).json();if(j.v>du.v&&l.dv!==j.v){await o('ewz-duty-new','نزل جدول نوبتجيات جديد. افتحه وشوف أيامك.','./#duty');l.dv=j.v;await wr('last',l)}}catch(e){}}
   if(c.fin&&l.fin!==t){const m=new Date(n);m.setDate(m.getDate()+1);const f=await rd('fin',[]),a=f.includes(t),b=f.includes(dstr(m));if(a||b){await o('ewz-fin',a?'عندك ميعاد النهارده.':'عندك ميعاد بكرة.','./tartib.html');l.fin=t;await wr('last',l)}}}
 self.addEventListener('periodicsync',e=>{if(e.tag==='ewz-day')e.waitUntil(remind())});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data||{}).url||'./',self.registration.scope).href;

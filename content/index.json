@@ -733,6 +733,15 @@
       ]
     },
     {
+      "id": "duty",
+      "ar": "جدول النوبتجيات",
+      "en": "Duty roster",
+      "icon": "duty",
+      "href": "#duty",
+      "sub": "شيفتاتي وجدول الشهر المعتمد",
+      "sub_en": "My shifts and the approved month"
+    },
+    {
       "id": "pg",
       "ar": "صفحتي",
       "en": "My page",

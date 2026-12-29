@@ -93,5 +93,5 @@ async function view() {
   X.V.querySelectorAll('#nh button').forEach(b => b.onclick = async () => { setCfg({ h: +b.dataset.h }); await push(); view(); });
   if (on) { const a = await auto(); say(a ? L('الموبايل بيختار وقت الإشعار بنفسه بعد الساعة اللي حددتها، وممكن يفوّت يوم. لو عايز ميعاد بالدقيقة، استخدم زرار التقويم.', 'The phone picks the exact time and may skip a day. For a fixed time, use the calendar button.') : L('المتصفح ده لسه مش بيسمح بإشعار والبرنامج مقفول. ثبّت البرنامج على الموبايل من Chrome وافتحه من الأيقونة، أو استخدم زرار التقويم.', 'Background reminders need the installed app. Install it, or use the calendar button.')); }
 }
-window.DAY = { init(x) { X = x; if (cfg().on) auto(); push(); }, card, view, go, mark, finDates, finOn: () => cfg().fin };
+window.DAY = { init(x) { X = x; if (cfg().on) auto(); push(); }, card, view, go, mark, finDates, finOn: () => cfg().fin, enable, isOn: () => cfg().on };
 })();
