@@ -38,3 +38,13 @@ Marks: `marks.js` finds each block by its text and keeps notes on the device onl
 Sync: `sync.js` keeps `mrcp-state-v1` (through `EWZ.state`), `ewz-lang-v1` and the notes (through `MK`) in the hidden app folder of the owner's own Google Drive, file `ewz-data.json` and recordings `ewz-v-*`. A new key added to the state `S` must be added to `SK` or `SO` there, or it will not travel. Never send `tartib`, `finance` or the maqamat recordings.
 
 Exam weight: `blueprint` in `content/index.json` holds the official MRCP(UK) question counts out of 200 for every specialty: `[Part 1, Part 2 up to diet 2027.2, Part 2 from 2027.3]`. A new MRCP chapter only needs `"exam": "<specialty>"` in its `chapters` entry, and `examCard` shows the weight at the top of the chapter.
+
+## Saving tokens
+
+- `content/mcardio.json`, `ecg.json`, `endo.json`, `cardio.json`, `echo.json`, `cath.json` and `tte.json` are each ONE line, up to 4.5 MB. Never read, `cat` or plain-`grep` them: one match prints the whole file.
+- List the topics of a chapter:
+  `node -e 'const d=require("./content/ecg.json");for(const t of d.topics)console.log(t.id,"|",t.en,"|",JSON.stringify(t).length)'`
+- Find a word: `grep -obF "Wellens" content/ecg.json | head`, then `tail -c +OFFSET content/ecg.json | head -c 1500`.
+- Edit with a short Node script that changes one topic by its `id` and writes the file back on one line. Print only the changed part.
+- Open only your own section's files from the table above, and only the images you need to see.
+- `.claude/settings.json` blocks files nobody edits by hand (three.js, meshes, audio, fonts).

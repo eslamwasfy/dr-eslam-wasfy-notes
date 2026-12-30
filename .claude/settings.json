@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(/echo/sim/three.min.js)",
+      "Read(/echo/sim/*.gz)",
+      "Read(/cath/*.gz)",
+      "Read(/lang/*/audio/**)",
+      "Read(/fonts/*.woff2)"
+    ]
+  }
+}
